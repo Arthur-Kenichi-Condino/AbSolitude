@@ -4,3 +4,6 @@
 [submodule "Assets/AKCondinoO.ExternalCode/umasteeringgroup/UMA"]
 	path = Assets/AKCondinoO.ExternalCode/umasteeringgroup/UMA
 	url = https://github.com/Arthur-Kenichi-Condino/UMA
+[submodule "Assets/Resources/AKCondinoO.ExternalResources/Neves482.AbSolitude.ProprietaryAssets"]
+	path = Assets/Resources/AKCondinoO.ExternalResources/Neves482.AbSolitude.ProprietaryAssets
+	url = https://github.com/Arthur-Kenichi-Condino/Neves482.AbSolitude.ProprietaryAssets.git
