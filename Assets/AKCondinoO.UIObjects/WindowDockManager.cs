@@ -9,39 +9,39 @@ namespace AKCondinoO.UIObjects{
         internal WindowDockManager(UISystem uiSystem){
          this.uiSystem=uiSystem;
         }
-        internal void OnRegistration(UIObject windowRoot){
+        internal void OnRegistration(UIForm windowRoot){
          var minimized=windowRoot.minimized;
          var window=windowRoot.window;
          minimized.RegisterWindow(window);
          window.RegisterMinimizedBtn(minimized);
          minimized.gameObject.SetActive(false);
         }
-     private readonly Dictionary<Window,Minimized>docked=new();
-        internal void Minimize(Minimized minimizedBtn,Window window,bool closeButton,Vector2 rawPosition=default){
+     private readonly Dictionary<WindowUserControl,MinimizedButtonUserControl>docked=new();
+        internal void Minimize(MinimizedButtonUserControl minimized,WindowUserControl window,bool closeButton,Vector2 rawPosition=default){
          if(docked.ContainsKey(window)){
           return;
          }
-         window      .OnMinimize(closeButton);
-         minimizedBtn.OnMinimize(closeButton,rawPosition);
-         window      .OnMinimized();
-         minimizedBtn.OnMinimized();
-         docked.Add(window,minimizedBtn);
+         window   .OnMinimize(closeButton);
+         minimized.OnMinimize(closeButton,rawPosition);
+         window   .OnMinimized();
+         minimized.OnMinimized();
+         docked.Add(window,minimized);
         }
-        internal void Restore(Minimized minimizedBtn,Window window){
-         if(!docked.TryGetValue(window,out var button)){
+        internal void Restore(MinimizedButtonUserControl minimized,WindowUserControl window){
+         if(!docked.TryGetValue(window,out _)){
           return;
          }
-         minimizedBtn.OnRestore();
-         window      .OnRestore();
-         minimizedBtn.OnRestored();
-         window      .OnRestored();
+         minimized.OnRestore();
+         window   .OnRestore();
+         minimized.OnRestored();
+         window   .OnRestored();
          docked.Remove(window);
         }
-        internal void Pin  (Minimized minimizedBtn,Window window,Vector2 rawPosition=default){
+        internal void Pin  (MinimizedButtonUserControl minimized,WindowUserControl window,Vector2 rawPosition=default){
          Logs.Debug(()=>"'Pin'");
          window.OnPin();
         }
-        internal void Unpin(Minimized minimizedBtn,Window window,Vector2 rawPosition=default){
+        internal void Unpin(MinimizedButtonUserControl minimized,WindowUserControl window,Vector2 rawPosition=default){
          Logs.Debug(()=>"'Unpin'");
          window.OnUnpin();
         }

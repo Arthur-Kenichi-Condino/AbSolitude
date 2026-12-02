@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using static AKCondinoO.UIObjects.UISystem;
 namespace AKCondinoO.UIObjects{
-    internal class Window:UIObjectModule{
+    internal class WindowUserControl:UIUserControl{
      [SerializeField]internal bool autoResize=true;
      [SerializeField]internal bool hideHeader=false;
      internal VerticalLayoutGroup verticalLayoutGroup;
@@ -15,7 +15,7 @@ namespace AKCondinoO.UIObjects{
      internal WindowDragArea dragArea;
      internal CloseButton closeButton;
      internal PinToggle pinToggle;
-        public override void OnAwake(UIObject root){
+        public override void OnAwake(UIForm root){
          base.OnAwake(root);
          verticalLayoutGroup=GetComponent<VerticalLayoutGroup>();
          verticalLayoutDefaultPadding=new RectOffset(
@@ -41,9 +41,9 @@ namespace AKCondinoO.UIObjects{
          pinToggle.OnAwake(this);
          SetHeaderVisible(!hideHeader);
         }
-     internal Minimized minimizedBtn;
-        internal void RegisterMinimizedBtn(Minimized minimizedBtn){
-         this.minimizedBtn=minimizedBtn;
+     internal MinimizedButtonUserControl minimized;
+        internal void RegisterMinimizedBtn(MinimizedButtonUserControl minimized){
+         this.minimized=minimized;
         }
      protected override bool shouldAutoKeepSafe{
       get{
@@ -125,7 +125,7 @@ namespace AKCondinoO.UIObjects{
         }
      internal bool shouldUpdatePreviousWindowPosOnRestore;
         internal void OnMinimized(){
-         shouldUpdatePreviousWindowPosOnRestore=minimizedBtn.redocked;
+         shouldUpdatePreviousWindowPosOnRestore=minimized.redocked;
          windowMovedAfterRestore=false;
          gameObject.SetActive(false);
         }
@@ -145,10 +145,10 @@ namespace AKCondinoO.UIObjects{
            return pinnedPos;
           }
           case DockingState.Free:{
-           return minimizedBtn.buttonMovedAfterMinimize?RestoredPosition(RestoredPosFrom.MinimizedBtn):RestoredPosition(RestoredPosFrom.Unchanged);
+           return minimized.buttonMovedAfterMinimize?RestoredPosition(RestoredPosFrom.MinimizedBtn):RestoredPosition(RestoredPosFrom.Unchanged);
           }
           case DockingState.Docked:{
-           if(minimizedBtn.dockedByButtonDrag)return RestoredPosition(RestoredPosFrom.MinimizedBtn);
+           if(minimized.dockedByButtonDrag)return RestoredPosition(RestoredPosFrom.MinimizedBtn);
            if(restoredAfterRedock&&shouldUpdatePreviousWindowPosOnRestore)return RestoredPosition(RestoredPosFrom.MinimizedBtn);
            return RestoredPosition(RestoredPosFrom.MinimizedBtnPreviousWindowPos);
           }
@@ -162,14 +162,14 @@ namespace AKCondinoO.UIObjects{
          Vector2 windowSize=GetSize();
          float windowWidth =windowSize.x;
          float windowHeight=windowSize.y;
-         Vector2 btnPos=minimizedBtn.rectTransform.anchoredPosition;
-         Vector2 btnSize=minimizedBtn.GetSize();
+         Vector2 btnPos=minimized.rectTransform.anchoredPosition;
+         Vector2 btnSize=minimized.GetSize();
          float btnWidth =btnSize.x;
          float btnHeight=btnSize.y;
          Logs.Debug(()=>"btnPos:"+btnPos+";btnSize:"+btnSize+";windowSize:"+windowSize);
          switch(mode){
           case RestoredPosFrom.MinimizedBtnPreviousWindowPos:{
-           return minimizedBtn.previousWindowPos;
+           return minimized.previousWindowPos;
           }
           case RestoredPosFrom.MinimizedBtn:{
            return new(
@@ -195,7 +195,7 @@ namespace AKCondinoO.UIObjects{
         }
         internal void OnDocking(){
          if(OnChangeDockingState(DockingState.Docked)){
-          minimizedBtn.OnDocked();
+          minimized.OnDocked();
           if(justUndockedFromDock&&wasDockedBeforeMinimize){
            restoredAfterRedock=true;
           }
@@ -204,7 +204,7 @@ namespace AKCondinoO.UIObjects{
         internal void OnUndocking(){
          wasDockedBeforeMinimize=dockingState==DockingState.Docked;
          if(OnChangeDockingState(DockingState.Free)){
-          minimizedBtn.OnUndocked();
+          minimized.OnUndocked();
           justUndockedFromDock=true;
          }
         }
@@ -214,14 +214,14 @@ namespace AKCondinoO.UIObjects{
          pinOn=true;
          pinnedPos=rectTransform.anchoredPosition;
          if(OnChangeDockingState(DockingState.Pinned)){
-          minimizedBtn.OnWindowPinned();
+          minimized.OnWindowPinned();
          }
          Logs.Debug(()=>"'OnPin':"+dockingState);
         }
         internal void OnUnpin(){
          pinOn=false;
          if(OnChangeDockingState(DockingState.Free)){
-          minimizedBtn.OnWindowUnpinned();
+          minimized.OnWindowUnpinned();
          }
          Logs.Debug(()=>"'OnUnpin':"+dockingState);
         }

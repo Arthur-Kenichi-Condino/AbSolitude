@@ -15,6 +15,7 @@ namespace AKCondinoO.Bootstrap{
     internal class Main:MonoSingleton<Main>{
      [SerializeField]private int workerCount=8;
      [SerializeField]ActiveZone activeZonePrefab;
+     [SerializeField]private bool debugFlushLogsDebugMessages=false;
      [SerializeField]private bool debugToggleAllLogsDebugMessages=false;
      [SerializeField]private bool debugFeedClassArrayToLogsDebugMessages=false;
      [SerializeField]private string[]debugClassArrayToLogsDebugMessages;
@@ -60,6 +61,10 @@ namespace AKCondinoO.Bootstrap{
          base.Shutdown();
         }
         void Update(){
+         if(debugFlushLogsDebugMessages){
+          Logs.OnDebugFlush();
+          debugFlushLogsDebugMessages=false;
+         }
          if(debugToggleAllLogsDebugMessages){
           Logs.enableAll=!Logs.enableAll;
           debugToggleAllLogsDebugMessages=false;

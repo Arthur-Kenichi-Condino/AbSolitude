@@ -15,6 +15,9 @@ namespace AKCondinoO.SimObjects{
      private MeshRenderer prefabMeshRenderer;
      private MeshFilter   prefabMeshFilter  ;
      private GroundingPlane groundingPlane;
+     private SkinnedMeshRenderer prefabSkinnedMeshRenderer;
+     private Animator prefabAnimator;
+     private SimObjectAnimatorController prefabAnimatorController;
      private Mesh colliderMesh;
      private StateDefinition[]stateDefinitions;
      private SimObjectPartData[]partsData;
@@ -55,9 +58,13 @@ namespace AKCondinoO.SimObjects{
             prefab.useMeshObjectSubMeshesForCollider
            );
           }
-          var stateDefinitionComponents=prefab.meshPrefab.GetComponentsInChildren<StateDefinition>();
-          stateDefinitions=stateDefinitionComponents.Where(s=>s.transform.parent==prefab.meshPrefab.transform).ToArray();
-          var partPrefabs=prefab.meshPrefab.GetComponentsInChildren<SimObjectPart>();
+          prefabSkinnedMeshRenderer=prefabMeshObject.GetComponentInChildren<SkinnedMeshRenderer>();
+          if(prefabSkinnedMeshRenderer!=null){
+           Logs.Debug(()=>"'this prefab uses SkinnedMeshRenderer and may contain animations':"+prefabMeshObject);
+          }
+          var stateDefinitionComponents=prefabMeshObject.GetComponentsInChildren<StateDefinition>();
+          stateDefinitions=stateDefinitionComponents.Where(s=>s.transform.parent==prefabMeshObject.transform).ToArray();
+          var partPrefabs=prefabMeshObject.GetComponentsInChildren<SimObjectPart>();
           partsData=new SimObjectPartData[partPrefabs.Length];
           for(int i=0;i<partsData.Length;i++){
            var partPrefab=partPrefabs[i];
@@ -81,7 +88,7 @@ namespace AKCondinoO.SimObjects{
            var stateDefinition=stateDefinitionComponents[i];
            stateDefinition.RegisterState();
           }
-          slotPrefabs=prefab.meshPrefab.GetComponentsInChildren<InteractionSlot>();
+          slotPrefabs=prefabMeshObject.GetComponentsInChildren<InteractionSlot>();
          }
         }
         private static bool TryGetMesh(MeshFilter filter,out Mesh mesh){
@@ -187,13 +194,31 @@ namespace AKCondinoO.SimObjects{
           prefabMeshObject.transform,
           simObject.simObjectRendererComponents.transform
          );
-         SetupMeshRenderer(
-          simObject.simObjectRendererComponents.transform,
-          ref simObject.simObjectMeshRenderer,
-          ref simObject.simObjectMeshFilter,
-          prefabMeshRenderer,
-          prefabMeshFilter
-         );
+         if(prefabSkinnedMeshRenderer!=null){
+          SetupSkinnedMeshRenderer(
+           simObject.simObjectRendererComponents.transform,
+           ref simObject.simObjectSkinnedMeshRenderer,
+           prefabSkinnedMeshRenderer,ref simObject.bones,simObject.boneMap
+          );
+          prefabAnimator=prefabMeshObject.GetComponent<Animator>();
+          if(prefabAnimator!=null){
+           Logs.Debug(()=>"'this prefab has an Animator':"+prefabAnimator);
+           CloneAnimator(prefabAnimator,ref simObject.animator,simObject.simObjectRendererComponents.transform);
+           prefabAnimatorController=prefabMeshObject.GetComponentInChildren<SimObjectAnimatorController>();
+           if(prefabAnimatorController!=null){
+            Logs.Debug(()=>"'this prefab has SimAnimatorController for animations':"+prefabAnimatorController);
+            SetupAnimatorController(prefabAnimatorController,ref simObject.simObjectAnimatorController,simObject.simObjectRendererComponents.transform,simObject);
+           }
+          }
+         }else{
+          SetupMeshRenderer(
+           simObject.simObjectRendererComponents.transform,
+           ref simObject.simObjectMeshRenderer,
+           ref simObject.simObjectMeshFilter,
+           prefabMeshRenderer,
+           prefabMeshFilter
+          );
+         }
         }
         private static void SetupMeshRenderer(
          Transform root,
@@ -220,6 +245,101 @@ namespace AKCondinoO.SimObjects{
          target.probeAnchor         =source.probeAnchor         ;
          target.motionVectorGenerationMode=source.motionVectorGenerationMode;
          target.allowOcclusionWhenDynamic =source.allowOcclusionWhenDynamic ;
+        }
+        private static void SetupSkinnedMeshRenderer(
+         Transform root,
+         ref SkinnedMeshRenderer renderer,
+         SkinnedMeshRenderer sourceRenderer,ref Transform[]targetBones,Dictionary<Transform,Transform>targetBoneMap
+        ){
+         if(renderer!=null)return;
+         renderer=root.gameObject.AddComponent<SkinnedMeshRenderer>();
+         if(sourceRenderer!=null){
+          CopySkinnedMeshRendererProperties(sourceRenderer,renderer,root,ref targetBones,targetBoneMap);
+         }
+        }
+        private static void CopySkinnedMeshRendererProperties(SkinnedMeshRenderer source,SkinnedMeshRenderer target,Transform targetRoot,ref Transform[]targetBones,Dictionary<Transform,Transform>targetBoneMap){
+         targetBoneMap.Clear();
+         var sourceArmature=source.rootBone.parent;
+         var targetArmature=CloneArmature(sourceArmature,targetRoot,targetBoneMap);
+         var sourceBones=source.bones;
+         Array.Resize(ref targetBones,sourceBones.Length);
+         for(int i=0;i<sourceBones.Length;i++){
+          targetBones[i]=sourceBones[i]!=null?targetBoneMap[sourceBones[i]]:null;
+         }
+         target.sharedMesh                  =source.sharedMesh;
+         target.sharedMaterials             =source.sharedMaterials;
+         target.bones                       =targetBones;
+         target.rootBone                    =targetBoneMap[source.rootBone];
+         target.quality                     =source.quality;
+         target.updateWhenOffscreen         =source.updateWhenOffscreen;
+         target.skinnedMotionVectors        =source.skinnedMotionVectors;
+         target.localBounds                 =source.localBounds;
+         target.shadowCastingMode           =source.shadowCastingMode;
+         target.receiveShadows              =source.receiveShadows;
+         target.renderingLayerMask          =source.renderingLayerMask;
+         target.lightProbeUsage             =source.lightProbeUsage;
+         target.reflectionProbeUsage        =source.reflectionProbeUsage;
+         target.probeAnchor=
+          source.probeAnchor!=null&&targetBoneMap.TryGetValue(source.probeAnchor,out var anchor)
+          ?anchor
+          :null;
+         if(target.probeAnchor==null&&source.probeAnchor!=null){
+          target.probeAnchor=UnityEngine.Object.Instantiate(source.probeAnchor,targetRoot);
+         }
+         target.motionVectorGenerationMode  =source.motionVectorGenerationMode;
+         target.allowOcclusionWhenDynamic   =source.allowOcclusionWhenDynamic;
+         for(int i=0;i<source.sharedMesh.blendShapeCount;i++){
+          target.SetBlendShapeWeight(i,source.GetBlendShapeWeight(i));
+         }
+        }
+        private static Transform CloneArmature(
+         Transform sourceArmature,
+         Transform targetRoot,
+         Dictionary<Transform,Transform>boneMap
+        ){
+         var clone=UnityEngine.Object.Instantiate(sourceArmature.gameObject,targetRoot);
+         CloneArmatureHierarchy(sourceArmature,clone.transform,boneMap);
+         return clone.transform;
+        }
+        private static void CloneArmatureHierarchy(
+         Transform source,
+         Transform target,
+         Dictionary<Transform,Transform>boneMap
+        ){
+         target.name=source.name;
+         boneMap.Add(source,target);
+         for(int i=0;i<source.childCount;i++){
+          CloneArmatureHierarchy(
+           source.GetChild(i),
+           target.GetChild(i),
+           boneMap
+          );
+         }
+        }
+        private static void CloneAnimator(
+         Animator source,
+         ref Animator target,
+         Transform targetRoot
+        ){
+         if(target!=null)return;
+         target=targetRoot.gameObject.AddComponent<Animator>();
+         target.runtimeAnimatorController  =source.runtimeAnimatorController;
+         target.avatar                     =source.avatar;
+         target.applyRootMotion            =source.applyRootMotion;
+         target.updateMode                 =source.updateMode;
+         target.cullingMode                =source.cullingMode;
+         target.keepAnimatorStateOnDisable =source.keepAnimatorStateOnDisable;
+         target.writeDefaultValuesOnDisable=source.writeDefaultValuesOnDisable;
+        }
+        internal void SetupAnimatorController(
+         SimObjectAnimatorController source,
+         ref SimObjectAnimatorController target,
+         Transform targetRoot,
+         T simObject
+        ){
+         if(target!=null)return;
+         target=UnityEngine.GameObject.Instantiate(source,targetRoot);
+         target.Build(simObject);
         }
         private void SetupCollider(T simObject){
          if(colliderMesh==null)return;

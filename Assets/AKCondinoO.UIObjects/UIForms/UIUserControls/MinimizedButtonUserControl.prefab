@@ -151,7 +151,7 @@ GameObject:
   - component: {fileID: 6195089408195617230}
   - component: {fileID: 1818793283683943295}
   m_Layer: 3
-  m_Name: Minimized(Button)
+  m_Name: MinimizedButtonUserControl
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

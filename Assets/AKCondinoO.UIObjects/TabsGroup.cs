@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 namespace AKCondinoO.UIObjects{
     internal class TabsGroup:MonoBehaviour{
-     internal Window window;
+     internal WindowUserControl window;
      [SerializeField]internal TabsOrientation tabsOrientation;
      [SerializeField]internal bool tabsOrderInverted;
      [SerializeField]internal TabDefinition[]tabsInGroup;
@@ -15,7 +15,7 @@ namespace AKCondinoO.UIObjects{
          Horizontal=0,
          Vertical=1,
         }
-        internal void OnAwake(Window window){
+        internal void OnAwake(WindowUserControl window){
          this.window=window;
          bool hadTabsLayout=false;
          var anyTabsLayout=GetComponentsInChildren<TabsLayout>(true);

@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fb1fcdb6306b90f4abb358a507ef40ba, type: 3}
-  m_Name: Sims
+  m_Name: Sim.Prefabs
   m_EditorClassIdentifier: 
   list:
   - simObject: {fileID: 3882544942882949274, guid: 851b73bfb00fc614eb03c95da3fec192, type: 3}

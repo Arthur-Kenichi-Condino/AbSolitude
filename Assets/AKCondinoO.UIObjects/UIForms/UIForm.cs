@@ -1,11 +1,11 @@
 using System.Collections.Generic;
 using UnityEngine;
 namespace AKCondinoO.UIObjects{
-    internal class UIObject:MonoBehaviour{
+    internal class UIForm:MonoBehaviour{
      internal Canvas canvas;
-     internal Minimized minimized;
-     internal Window window;
-     internal readonly HashSet<UIObjectModule>modules=new();
+     internal MinimizedButtonUserControl minimized;
+     internal WindowUserControl window;
+     internal readonly HashSet<UIUserControl>userControls=new();
         void Awake(){
          if(UISystem.singleton!=null){
           UISystem.singleton.AddWindow(this);
@@ -19,16 +19,16 @@ namespace AKCondinoO.UIObjects{
         #endif
         internal virtual void OnAddWindow(bool editor=false){
          canvas=GetComponentInParent<Canvas>(true);
-         minimized=GetComponentInChildren<Minimized>(true);
+         minimized=GetComponentInChildren<MinimizedButtonUserControl>(true);
          minimized.OnAwake(this);
-         if(!editor)modules.Add(minimized);
-         window=GetComponentInChildren<Window>(true);
+         if(!editor)userControls.Add(minimized);
+         window=GetComponentInChildren<WindowUserControl>(true);
          window.OnAwake(this);
-         if(!editor)modules.Add(window);
+         if(!editor)userControls.Add(window);
         }
         internal virtual void ManualUpdate(){
-         foreach(var module in modules){
-          module.OnManualUpdate();
+         foreach(var userControl in userControls){
+          userControl.OnManualUpdate();
          }
         }
     }

@@ -2,11 +2,11 @@ using AKCondinoO.Bootstrap;
 using System.Collections.Generic;
 using UnityEngine;
 namespace AKCondinoO.UIObjects{
-    internal abstract class UIObjectModule:MonoBehaviour,IUIObjectModule{
-     internal UIObject root;
+    internal abstract class UIUserControl:MonoBehaviour,IUIUserControl{
+     internal UIForm root;
      internal RectTransform rectTransform;
      private Bounds bounds;
-        public virtual void OnAwake(UIObject root){
+        public virtual void OnAwake(UIForm root){
          this.root=root;
          rectTransform=(RectTransform)transform;
         }

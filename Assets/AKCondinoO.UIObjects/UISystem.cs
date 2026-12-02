@@ -8,7 +8,7 @@ namespace AKCondinoO.UIObjects{
      internal UIGameEventHandler gameEventHandler;
      internal WindowDockManager windowDockManager;
      internal WindowsRoot windowsRoot;
-     private readonly HashSet<UIObject>windows=new();
+     private readonly HashSet<UIForm>windows=new();
         public override void Initialize(){
          base.Initialize();
          uiLayer=LayerMask.NameToLayer("UI");
@@ -16,27 +16,27 @@ namespace AKCondinoO.UIObjects{
          windowDockManager=new(this);
          windowsRoot=GetComponentInChildren<WindowsRoot>(true);
          initialized=true;
-         UIObject[]existingWindows=GetComponentsInChildren<UIObject>(true);
-         foreach(UIObject uiObject in existingWindows){
-          AddWindow(uiObject);
+         UIForm[]existingWindows=GetComponentsInChildren<UIForm>(true);
+         foreach(UIForm uiForm in existingWindows){
+          AddWindow(uiForm);
          }
         }
-        internal void AddWindow(UIObject uiObject){
-         Logs.Debug(()=>"try add:"+uiObject.name,uiObject);
+        internal void AddWindow(UIForm uiForm){
+         Logs.Debug(()=>"try add:"+uiForm.name,uiForm);
          if(!initialized){
-          Logs.Debug(()=>"'!initialized':can't add:"+uiObject.name,uiObject);
+          Logs.Debug(()=>"'!initialized':can't add:"+uiForm.name,uiForm);
           return;
          }
-         if(windows.Add(uiObject)){
-          Logs.Debug(()=>"added:"+uiObject.name,uiObject);
-          uiObject.OnAddWindow();
-          RegisterWindow(uiObject);
+         if(windows.Add(uiForm)){
+          Logs.Debug(()=>"added:"+uiForm.name,uiForm);
+          uiForm.OnAddWindow();
+          RegisterWindow(uiForm);
          }else{
-          Logs.Debug(()=>"already added:"+uiObject.name,uiObject);
+          Logs.Debug(()=>"already added:"+uiForm.name,uiForm);
          }
         }
-        internal void RegisterWindow(UIObject uiObject){
-         windowDockManager.OnRegistration(uiObject);
+        internal void RegisterWindow(UIForm uiForm){
+         windowDockManager.OnRegistration(uiForm);
         }
         public override void ManualUpdate(){
          base.ManualUpdate();
@@ -60,11 +60,11 @@ namespace AKCondinoO.UIObjects{
         }
         internal static Vector2 ClampInsideCanvas(
          Vector2 anchoredPos,
-         UIObjectModule element,
+         UIUserControl userControl,
          Canvas canvas,
          float margin=8f
         ){
-         Bounds bounds=element.GetBounds();
+         Bounds bounds=userControl.GetBounds();
          Vector2 canvasSize=((RectTransform)canvas.transform).rect.size;
          Logs.Debug(()=>"'element.GetBounds()':"+bounds+";canvasSize:"+canvasSize);
          float minX=-canvasSize.x*0.5f-bounds.min.x+margin;

@@ -5,7 +5,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using UnityEngine.UIElements;
 using static AKCondinoO.UIObjects.UISystem;
-using static AKCondinoO.UIObjects.Window;
+using static AKCondinoO.UIObjects.WindowUserControl;
 namespace AKCondinoO.UIObjects{
     internal class WindowDragArea:MonoBehaviour,
      IPointerDownHandler,
@@ -13,10 +13,10 @@ namespace AKCondinoO.UIObjects{
      IDragHandler,
      IEndDragHandler
     {
-     private Window window;
+     private WindowUserControl window;
      internal int siblingIndex;
      internal LayoutElement layoutElement;
-        internal void OnAwake(Window window){
+        internal void OnAwake(WindowUserControl window){
          this.window=window;
          siblingIndex=transform.GetSiblingIndex();
          layoutElement=GetComponent<LayoutElement>();
@@ -43,7 +43,7 @@ namespace AKCondinoO.UIObjects{
          if(window.dockingState!=DockingState.Pinned){
           var mousePosition=eventData.position;
           if(IsNearScreenEdgeScreenSpace(mousePosition,window.root.canvas,new(64f,64f))){
-           UISystem.singleton.windowDockManager.Minimize(window.minimizedBtn,window,false,mousePosition);
+           UISystem.singleton.windowDockManager.Minimize(window.minimized,window,false,mousePosition);
           }else{
            var windowRect=((RectTransform)window.transform);
            window.SetSafePos(windowRect.anchoredPosition);

@@ -4,9 +4,9 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using static AKCondinoO.UIObjects.UISystem;
-using static AKCondinoO.UIObjects.Window;
+using static AKCondinoO.UIObjects.WindowUserControl;
 namespace AKCondinoO.UIObjects{
-    internal class Minimized:UIObjectModule,
+    internal class MinimizedButtonUserControl:UIUserControl,
      IPointerDownHandler,
      IBeginDragHandler,
      IDragHandler,
@@ -14,7 +14,7 @@ namespace AKCondinoO.UIObjects{
      IPointerClickHandler
     {
      private Button btn;
-        public override void OnAwake(UIObject root){
+        public override void OnAwake(UIForm root){
          base.OnAwake(root);
          btn=GetComponent<Button>();
          Image image=btn.GetComponent<Image>();
@@ -25,8 +25,8 @@ namespace AKCondinoO.UIObjects{
           }
          }
         }
-     internal Window window;
-        internal void RegisterWindow(Window window){
+     internal WindowUserControl window;
+        internal void RegisterWindow(WindowUserControl window){
          this.window=window;
         }
      protected override bool shouldAutoKeepSafe{

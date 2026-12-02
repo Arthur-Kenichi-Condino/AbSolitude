@@ -119,15 +119,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  GlobalObjectIdHash: 4245284538
+  GlobalObjectIdHash: 218525269
   InScenePlacedSourceGlobalObjectIdHash: 0
+  m_InScenePlacedDisabledByDefault: 0
+  DeferredDespawnTick: 0
+  Ownership: 1
   AlwaysReplicateAsRoot: 0
   SynchronizeTransform: 1
+  m_InScenePlaced: 0
   ActiveSceneSynchronization: 0
   SceneMigrationSynchronization: 1
   SpawnWithObservers: 1
   DontDestroyWithOwner: 1
   AutoObjectParentSync: 0
+  SyncOwnerTransformWhenParented: 1
+  AllowOwnerToParent: 0
 --- !u!114 &340416262610334921
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -140,11 +146,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 087bbb9c5a117cd4f98fa9168a3c7228, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ZAxisIsUp: 0
-  simCollisionsPrefab: {fileID: 2906383398642107930, guid: ba4e49a8c38fc1147b9ac50896f3033a, type: 3}
-  DEBUG_UNPLACE: 0
   useMultipleMaterials: 1
   autoSetMaterialsToFade: 1
+  createVolumeCollider: 0
+  volumeCreationPrefab: {fileID: 0}
+  simCollisionsPrefab: {fileID: 2906383398642107930, guid: ba4e49a8c38fc1147b9ac50896f3033a, type: 3}
+  DEBUG_UNPLACE: 0
 --- !u!1001 &2186929923900679670
 PrefabInstance:
   m_ObjectHideFlags: 0

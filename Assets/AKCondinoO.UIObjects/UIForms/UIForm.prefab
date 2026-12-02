@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 813211392830907772}
   - component: {fileID: -158246532682365088}
   m_Layer: 3
-  m_Name: UIObject
+  m_Name: UIForm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -88,7 +88,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 830153653766381429, guid: 6d2b9d3f3f671d34687eddb2ef06991d, type: 3}
       propertyPath: m_Name
-      value: Window(Panel)
+      value: WindowUserControl
       objectReference: {fileID: 0}
     - target: {fileID: 1397858467071959758, guid: 6d2b9d3f3f671d34687eddb2ef06991d, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -320,7 +320,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 6812201604032410976, guid: 75f2962af197a794483242b5267e84c9, type: 3}
       propertyPath: m_Name
-      value: Minimized(Button)
+      value: MinimizedButtonUserControl
       objectReference: {fileID: 0}
     - target: {fileID: 7994308774085375981, guid: 75f2962af197a794483242b5267e84c9, type: 3}
       propertyPath: m_Pivot.x

@@ -6,6 +6,7 @@ using UnityEngine;
 using UnityEngine.Rendering;
 namespace AKCondinoO.Ambience{
     internal class SimulationTime:MonoSingleton<SimulationTime>{
+     [SerializeField]internal bool debugDisableSimulationTime=false;
      [SerializeField]internal bool recalculateSettings=false;
      [SerializeField]internal bool useRealTime=false;
      [SerializeField]internal float realTimeHoursInGameDay=4f;//  4f
@@ -187,6 +188,13 @@ namespace AKCondinoO.Ambience{
             bool hasGroundColorId;
             internal void OnManualUpdate(){
              var simTime=SimulationTime.singleton;
+             if(simTime.debugDisableSimulationTime){
+              foreach(var kvp in directionalLightsById){
+               kvp.Value.lightComponent.color=Color.white;
+               break;
+              }
+              return;
+             }
              if(GetCurrentPeriod(simTime.dayTimeNormalized,dayPeriods,out var periodIndex,out var localTime)){
               RenderSettings.ambientLight=EvaluateAmbientLight  (periodIndex,localTime);
               simTime.skySphere.color    =EvaluateSkySphereColor(periodIndex,localTime);

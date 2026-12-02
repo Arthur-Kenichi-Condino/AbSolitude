@@ -109,12 +109,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  GlobalObjectIdHash: 3195935701
+  GlobalObjectIdHash: 3740330996
   InScenePlacedSourceGlobalObjectIdHash: 0
+  m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
   Ownership: 1
   AlwaysReplicateAsRoot: 0
   SynchronizeTransform: 1
+  m_InScenePlaced: 0
   ActiveSceneSynchronization: 0
   SceneMigrationSynchronization: 1
   SpawnWithObservers: 1
@@ -134,16 +136,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9d1db433fad191d4fa5422253644258a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ShowTopMostFoldoutHeaderGroup: 1
-  simCollisionsPrefab: {fileID: 2906383398642107930, guid: ba4e49a8c38fc1147b9ac50896f3033a, type: 3}
-  DEBUG_UNPLACE: 0
   useMultipleMaterials: 1
   autoSetMaterialsToFade: 1
+  createVolumeCollider: 0
+  volumeCreationPrefab: {fileID: 0}
+  simCollisionsPrefab: {fileID: 2906383398642107930, guid: ba4e49a8c38fc1147b9ac50896f3033a, type: 3}
+  DEBUG_UNPLACE: 0
   simUMAPrefab: {fileID: 2461128663094476801, guid: 49d00260215b5494381f6fb86baff6b6, type: 3}
   goToSimUMA: {fileID: 0}
   aStarPathfindingWidth: 16
   aStarPathfindingDepth: 16
   aStarPathfindingHeight: 16
+  navMeshAgentWalkSpeed: 1
+  navMeshAgentRunSpeed: 1.5
+  hitboxesPrefabs: {fileID: 5282973744922983389, guid: db9046456634605419f509c44f211884, type: 3}
+  hurtboxesPrefabs: {fileID: 5174956497298777513, guid: a78bf211ae2cf5c4688024ffd00ea111, type: 3}
+  MyAggressionMode: 2
+  renewEnemyInterval: 3
   DEBUG_ACTIVATE_THIRD_PERSON_CAM_TO_FOLLOW_THIS: 0
   DEBUG_TOGGLE_CROUCHING: 0
   DEBUG_TOGGLE_HOLSTER_WEAPON: 0
@@ -159,12 +168,6 @@ MonoBehaviour:
     tgtValLerpSpeed: 48
     tgtValLerpMaxTime: 0
   canBeThirdPersonCamFollowed: 0
-  navMeshAgentWalkSpeed: 1
-  navMeshAgentRunSpeed: 1.5
-  hitboxesPrefabs: {fileID: 5282973744922983389, guid: db9046456634605419f509c44f211884, type: 3}
-  hurtboxesPrefabs: {fileID: 5174956497298777513, guid: a78bf211ae2cf5c4688024ffd00ea111, type: 3}
-  renewEnemyInterval: 3
-  MyAggressionMode: 2
   sniper: 0
   doIdleMove: 1
 --- !u!114 &-5906123023762645204
@@ -198,14 +201,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f75b995b574cbe145b559ba0b5579a0b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  actor: {fileID: 0}
-  animator: {fileID: 0}
-  skinnedMesh: {fileID: 0}
-  animatorIKController: {fileID: 0}
-  transformAdjustmentsForUMA: {fileID: 0}
-  transformAdjustments:
-  - motion: 2
-    adjustment: {fileID: 2850720430510664476}
   weaponLayerNames:
   - weaponType: 0
     layerName: Base Layer
@@ -216,6 +211,14 @@ MonoBehaviour:
     layerName: Base Layer
   - weaponType: 2
     layerName: Aiming with Rifle
+  actor: {fileID: 0}
+  animator: {fileID: 0}
+  skinnedMesh: {fileID: 0}
+  animatorIKController: {fileID: 0}
+  transformAdjustmentsForUMA: {fileID: 0}
+  transformAdjustments:
+  - motion: 2
+    adjustment: {fileID: 2850720430510664476}
 --- !u!195 &-897908923207528447
 NavMeshAgent:
   m_ObjectHideFlags: 0

@@ -27,6 +27,11 @@ namespace AKCondinoO.SimObjects{
      [SerializeField]internal Transform simObjectSlotsRoot;
      internal MeshRenderer simObjectMeshRenderer;
      internal MeshFilter   simObjectMeshFilter;
+     internal SkinnedMeshRenderer simObjectSkinnedMeshRenderer;
+     internal Transform[]bones=new Transform[0]{};
+     internal readonly Dictionary<Transform,Transform>boneMap=new();
+     internal Animator animator;
+     internal SimObjectAnimatorController simObjectAnimatorController;
      internal MeshCollider simObjectMeshCollider;
      internal NavMeshObstacle simObjectNavMeshObstacle;
      internal NavMeshBuildSource simObjectNavMeshSource;

@@ -1,7 +1,7 @@
 using UnityEngine;
 namespace AKCondinoO.UIObjects{
-    internal interface IUIObjectModule{
-        void OnAwake(UIObject root);
+    internal interface IUIUserControl{
+        void OnAwake(UIForm root);
         void OnManualUpdate();
         void OnCanvasResized();
         void SetSafePos(Vector2 anchoredPos);

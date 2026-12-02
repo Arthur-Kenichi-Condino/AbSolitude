@@ -148,6 +148,9 @@ namespace AKCondinoO.Bootstrap{
          internal string file;
          internal string member;
         }
+        internal static void OnDebugFlush(){
+         Flush();
+        }
         private static void Flush(){
          int count=logMessages.Count;
          while(logMessages.TryDequeue(out var logMessage)&&count>0){

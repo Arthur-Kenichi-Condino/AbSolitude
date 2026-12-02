@@ -48,7 +48,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AKCondinoO.Ambience.SimulationTime
   recalculateSettings: 0
   useRealTime: 0
-  realTimeHoursInGameDay: 0.012
+  realTimeHoursInGameDay: 4
   daysInMonth: 28
   monthsInYear: 12
   seasons:
