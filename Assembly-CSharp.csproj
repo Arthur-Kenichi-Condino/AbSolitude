@@ -132,7 +132,6 @@
     <Compile Include="Assets\AKCondinoO\Sims\Actors\_SimActor\_BaseAI\NavMeshHelper.cs" />
     <Compile Include="Assets\AKCondinoO.UIObjects\UIForms\UIUserControls\IUIUserControl.cs" />
     <Compile Include="Assets\AKCondinoO\Voxels\Water\VoxelWaterChunk.cs" />
-    <Compile Include="Assets\AKCondinoO.Bootstrap\OrbitalCameraMode.cs" />
     <Compile Include="Assets\AKCondinoO\Voxels\Water\VoxelWaterEditing.cs" />
     <Compile Include="Assets\AKCondinoO.ExternalCode\ricardojmendez\LibNoise.Unity\Operator\Power.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Actors\_SimActor\_BaseAI\BaseAI.Inventory.cs" />
@@ -184,6 +183,7 @@
     <Compile Include="Assets\AKCondinoO.SimObjects\SimObjectInstancedRendering.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Weapons\Rifle\_SimRifle\SimRifle.cs" />
     <Compile Include="Assets\AKCondinoO\ScreenInputUtil.cs" />
+    <Compile Include="Assets\AKCondinoO.Bootstrap\Input\Mode\RagnarokOnlineMode.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Stats\SimObject.Stats.OnRefresh.cs" />
     <Compile Include="Assets\AKCondinoO\Util\Vector3PosComponentwiseLerpHelper.cs" />
     <Compile Include="Assets\AKCondinoO\Voxels\Terrain\VoxelTerrainChunk.cs" />
@@ -200,7 +200,6 @@
     <Compile Include="Assets\AKCondinoO.SimObjects\InspectablePartInteractions.cs" />
     <Compile Include="Assets\AKCondinoO.ExternalCode\ricardojmendez\LibNoise.Unity\GradientPresets.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Stats\SimObject.Stats.Primary.cs" />
-    <Compile Include="Assets\AKCondinoO.Bootstrap\InputHandler.TranslateInput.cs" />
     <Compile Include="Assets\AKCondinoO.SimObjects\SimObjectManager.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Actors\Homunculi\Vanilmirth\VanilmirthAI.MySkill.GetBest.cs" />
     <Compile Include="Assets\CatlikeCoding\Scripts\EmissiveOscillator.cs" />
@@ -214,10 +213,12 @@
     <Compile Include="Assets\CatlikeCoding\Scripts\DepthOfFieldEffect.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Actors\Humanoid\Human\HumanAI.Stats.cs" />
     <Compile Include="Assets\AKCondinoO.World\RootGraphNode.cs" />
+    <Compile Include="Assets\AKCondinoO.Bootstrap\Input\Mode\ICameraMode.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Actors\Skills\SkillsManager.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Actors\_SimActor\SimActor.PersistentSimActorData.cs" />
     <Compile Include="Assets\AKCondinoO.World\WorldSimObjectSpatialMap.cs" />
     <Compile Include="Assets\AKCondinoO\Util\ListWrapper.cs" />
+    <Compile Include="Assets\AKCondinoO.Bootstrap\Input\InputHandler.cs" />
     <Compile Include="Assets\AKCondinoO.World\NavMeshProvider.cs" />
     <Compile Include="Assets\AKCondinoO.ExternalCode\ricardojmendez\LibNoise.Unity\Operator\Clamp.cs" />
     <Compile Include="Assets\AKCondinoO.ExternalCode\ricardojmendez\LibNoise.Unity\Operator\Blend.cs" />
@@ -246,7 +247,6 @@
     <Compile Include="Assets\AKCondinoO.World\NavMeshCluster.cs" />
     <Compile Include="Assets\AKCondinoO.UIObjects\WindowDragArea.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Actors\Skills\Catalogue\MasterSlave\CallHomunculus\CallHomunculus.cs" />
-    <Compile Include="Assets\AKCondinoO.Bootstrap\ICameraMode.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Actors\Homunculi\Vanilmirth\VanilmirthAI.MySkill.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\_SimObject\SimHands.cs" />
     <Compile Include="Assets\AKCondinoO.SimObjects\RockBig_Desert_HighTower\RockBig_Desert_HighTower.cs" />
@@ -293,8 +293,10 @@
     <Compile Include="Assets\AKCondinoO.World\WorldChunkTerrain.cs" />
     <Compile Include="Assets\AKCondinoO.ExternalCode\ricardojmendez\LibNoise.Unity\Noise2D.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\_SimObject\SimObject.AsInventoryItem.Transform.cs" />
+    <Compile Include="Assets\AKCondinoO.Bootstrap\Input\InputAction.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Actors\_SimActor\_BaseAI\AStarPathfindingHelper.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Actors\Humanoid\HumanoidAnimatorControllerMotionUpdater.cs" />
+    <Compile Include="Assets\AKCondinoO.Bootstrap\Input\InputBindingsAsset.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Actors\_SimActor\_BaseAI\BaseAI.Targeting.Combat.Hurtboxes.cs" />
     <Compile Include="Assets\AKCondinoO\MainCamera.PersistentData.cs" />
     <Compile Include="Assets\AKCondinoO.UIObjects\TabsContainer.cs" />
@@ -309,7 +311,6 @@
     <Compile Include="Assets\AKCondinoO\Sims\Actors\_SimActor\_BaseAI\_BaseAI.Motion\BaseAI.Motion.UpdateMotion.cs" />
     <Compile Include="Assets\AKCondinoO.Utilities\PhysicsUtil.cs" />
     <Compile Include="Assets\AKCondinoO.SimObjects\SimActors\SimDescriptionElement.cs" />
-    <Compile Include="Assets\AKCondinoO.Bootstrap\InputAction.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\_SimObject\SimObject.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Actors\Skills\Catalogue\MasterSlave\GenerateHomunculus\GenerateHomunculus.cs" />
     <Compile Include="Assets\AKCondinoO\Voxels\Biomes\Wasteland.cs" />
@@ -325,6 +326,7 @@
     <Compile Include="Assets\AKCondinoO\Sims\Actors\Humanoid\Human\ArthurCondino\ArthurCondinoControllerMotionUpdater.cs" />
     <Compile Include="Assets\AKCondinoO.ExternalCode\ricardojmendez\LibNoise.Unity\Generator\Cylinders.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Actors\_SimActor\_BaseAI\BaseAI.Util.cs" />
+    <Compile Include="Assets\AKCondinoO.Bootstrap\Input\Mode\OrbitalCameraMode.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Actors\_SimActor\SimActor.Stats.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\AnimationManager.cs" />
     <Compile Include="Assets\AKCondinoO.SimObjects\SimObjectPart.Interactable.cs" />
@@ -345,6 +347,7 @@
     <Compile Include="Assets\AKCondinoO\UI\Fixed\ConsoleInputField.cs" />
     <Compile Include="Assets\AKCondinoO\MainCamera.cs" />
     <Compile Include="Assets\AKCondinoO.UIObjects\WindowDockManager.cs" />
+    <Compile Include="Assets\AKCondinoO.Bootstrap\Input\InputHandler.TranslateInput.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Actors\Pathfinding\AStar\AStarPathfinding.cs" />
     <Compile Include="Assets\AKCondinoO.World\MaterialId.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\_SimObject\SimObject.Rendering.cs" />
@@ -370,7 +373,6 @@
     <Compile Include="Assets\AKCondinoO\UI\Fixed\FixedUI.ButtonPressEvents.cs" />
     <Compile Include="Assets\AKCondinoO\Util\ReflectionUtil.cs" />
     <Compile Include="Assets\AKCondinoO\Util\DebugGizmos.cs" />
-    <Compile Include="Assets\AKCondinoO.Bootstrap\RagnarokOnlineMode.cs" />
     <Compile Include="Assets\AKCondinoO\UI\Fixed\Stretcher.cs" />
     <Compile Include="Assets\AKCondinoO.World\BiomeSpawnEntry.cs" />
     <Compile Include="Assets\AKCondinoO.SimObjects\Pinus_elliottii_1\Pinus_elliottii.cs" />
@@ -383,6 +385,7 @@
     <Compile Include="Assets\AKCondinoO\Sims\_SimObject\SimObject.AsInventoryItem.cs" />
     <Compile Include="Assets\CatlikeCoding\Scripts\FXAAEffect.cs" />
     <Compile Include="Assets\AKCondinoO.ExternalCode\ricardojmendez\LibNoise.Unity\Operator\ScaleBias.cs" />
+    <Compile Include="Assets\AKCondinoO.Bootstrap\Input\InputInterpreter.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\_SimObject\SimObject.ExperiencePoints.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Actors\Skills\Catalogue\OnHit\OnHitGracePeriod\OnHitGracePeriod.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Actors\Skills\Catalogue\Passive\AbSolitude\AbSolitudeSkillBuff.cs" />
@@ -436,13 +439,11 @@
     <Compile Include="Assets\AKCondinoO.World\TerrainChunkNavMeshBuildData.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Actors\Homunculi\HomunculiAnimatorControllerMotionUpdater.cs" />
     <Compile Include="Assets\AKCondinoO.UIObjects\HorizontalTabs.cs" />
-    <Compile Include="Assets\AKCondinoO.Bootstrap\InputHandler.cs" />
     <Compile Include="Assets\AKCondinoO.ExternalCode\ricardojmendez\LibNoise.Unity\Operator\Cache.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Actors\Skills\Catalogue\Passive\AbSolitude\AbSolitude.cs" />
     <Compile Include="Assets\AKCondinoO\Core.cs" />
     <Compile Include="Assets\AKCondinoO.UIObjects\UIGameEventHandler.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Actors\_SimActor\_BaseAI\BaseAI.Targeting.cs" />
-    <Compile Include="Assets\AKCondinoO.Bootstrap\InputBindingsAsset.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Actors\Skills\SkillBuff.Pooling.cs" />
     <Compile Include="Assets\AKCondinoO.World\PerlinModuleNode.cs" />
     <Compile Include="Assets\AKCondinoO\Util\FloatLerpHelper.cs" />
@@ -508,7 +509,6 @@
     <Compile Include="Assets\AKCondinoO.SimObjects\SimObjectStatic.cs" />
     <Compile Include="Assets\AKCondinoO.UIObjects\ScrollView.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Actors\_SimActor\_BaseAI\BaseAI.Targeting.Allies.cs" />
-    <Compile Include="Assets\AKCondinoO.Bootstrap\InputInterpreter.cs" />
     <Compile Include="Assets\AKCondinoO.World\GraphNode.cs" />
     <Compile Include="Assets\AKCondinoO.World\NavMeshSourcesOrdered.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\_SimObject\SimObject.Util.cs" />
