@@ -7,6 +7,7 @@ using UnityEngine;
 namespace AKCondinoO.SimActors.SimInteractions{
     internal interface IInteractable{
         StateMachine stateMachine{get;}
+        StateMachine BuildStateMachine(IInteractable interactable,StateDefinition[]stateDefinitions);
         public virtual void AvailableInteractions(SimActor sim,List<SimInteractionDefinition>interactionDefinitions){
          InteractionDefinitions.GetFor(this,interactionDefinitions);
         }

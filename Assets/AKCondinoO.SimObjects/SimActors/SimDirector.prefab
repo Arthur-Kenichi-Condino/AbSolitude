@@ -47,3 +47,4 @@ MonoBehaviour:
   interactablesRegistry:
   - {fileID: 11400000, guid: 8a9526d41a8c48f48b30d1fab6359cc8, type: 2}
   - {fileID: 11400000, guid: 368f87f689e8aeb4986ff0f68b16ed25, type: 2}
+  - {fileID: 11400000, guid: ff501e4ccbc71ce4f99da8239a65c498, type: 2}

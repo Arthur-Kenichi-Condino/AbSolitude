@@ -10,9 +10,12 @@ namespace AKCondinoO.SimObjects{
      internal MeshRenderer simObjectPartMeshRenderer;
      internal MeshFilter   simObjectPartMeshFilter;
      internal MeshCollider simObjectPartMeshCollider;
-     internal SimObjectPartStateMachine partStateMachine;
+     protected SimObjectPartStateMachine partStateMachine;
      public StateMachine stateMachine=>partStateMachine;
      internal SimObject holder;
+        public virtual StateMachine BuildStateMachine(IInteractable interactable,StateDefinition[]stateDefinitions){
+         return partStateMachine=new SimObjectPartStateMachine(interactable,stateDefinitions);
+        }
         internal virtual void ManualUpdate(){
         }
     }

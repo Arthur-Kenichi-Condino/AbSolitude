@@ -12,3 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e4393f1779ae3344ca42ae4ea766053c, type: 3}
   m_Name: SimMovement
   m_EditorClassIdentifier: 
+  canTeleportAfterSeconds: 1

@@ -136,6 +136,7 @@
     <Compile Include="Assets\AKCondinoO.ExternalCode\ricardojmendez\LibNoise.Unity\Operator\Power.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Actors\_SimActor\_BaseAI\BaseAI.Inventory.cs" />
     <Compile Include="Assets\AKCondinoO.ExternalCode\ricardojmendez\LibNoise.Unity\Operator\Min.cs" />
+    <Compile Include="Assets\AKCondinoO.SimObjects\SimActors\SimInteractions\StateMachines\CloseObjectAnimatorStateDefinition.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\_SimObject\SimObject.OnSkillUsed.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\_SimObject\NetworkSimObject.cs" />
     <Compile Include="Assets\AKCondinoO\Voxels\Terrain\VoxelArraySync.Client.cs" />
@@ -247,6 +248,7 @@
     <Compile Include="Assets\AKCondinoO.World\NavMeshCluster.cs" />
     <Compile Include="Assets\AKCondinoO.UIObjects\WindowDragArea.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Actors\Skills\Catalogue\MasterSlave\CallHomunculus\CallHomunculus.cs" />
+    <Compile Include="Assets\AKCondinoO.SimObjects\SimActors\SimInteractions\StateMachines\BookStateMachine.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Actors\Homunculi\Vanilmirth\VanilmirthAI.MySkill.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\_SimObject\SimHands.cs" />
     <Compile Include="Assets\AKCondinoO.SimObjects\RockBig_Desert_HighTower\RockBig_Desert_HighTower.cs" />
@@ -276,6 +278,7 @@
     <Compile Include="Assets\AKCondinoO\Sims\Actors\Skills\Catalogue\Healing\HealingSkill.cs" />
     <Compile Include="Assets\AKCondinoO\Voxels\Biomes\BiomesEnum.cs" />
     <Compile Include="Assets\AKCondinoO\InputHandler.cs" />
+    <Compile Include="Assets\AKCondinoO.SimObjects\BookInteractions.cs" />
     <Compile Include="Assets\AKCondinoO\UI\Fixed\FixedUI.CameraMode.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Actors\_SimActor\_BaseAI\_BaseAI.Motion\SimAnimatorController.cs" />
     <Compile Include="Assets\AKCondinoO.World\BiomeGraphNode.cs" />
@@ -294,13 +297,16 @@
     <Compile Include="Assets\AKCondinoO.ExternalCode\ricardojmendez\LibNoise.Unity\Noise2D.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\_SimObject\SimObject.AsInventoryItem.Transform.cs" />
     <Compile Include="Assets\AKCondinoO.Bootstrap\Input\InputAction.cs" />
+    <Compile Include="Assets\AKCondinoO.SimObjects\SimObject.Interactable.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Actors\_SimActor\_BaseAI\AStarPathfindingHelper.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Actors\Humanoid\HumanoidAnimatorControllerMotionUpdater.cs" />
     <Compile Include="Assets\AKCondinoO.Bootstrap\Input\InputBindingsAsset.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Actors\_SimActor\_BaseAI\BaseAI.Targeting.Combat.Hurtboxes.cs" />
     <Compile Include="Assets\AKCondinoO\MainCamera.PersistentData.cs" />
+    <Compile Include="Assets\AKCondinoO.SimObjects\SimActors\SimInteractions\StateMachines\OpenObjectAnimatorStateDefinition.cs" />
     <Compile Include="Assets\AKCondinoO.UIObjects\TabsContainer.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Actors\_SimActor\_BaseAI\AudioRange.cs" />
+    <Compile Include="Assets\AKCondinoO.SimObjects\Book.Interactable.cs" />
     <Compile Include="Assets\AKCondinoO.Bootstrap\GameSaveSystem.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Actors\Homunculi\HomunculusAI.Stats.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\_SimObject\Interactable.cs" />
@@ -505,6 +511,7 @@
     <Compile Include="Assets\AKCondinoO\Util\Util.cs" />
     <Compile Include="Assets\AKCondinoO\Util\ArrayHelper.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Actors\Skills\SkillBuffEffectsState.cs" />
+    <Compile Include="Assets\AKCondinoO.SimObjects\SimObjectAnimatorEventReceiver.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\_SimObject\SimInventoryItem.cs" />
     <Compile Include="Assets\AKCondinoO.SimObjects\SimObjectStatic.cs" />
     <Compile Include="Assets\AKCondinoO.UIObjects\ScrollView.cs" />
@@ -524,6 +531,7 @@
     <Compile Include="Assets\AKCondinoO.World\BiomeMaterialTable.cs" />
     <Compile Include="Assets\AKCondinoO\UI\Fixed\TheSims3CameraModeButton\FixedUI.ButtonPressEvents.TheSims3CameraModeButton.cs" />
     <Compile Include="Assets\AKCondinoO\UI\Fixed\FollowerCameraModeButton\FixedUI.ButtonPressEvents.FollowerCameraModeButton.cs" />
+    <Compile Include="Assets\AKCondinoO.SimObjects\Book.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Actors\Skills\Catalogue\MasterSlave\CallSlaveSkill.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Stats\SimObject.Stats.Luck.cs" />
     <Compile Include="Assets\AKCondinoO.ExternalCode\ricardojmendez\LibNoise.Unity\ModuleBase.cs" />

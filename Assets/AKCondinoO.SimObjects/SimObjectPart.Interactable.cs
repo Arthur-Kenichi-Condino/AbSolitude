@@ -51,8 +51,11 @@ namespace AKCondinoO.SimObjects{
              bool running=RunStateMachine(stateMachine,
               def=>{
                if(def is ToggleStateDefinition toggle){
-                return toggle.A is OpenObjectStateDefinition&&
-                       toggle.B is CloseObjectStateDefinition;
+                return
+                 (toggle.A is OpenObjectStateDefinition&&
+                  toggle.B is CloseObjectStateDefinition)||
+                 (toggle.A is OpenObjectAnimatorStateDefinition&&
+                  toggle.B is CloseObjectAnimatorStateDefinition);
                }
                return false;
               }

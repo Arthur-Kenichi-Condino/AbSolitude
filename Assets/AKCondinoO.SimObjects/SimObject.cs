@@ -11,7 +11,7 @@ using UnityEngine;
 using UnityEngine.AI;
 using static AKCondinoO.World.WorldChunkManagerConst;
 namespace AKCondinoO.SimObjects{
-    internal class SimObject:PoolableMonoBehaviour{
+    internal partial class SimObject:PoolableMonoBehaviour{
      internal Type simObjectType=>type??=GetType();private Type type;
      [SerializeField]internal string variant;
      [SerializeField]internal bool useInstancedRendering=false;
@@ -76,6 +76,9 @@ namespace AKCondinoO.SimObjects{
         }
         internal virtual void OnUpdate(){
          ValidateTransform();
+         if(simObjectAnimatorController!=null){
+          simObjectAnimatorController.OnUpdate();
+         }
         }
         internal virtual void JustUpdated(){
          doInitialization=false;

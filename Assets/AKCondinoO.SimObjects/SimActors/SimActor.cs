@@ -160,19 +160,28 @@ namespace AKCondinoO.SimActors{
          return simNavMeshAgentState.IsTraversing();
         }
         internal virtual bool HasReachedDestination(){
+         if(simNavMeshAgentState.Halted()){
+          return simDescription.simMovement.IsDestination(transform.position,simNavMeshAgent.stoppingDistance);
+         }
          return simNavMeshAgentState.HasReached();
         }
         internal virtual bool HasFailedToRoute(){
          return simNavMeshAgentState.RouteFail();
         }
         internal virtual bool RouteTo(Vector3 worldPosition){
-         return RouteToObjectRadius(worldPosition,null,null);
+         return RouteToObjectRadius(worldPosition,null,(Transform)null);
+        }
+        internal virtual bool RouteToObjectRadius(Vector3 worldPosition,InteractionSlot interactionSlot,SimObject simObject){
+         return RouteToObjectRadius(worldPosition,interactionSlot,simObject.transform);
         }
         internal virtual bool RouteToObjectRadius(Vector3 worldPosition,InteractionSlot interactionSlot,SimObjectPart simObjectPart){
+         return RouteToObjectRadius(worldPosition,interactionSlot,simObjectPart.transform);
+        }
+        internal virtual bool RouteToObjectRadius(Vector3 worldPosition,InteractionSlot interactionSlot,Transform target){
          if(interactionSlot!=null){
           worldPosition=interactionSlot.transform.position;
-         }else if(simObjectPart!=null){
-          worldPosition=simObjectPart.transform.position;
+         }else if(target!=null){
+          worldPosition=target.position;
          }
          return simDescription.simMovement.GoTo(worldPosition);
         }

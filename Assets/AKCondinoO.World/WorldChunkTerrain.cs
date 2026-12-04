@@ -10,7 +10,7 @@ namespace AKCondinoO.World{
      internal TerrainChunkNavMeshBuildData navMeshBuildData;
      internal MeshFilter meshFilter;
      internal MeshCollider meshCollider;
-     internal WorldChunkTerrainStateMachine terrainStateMachine;
+     protected WorldChunkTerrainStateMachine terrainStateMachine;
      public StateMachine stateMachine=>terrainStateMachine;
         internal void OnAwake(){
          builder=new(chunk,this);
@@ -20,7 +20,10 @@ namespace AKCondinoO.World{
          navMeshBuildData=new(chunk,this);
          var stateDefinitions=new StateDefinition[]{
          };
-         terrainStateMachine=new(this,stateDefinitions);
+         BuildStateMachine(this,stateDefinitions);
+        }
+        public virtual StateMachine BuildStateMachine(IInteractable interactable,StateDefinition[]stateDefinitions){
+         return terrainStateMachine=new WorldChunkTerrainStateMachine(interactable,stateDefinitions);
         }
         internal void OnManualDestroy(){
          if(meshFilter!=null){

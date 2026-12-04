@@ -6,6 +6,7 @@ using static AKCondinoO.SimActors.SimActor;
 namespace AKCondinoO.SimActors{
     [CreateAssetMenu(menuName="AKCondinoO/Sims/Control/SimMovement")]
     internal class SimMovement:SimDescriptionElement{
+     [SerializeField]protected float canTeleportAfterSeconds=10f;
      protected CharacterController simCharacterController;
      protected NavMeshAgent simNavMeshAgent;
         internal override SimDescriptionElement InstancedFor(SimDescription simDescription){
@@ -19,12 +20,31 @@ namespace AKCondinoO.SimActors{
          moveVector=Vector3.zero;
          verticalMotion=0;
          movementDelta=Vector3.zero;
+         shouldTeleportTimer=0f;
         }
      private Vector3 moveVector;
      private float verticalMotion;
      internal Vector3 movementDelta;
+     internal float shouldTeleportTimer;
         internal virtual void OnTick(SimActor sim){
          if(sim.simNavMeshAgentState.NotFollowingPath()){
+          ref var ctx=ref sim.navMeshAgentPathContext;
+          if(ctx.isNavigationRequested){
+           shouldTeleportTimer+=Time.deltaTime;
+           if(shouldTeleportTimer>=canTeleportAfterSeconds){
+            if(sim.simNavMeshAgentState.RouteFail()||
+             sim.simNavMeshAgentState.Halted()
+            ){
+             if(Teleport(ctx.desiredDestination)){
+              shouldTeleportTimer=0f;
+             }
+            }
+           }
+          }else{
+           shouldTeleportTimer=0f;
+          }
+         }else{
+          shouldTeleportTimer=0f;
          }
          var controller=simCharacterController;
          if(sim.doInitialization){
@@ -56,6 +76,57 @@ namespace AKCondinoO.SimActors{
           simNavMeshAgent.transform.localPosition=Vector3.zero;
          }
         }
+        internal virtual bool Teleport(Vector3 worldPosition){
+         var sim=this.sim;
+         var controller=simCharacterController;
+         var agent=simNavMeshAgent;
+         if(sim==null){
+          return false;
+         }
+         Vector3 originalPosition=sim.transform.position;
+         bool agentEnabled=agent!=null&&agent.enabled;
+         bool controllerEnabled=controller!=null&&controller.enabled;
+         bool wasStopped=agentEnabled&&agent.isStopped;
+         if(agentEnabled){
+          agent.isStopped=true;
+          agent.ResetPath();
+         }
+         if(controller!=null){
+          controller.enabled=false;
+         }
+         sim.transform.position=worldPosition;
+         if(controller!=null){
+          controller.transform.position=worldPosition;
+         }
+         bool teleported=true;
+         if(agentEnabled){
+          teleported=agent.Warp(worldPosition);
+         }
+         if(!teleported){
+          sim.transform.position=originalPosition;
+          if(controller!=null){
+           controller.transform.position=originalPosition;
+          }
+          if(agentEnabled){
+           agent.Warp(originalPosition);
+           agent.isStopped=wasStopped;
+          }
+          if(controller!=null){
+           controller.enabled=controllerEnabled;
+          }
+          return false;
+         }
+         if(agentEnabled){
+          agent.isStopped=wasStopped;
+         }
+         if(controller!=null){
+          controller.enabled=controllerEnabled;
+         }
+         moveVector=Vector3.zero;
+         verticalMotion=0f;
+         movementDelta=Vector3.zero;
+         return true;
+        }
         internal virtual bool GoTo(Vector3 worldPosition){
          //Logs.Debug(()=>"worldPosition:"+worldPosition);
          var agent=simNavMeshAgent;
@@ -65,6 +136,8 @@ namespace AKCondinoO.SimActors{
           return false;
          }
          if(state.Halted()){
+          ctx.isNavigationRequested=true;
+          ctx.desiredDestination=worldPosition;
           return true;
          }
          float tolerance=agent.stoppingDistance;
@@ -91,9 +164,13 @@ namespace AKCondinoO.SimActors{
          ref var ctx=ref sim.navMeshAgentPathContext;
          float tolerance=agent.stoppingDistance;
          if(ctx.hasDesiredDestination){
-          return(ctx.desiredDestination-target).sqrMagnitude<=tolerance*tolerance;
+          return IsDestination(target,tolerance);
          }
          return false;
+        }
+        internal bool IsDestination(Vector3 target,float tolerance){
+         ref var ctx=ref sim.navMeshAgentPathContext;
+         return(ctx.desiredDestination-target).sqrMagnitude<=tolerance*tolerance;
         }
     }
 }

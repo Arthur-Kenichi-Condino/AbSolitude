@@ -36,7 +36,7 @@ namespace AKCondinoO.World{
          navMeshProvider.Destroy();
          foreach(var kvp in chunks){
           var cnk=kvp.Value;
-          cnk.OnPool();
+          cnk.OnReturnToWorldPool();
          }
          toDestroyModules.AddRange(chunks.Values);
          chunkRef.Clear();
@@ -71,7 +71,7 @@ namespace AKCondinoO.World{
            cRefPool.Return(cRef);
            chunkRef.Remove(cCoord);
            if(chunks.Remove(cCoord,out var cnk)){
-            cnk.OnPool();
+            cnk.OnReturnToWorldPool();
             chunkPool.Return(cnk);
            }
           }

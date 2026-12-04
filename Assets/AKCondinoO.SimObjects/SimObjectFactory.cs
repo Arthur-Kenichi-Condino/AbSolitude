@@ -6,6 +6,7 @@ using AKCondinoO.Utilities;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
 namespace AKCondinoO.SimObjects{
@@ -19,6 +20,7 @@ namespace AKCondinoO.SimObjects{
      private Animator prefabAnimator;
      private SimObjectAnimatorController prefabAnimatorController;
      private Mesh colliderMesh;
+     private Mesh skinnedMeshCollider;
      private StateDefinition[]stateDefinitions;
      private SimObjectPartData[]partsData;
      struct SimObjectPartData{
@@ -61,6 +63,11 @@ namespace AKCondinoO.SimObjects{
           prefabSkinnedMeshRenderer=prefabMeshObject.GetComponentInChildren<SkinnedMeshRenderer>();
           if(prefabSkinnedMeshRenderer!=null){
            Logs.Debug(()=>"'this prefab uses SkinnedMeshRenderer and may contain animations':"+prefabMeshObject);
+           prefabAnimator=prefabMeshObject.GetComponent<Animator>();
+           if(prefabAnimator!=null){
+            prefabAnimatorController=prefabMeshObject.GetComponentInChildren<SimObjectAnimatorController>();
+           }
+           TryGetSkinnedMesh(prefabSkinnedMeshRenderer,prefabAnimator,prefabAnimatorController,out skinnedMeshCollider);
           }
           var stateDefinitionComponents=prefabMeshObject.GetComponentsInChildren<StateDefinition>();
           stateDefinitions=stateDefinitionComponents.Where(s=>s.transform.parent==prefabMeshObject.transform).ToArray();
@@ -102,6 +109,35 @@ namespace AKCondinoO.SimObjects{
          if(mesh==null||subMeshes==null||subMeshes.Length<=0)return null;
          return MeshHelper.BuildColliderMeshFromSubMeshes(mesh,subMeshes);
         }
+        private static bool TryGetSkinnedMesh(
+         SkinnedMeshRenderer renderer,
+         Animator animator,
+         SimObjectAnimatorController controller,
+         out Mesh mesh
+        ){
+         mesh=null;
+         if(renderer==null||animator==null||controller==null)return false;
+         int layerIndex=animator.GetLayerIndex(controller.motionsConfigurationScriptableObject.defaultAnimatorLayer);
+         int defaultStateHash=Animator.StringToHash(
+          controller.motionsConfigurationScriptableObject.defaultAnimatorLayer+
+          "."+
+          controller.motionsConfigurationScriptableObject.defaultAnimatorStateOrBlendTree
+         );
+         bool wasEnabled=animator.enabled;
+         var previousCullingMode=animator.cullingMode;
+         animator.enabled=true;
+         animator.cullingMode=AnimatorCullingMode.AlwaysAnimate;
+         animator.Rebind();
+         animator.Play(defaultStateHash,layerIndex,controller.motionsConfigurationScriptableObject.defaultSimMotionTime);
+         animator.Update(0f);
+         mesh=new Mesh{
+          name=renderer.sharedMesh.name+"PhysicsCollider"
+         };
+         renderer.BakeMesh(mesh);
+         animator.cullingMode=previousCullingMode;
+         animator.enabled=wasEnabled;
+         return true;
+        }
         internal void Destroy(bool destroy=false){
          pool.Destroy(destroy);
          prefabMeshObject  =null;
@@ -109,6 +145,9 @@ namespace AKCondinoO.SimObjects{
          prefabMeshFilter  =null;
          if(colliderMesh!=null){
           GameObject.Destroy(colliderMesh);colliderMesh=null;
+         }
+         if(skinnedMeshCollider!=null){
+          GameObject.Destroy(skinnedMeshCollider);skinnedMeshCollider=null;
          }
          if(partsData!=null){
           for(int i=0;i<partsData.Length;i++){
@@ -172,6 +211,11 @@ namespace AKCondinoO.SimObjects{
          simObject.id=0;
         }
         internal void SetupSimObject(T simObject){
+         if(simObject is IInteractable interactable){
+          if(interactable.stateMachine==null){
+           interactable.BuildStateMachine(interactable,stateDefinitions);
+          }
+         }
          if(!RegisterForInstancedRendering(simObject)){
           SetupRenderer(simObject);
          }
@@ -200,11 +244,9 @@ namespace AKCondinoO.SimObjects{
            ref simObject.simObjectSkinnedMeshRenderer,
            prefabSkinnedMeshRenderer,ref simObject.bones,simObject.boneMap
           );
-          prefabAnimator=prefabMeshObject.GetComponent<Animator>();
           if(prefabAnimator!=null){
            Logs.Debug(()=>"'this prefab has an Animator':"+prefabAnimator);
            CloneAnimator(prefabAnimator,ref simObject.animator,simObject.simObjectRendererComponents.transform);
-           prefabAnimatorController=prefabMeshObject.GetComponentInChildren<SimObjectAnimatorController>();
            if(prefabAnimatorController!=null){
             Logs.Debug(()=>"'this prefab has SimAnimatorController for animations':"+prefabAnimatorController);
             SetupAnimatorController(prefabAnimatorController,ref simObject.simObjectAnimatorController,simObject.simObjectRendererComponents.transform,simObject);
@@ -219,32 +261,6 @@ namespace AKCondinoO.SimObjects{
            prefabMeshFilter
           );
          }
-        }
-        private static void SetupMeshRenderer(
-         Transform root,
-         ref MeshRenderer renderer,
-         ref MeshFilter   filter,
-         MeshRenderer sourceRenderer,
-         MeshFilter   sourceFilter
-        ){
-         if(renderer!=null)return;
-         renderer=root.gameObject.AddComponent<MeshRenderer>();
-         filter  =root.gameObject.AddComponent<MeshFilter  >();
-         if(sourceRenderer!=null&&TryGetMesh(sourceFilter,out var mesh)){
-          filter.sharedMesh=mesh;
-          CopyRendererProperties(sourceRenderer,renderer);
-         }
-        }
-        private static void CopyRendererProperties(MeshRenderer source,MeshRenderer target){
-         target.sharedMaterials     =source.sharedMaterials     ;
-         target.shadowCastingMode   =source.shadowCastingMode   ;
-         target.receiveShadows      =source.receiveShadows      ;
-         target.renderingLayerMask  =source.renderingLayerMask  ;
-         target.lightProbeUsage     =source.lightProbeUsage     ;
-         target.reflectionProbeUsage=source.reflectionProbeUsage;
-         target.probeAnchor         =source.probeAnchor         ;
-         target.motionVectorGenerationMode=source.motionVectorGenerationMode;
-         target.allowOcclusionWhenDynamic =source.allowOcclusionWhenDynamic ;
         }
         private static void SetupSkinnedMeshRenderer(
          Transform root,
@@ -339,19 +355,64 @@ namespace AKCondinoO.SimObjects{
         ){
          if(target!=null)return;
          target=UnityEngine.GameObject.Instantiate(source,targetRoot);
-         target.Build(simObject);
+         var eventReceiver=targetRoot.AddComponent<SimObjectAnimatorEventReceiver>();
+         target.Build(simObject,eventReceiver);
+        }
+        private static void SetupMeshRenderer(
+         Transform root,
+         ref MeshRenderer renderer,
+         ref MeshFilter   filter,
+         MeshRenderer sourceRenderer,
+         MeshFilter   sourceFilter
+        ){
+         if(renderer!=null)return;
+         renderer=root.gameObject.AddComponent<MeshRenderer>();
+         filter  =root.gameObject.AddComponent<MeshFilter  >();
+         if(sourceRenderer!=null&&TryGetMesh(sourceFilter,out var mesh)){
+          filter.sharedMesh=mesh;
+          CopyRendererProperties(sourceRenderer,renderer);
+         }
+        }
+        private static void CopyRendererProperties(MeshRenderer source,MeshRenderer target){
+         target.sharedMaterials     =source.sharedMaterials     ;
+         target.shadowCastingMode   =source.shadowCastingMode   ;
+         target.receiveShadows      =source.receiveShadows      ;
+         target.renderingLayerMask  =source.renderingLayerMask  ;
+         target.lightProbeUsage     =source.lightProbeUsage     ;
+         target.reflectionProbeUsage=source.reflectionProbeUsage;
+         target.probeAnchor         =source.probeAnchor         ;
+         target.motionVectorGenerationMode=source.motionVectorGenerationMode;
+         target.allowOcclusionWhenDynamic =source.allowOcclusionWhenDynamic ;
         }
         private void SetupCollider(T simObject){
-         if(colliderMesh==null)return;
+         if(prefabMeshObject==null)return;
          CopyLocalTransform(
           prefabMeshObject.transform,
           simObject.simObjectCollisionComponents.transform
          );
-         SetupMeshCollider(
-          simObject.simObjectCollisionComponents.transform,
-          colliderMesh,
-          ref simObject.simObjectMeshCollider
-         );
+         if(skinnedMeshCollider!=null){
+          SetupSkinnedMeshCollider(
+           simObject.simObjectCollisionComponents.transform,
+           skinnedMeshCollider,
+           ref simObject.simObjectMeshCollider
+          );
+         }else if(colliderMesh!=null){
+          SetupMeshCollider(
+           simObject.simObjectCollisionComponents.transform,
+           colliderMesh,
+           ref simObject.simObjectMeshCollider
+          );
+         }
+        }
+        private static MeshCollider SetupSkinnedMeshCollider(
+         Transform root,
+         Mesh mesh,
+         ref MeshCollider collider
+        ){
+         if(mesh==null||collider!=null)return collider;
+         collider=root.gameObject.AddComponent<MeshCollider>();
+         collider.sharedMesh=mesh;
+         return collider;
         }
         private static MeshCollider SetupMeshCollider(
          Transform root,
@@ -412,7 +473,7 @@ namespace AKCondinoO.SimObjects{
           var partData=partsData[i];
           var part=GameObject.Instantiate(partData.partPrefab);
           part.transform.SetParent(simObject.simObjectPartsRoot,false);
-          part.partStateMachine=new(part,partData.partStateDefinitions);
+          part.BuildStateMachine(part,partData.partStateDefinitions);
           part.holder=simObject;
           CopyLocalTransform(
            partData.partMeshPrefab.transform,

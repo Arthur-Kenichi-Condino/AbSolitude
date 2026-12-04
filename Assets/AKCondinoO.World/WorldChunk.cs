@@ -89,7 +89,7 @@ namespace AKCondinoO.World{
          simObjects.Add(simObject);
         }
      private bool pooled;
-        internal void OnPool(){
+        internal void OnReturnToWorldPool(){
          terrain.OnChunkPool();
          pooled=true;
          foreach(var simObject in simObjects){

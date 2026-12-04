@@ -19,6 +19,7 @@ namespace AKCondinoO.SimActors.SimInteractions{
           if(interaction!=null){
            //Logs.Debug(()=>"'run interaction':"+interaction);
            if(!interaction.Running()){
+            Logs.Debug(()=>"'interaction ended':"+interaction);
             interaction=null;
            }
            ran=true;
@@ -26,6 +27,7 @@ namespace AKCondinoO.SimActors.SimInteractions{
           if(interaction==null){
            if(interactionQueue.Count>0){
             interaction=interactionQueue.Dequeue();
+            Logs.Debug(()=>"'interaction dequeued':"+interaction);
             ran=false;
            }
           }
