@@ -13,6 +13,22 @@ namespace AKCondinoO.SimObjects{
          internal int motionId;
          internal int layerIndex;
          internal int stateHash;
+         internal int speedMultiplierParameterHash;
+         internal int timeParameterHash;
+         internal SimObjectAnimatorMotionRuntime runtime;
+        }
+        internal class SimObjectAnimatorMotionRuntime{
+         internal SimObjectAnimatorMotion motion;
+         internal bool isLooping;
+         internal float multiplier;
+         internal bool isActive;
+         internal float normalizedTime;
+         internal float previousNormalizedTime;
+         internal int loopCount;
+         internal int lastLoopCount;
+         internal bool hasStarted;
+         internal bool completed;
+         internal bool interrupted;
         }
         internal void Build(SimObject simObject,SimObjectAnimatorEventReceiver eventReceiver){
          var motionsConfiguration=motionsConfigurationScriptableObject;
@@ -32,7 +48,13 @@ namespace AKCondinoO.SimObjects{
            motionId=motionId,
            layerIndex=layerIndex,
            stateHash=stateHash,
+           speedMultiplierParameterHash=Animator.StringToHash(motionDefinition.animatorStateSpeedMultiplier),
+           timeParameterHash           =Animator.StringToHash(motionDefinition.animatorStateTimeParameter  ),
           };
+          var motionRuntime=new SimObjectAnimatorMotionRuntime{
+           motion=motion,
+          };
+          motion.runtime=motionRuntime;
           motionsById .Add(motionId ,motion);
           statesByHash.Add(stateHash,motion);
           if(!currentMotionsByLayer.ContainsKey(layerIndex)){
@@ -45,8 +67,10 @@ namespace AKCondinoO.SimObjects{
         }
      internal readonly Dictionary<int,SimObjectAnimatorCurrentMotions>currentMotionsByLayer=new();
         internal class SimObjectAnimatorCurrentMotions{
-         internal SimObjectAnimatorMotion current;
-         internal SimObjectAnimatorMotion next;
+         internal float layerWeight;
+         internal bool isInTransition;
+         internal SimObjectAnimatorMotionRuntime current;
+         internal SimObjectAnimatorMotionRuntime next;
         }
         internal void OnUpdate(){
          UpdateCurrentMotions();
@@ -57,17 +81,47 @@ namespace AKCondinoO.SimObjects{
           int layerIndex=layer.Key;
           var currentMotions=layer.Value;
           AnimatorStateInfo currentState=animator.GetCurrentAnimatorStateInfo(layerIndex);
-          statesByHash.TryGetValue(currentState.fullPathHash,out currentMotions.current);
+          currentMotions.layerWeight=animator.GetLayerWeight(layerIndex);
+          currentMotions.current=null;
+          if(statesByHash.TryGetValue(currentState.fullPathHash,out var currentMotion)){
+           var currentRuntimeMotion=currentMotion.runtime;
+           currentMotions.current=currentRuntimeMotion;
+           UpdateRuntime(layerIndex,currentState,currentMotion,currentRuntimeMotion);
+          }
           currentMotions.next=null;
           if(animator.IsInTransition(layerIndex)){
            AnimatorStateInfo nextState=animator.GetNextAnimatorStateInfo(layerIndex);
            if(statesByHash.TryGetValue(nextState.fullPathHash,out var nextMotion)){
-            if(nextMotion!=currentMotions.current){
-             currentMotions.next=nextMotion;
+            var nextRuntimeMotion=nextMotion.runtime;
+            if(nextRuntimeMotion!=currentMotions.current){
+             currentMotions.next=nextRuntimeMotion;
+             UpdateRuntime(layerIndex,nextState,nextMotion,nextRuntimeMotion,true);
             }
            }
           }
          }
+        }
+        void UpdateRuntime(int layerIndex,AnimatorStateInfo state,SimObjectAnimatorMotion motion,SimObjectAnimatorMotionRuntime motionRuntime,bool isNext=false){
+         var animator=simObject.animator;
+         if(!isNext&&motionRuntime.isActive){
+          motionRuntime.previousNormalizedTime=motionRuntime.normalizedTime;
+          if(state.length>0f){
+           motionRuntime.hasStarted=true;
+           motionRuntime.normalizedTime+=
+            Time.deltaTime/state.length*Mathf.Abs(state.speed)*motionRuntime.multiplier;
+          }
+          animator.SetFloat(motion.timeParameterHash,motionRuntime.normalizedTime);
+          motionRuntime.lastLoopCount=motionRuntime.loopCount;
+          motionRuntime.loopCount=Mathf.FloorToInt(motionRuntime.normalizedTime);
+          bool wasCompleted=motionRuntime.completed;
+          motionRuntime.completed=IsCompleted(state,motionRuntime);
+          if(!wasCompleted&&motionRuntime.completed){
+           motionRuntime.isActive=false;
+          }
+         }
+        }
+        bool IsCompleted(AnimatorStateInfo state,SimObjectAnimatorMotionRuntime runtime){
+         return!runtime.isLooping&&runtime.normalizedTime>=1f;
         }
         internal bool IsMotionPlaying(string simMotion){
          return IsMotionPlaying(Animator.StringToHash(simMotion));
@@ -79,8 +133,8 @@ namespace AKCondinoO.SimObjects{
          if(!currentMotionsByLayer.TryGetValue(motion.layerIndex,out var currentMotions)){
           return false;
          }
-         return currentMotions.current==motion||
-                currentMotions.next==motion;
+         return currentMotions.current?.motion==motion||
+                currentMotions.next   ?.motion==motion;
         }
         internal bool TryPlayMotion(string simMotion,float transitionDuration=0.05f){
          int motionId=Animator.StringToHash(simMotion);
@@ -90,6 +144,30 @@ namespace AKCondinoO.SimObjects{
          if(!motionsById.TryGetValue(motionId,out var motion)){
           return false;
          }
+         var runtime=motion.runtime;
+         runtime.isActive=true;
+         runtime.multiplier=simObject.animator.GetFloat(motion.speedMultiplierParameterHash);
+         runtime.normalizedTime=0f;
+         runtime.previousNormalizedTime=runtime.normalizedTime;
+         runtime.loopCount=0;
+         runtime.lastLoopCount=0;
+         runtime.hasStarted=false;
+         runtime.completed=false;
+         runtime.interrupted=false;
+         var currentMotions=currentMotionsByLayer[motion.layerIndex];
+         if(currentMotions.current!=null&&
+            currentMotions.current!=runtime){
+          currentMotions.current.isActive=false;
+          currentMotions.current.completed=false;
+          currentMotions.current.interrupted=true;
+         }
+         if(currentMotions.next!=null&&
+            currentMotions.next!=runtime){
+          currentMotions.next.isActive=false;
+          currentMotions.next.completed=false;
+          currentMotions.next.interrupted=true;
+         }
+         simObject.animator.SetFloat(motion.timeParameterHash,0f);
          simObject.animator.CrossFade(
           motion.stateHash,
           transitionDuration,
@@ -105,11 +183,8 @@ namespace AKCondinoO.SimObjects{
          if(!motionsById.TryGetValue(motionId,out var motion)){
           return false;
          }
-         var animator=simObject.animator;
-         AnimatorStateInfo stateInfo=animator.GetCurrentAnimatorStateInfo(motion.layerIndex);
-         return stateInfo.fullPathHash==motion.stateHash&&
-                !animator.IsInTransition(motion.layerIndex)&&
-                stateInfo.normalizedTime>=1f;
+         Logs.Debug(()=>"IsMotionCompleted:"+motion.definition.simMotion+":"+motion.runtime.completed);
+         return motion.runtime.completed;
         }
     }
 }

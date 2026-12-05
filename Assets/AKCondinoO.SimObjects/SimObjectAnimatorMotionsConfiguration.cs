@@ -18,5 +18,10 @@ namespace AKCondinoO.SimObjects{
      [SerializeField]internal string animatorStateOrBlendTree;
      [SerializeField]internal string animatorStateSpeedMultiplier;
      [SerializeField]internal string animatorStateTimeParameter;
+     [SerializeField]internal List<SimObjectAnimatorMotionEventDefinition>events=new();
+    }
+    [Serializable]internal class SimObjectAnimatorMotionEventDefinition{
+     [SerializeField]internal int eventId;
+     [SerializeField,Range(0f,1f)]internal float normalizedTime;
     }
 }
