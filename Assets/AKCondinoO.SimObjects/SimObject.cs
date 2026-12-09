@@ -20,6 +20,7 @@ namespace AKCondinoO.SimObjects{
      [SerializeField]internal GameObject meshPrefab;
      internal GroundingPlane groundingPlane;
      [SerializeField]internal int[]useMeshObjectSubMeshesForCollider;
+     [SerializeField]internal GameObject simObjectSkeletonComponents;
      [SerializeField]internal GameObject simObjectRendererComponents;
      [SerializeField]internal GameObject simObjectCollisionComponents;
      [SerializeField]internal GameObject simObjectAIComponents;
@@ -28,11 +29,14 @@ namespace AKCondinoO.SimObjects{
      internal MeshRenderer simObjectMeshRenderer;
      internal MeshFilter   simObjectMeshFilter;
      internal SkinnedMeshRenderer simObjectSkinnedMeshRenderer;
+     internal Transform armature;
      internal Transform[]bones=new Transform[0]{};
      internal readonly Dictionary<Transform,Transform>boneMap=new();
      internal Animator animator;
+     internal SimObjectSkeleton simObjectSkeleton;
      internal SimObjectAnimatorController simObjectAnimatorController;
-     internal MeshCollider simObjectMeshCollider;
+     internal SimObjectCollisionController simObjectCollisionController;
+     internal SimObjectCollisionVolume simObjectCollisionVolume;
      internal NavMeshObstacle simObjectNavMeshObstacle;
      internal NavMeshBuildSource simObjectNavMeshSource;
      internal List<SimObjectPart>simObjectParts=new();

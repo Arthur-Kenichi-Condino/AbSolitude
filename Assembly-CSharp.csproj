@@ -51,6 +51,7 @@
   <ItemGroup>
     <Compile Include="Assets\AKCondinoO.SimObjects\SimActors\SimInteractions\StateMachines\SimObjectPartStateMachine.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Actors\_SimActor\_BaseAI\_BaseAI.IsUsingAI\AIUtil.cs" />
+    <Compile Include="Assets\AKCondinoO.SimObjects\SimObjectSkeletonResolver.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Actors\Skills\Catalogue\Area\SkillAoE.cs" />
     <Compile Include="Assets\AKCondinoO.World\WorldSaveSystem.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Stats\SimObject.Stats.Sanity.cs" />
@@ -248,10 +249,12 @@
     <Compile Include="Assets\AKCondinoO.World\NavMeshCluster.cs" />
     <Compile Include="Assets\AKCondinoO.UIObjects\WindowDragArea.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Actors\Skills\Catalogue\MasterSlave\CallHomunculus\CallHomunculus.cs" />
+    <Compile Include="Assets\AKCondinoO.SimObjects\SimObjectCollisionController.cs" />
     <Compile Include="Assets\AKCondinoO.SimObjects\SimActors\SimInteractions\StateMachines\BookStateMachine.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Actors\Homunculi\Vanilmirth\VanilmirthAI.MySkill.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\_SimObject\SimHands.cs" />
     <Compile Include="Assets\AKCondinoO.SimObjects\RockBig_Desert_HighTower\RockBig_Desert_HighTower.cs" />
+    <Compile Include="Assets\AKCondinoO.SimObjects\SimObjectSkeleton.cs" />
     <Compile Include="Assets\AKCondinoO\Voxels\Terrain\VoxelTerrainSendEditDataToServerMultithreaded.cs" />
     <Compile Include="Assets\AKCondinoO.World\WorldChunkTerrain.Interactable.cs" />
     <Compile Include="Assets\AKCondinoO\InputHandler.Command.cs" />
@@ -410,6 +413,7 @@
     <Compile Include="Assets\AKCondinoO\Sims\Trees\_SimTree\SimTree.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Actors\Humanoid\Human\HumanAnimatorControllerMotionUpdater.cs" />
     <Compile Include="Assets\AKCondinoO.Utilities\DictionaryAddRangeHelper.cs" />
+    <Compile Include="Assets\AKCondinoO.SimObjects\SimObjectSkeletonDefinition.cs" />
     <Compile Include="Assets\AKCondinoO.World\ChunkSimObjectSpawner.cs" />
     <Compile Include="Assets\AKCondinoO.World\WorldChunk.cs" />
     <Compile Include="Assets\AKCondinoO.ExternalCode\ricardojmendez\LibNoise.Unity\Utils.cs" />
@@ -419,6 +423,7 @@
     <Compile Include="Assets\AKCondinoO.World\WorldChunkManagerConst.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Actors\Skills\Catalogue\Movement\PositionChangeSkill.cs" />
     <Compile Include="Assets\AKCondinoO.ExternalCode\ricardojmendez\LibNoise.Unity\Operator\Scale.cs" />
+    <Compile Include="Assets\AKCondinoO.SimObjects\SimObjectSkeletonConfiguration.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Actors\Skills\Catalogue\Area\SkillAoEManager.cs" />
     <Compile Include="Assets\AKCondinoO\Ambience\SunTransform.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Actors\_SimActor\_BaseAI\_BaseAI.IsUsingAI\BaseAI.IsUsingAI.OnFOLLOW_ST.cs" />

@@ -18,7 +18,9 @@ namespace AKCondinoO.SimObjects{
      private GroundingPlane groundingPlane;
      private SkinnedMeshRenderer prefabSkinnedMeshRenderer;
      private Animator prefabAnimator;
+     internal SimObjectSkeletonResolver prefabSkeletonResolver;
      private SimObjectAnimatorController prefabAnimatorController;
+     private SimObjectCollisionController prefabCollisionController;
      private Mesh colliderMesh;
      private Mesh skinnedMeshCollider;
      private StateDefinition[]stateDefinitions;
@@ -65,9 +67,17 @@ namespace AKCondinoO.SimObjects{
            Logs.Debug(()=>"'this prefab uses SkinnedMeshRenderer and may contain animations':"+prefabMeshObject);
            prefabAnimator=prefabMeshObject.GetComponent<Animator>();
            if(prefabAnimator!=null){
+            prefabSkeletonResolver=prefabMeshObject.GetComponentInChildren<SimObjectSkeletonResolver>();
+            if(prefabSkeletonResolver!=null){
+             prefabSkeletonResolver.Resolve();
+            }
             prefabAnimatorController=prefabMeshObject.GetComponentInChildren<SimObjectAnimatorController>();
            }
            TryGetSkinnedMesh(prefabSkinnedMeshRenderer,prefabAnimator,prefabAnimatorController,out skinnedMeshCollider);
+          }
+          prefabCollisionController=prefabMeshObject.GetComponentInChildren<SimObjectCollisionController>();
+          if(prefabCollisionController!=null){
+           Logs.Debug(()=>"'this prefab has a SimObjectCollisionController':"+prefabMeshObject);
           }
           var stateDefinitionComponents=prefabMeshObject.GetComponentsInChildren<StateDefinition>();
           stateDefinitions=stateDefinitionComponents.Where(s=>s.transform.parent==prefabMeshObject.transform).ToArray();
@@ -242,13 +252,21 @@ namespace AKCondinoO.SimObjects{
           SetupSkinnedMeshRenderer(
            simObject.simObjectRendererComponents.transform,
            ref simObject.simObjectSkinnedMeshRenderer,
-           prefabSkinnedMeshRenderer,ref simObject.bones,simObject.boneMap
+           prefabSkinnedMeshRenderer,ref simObject.bones,simObject.boneMap,ref simObject.armature
           );
           if(prefabAnimator!=null){
            Logs.Debug(()=>"'this prefab has an Animator':"+prefabAnimator);
            CloneAnimator(prefabAnimator,ref simObject.animator,simObject.simObjectRendererComponents.transform);
+           if(prefabSkeletonResolver!=null){
+            CopyLocalTransform(
+             prefabMeshObject.transform,
+             simObject.simObjectSkeletonComponents.transform
+            );
+            Logs.Debug(()=>"'this prefab has SimObjectSkeletonResolver for interactions':"+prefabSkeletonResolver);
+            SetupSkeletonResolver(prefabSkeletonResolver,ref simObject.simObjectSkeleton,simObject.simObjectSkeletonComponents.transform,simObject);
+           }
            if(prefabAnimatorController!=null){
-            Logs.Debug(()=>"'this prefab has SimAnimatorController for animations':"+prefabAnimatorController);
+            Logs.Debug(()=>"'this prefab has SimObjectAnimatorController for animations':"+prefabAnimatorController);
             SetupAnimatorController(prefabAnimatorController,ref simObject.simObjectAnimatorController,simObject.simObjectRendererComponents.transform,simObject);
            }
           }
@@ -265,18 +283,20 @@ namespace AKCondinoO.SimObjects{
         private static void SetupSkinnedMeshRenderer(
          Transform root,
          ref SkinnedMeshRenderer renderer,
-         SkinnedMeshRenderer sourceRenderer,ref Transform[]targetBones,Dictionary<Transform,Transform>targetBoneMap
+         SkinnedMeshRenderer sourceRenderer,ref Transform[]targetBones,Dictionary<Transform,Transform>targetBoneMap,
+         ref Transform armature
         ){
          if(renderer!=null)return;
          renderer=root.gameObject.AddComponent<SkinnedMeshRenderer>();
          if(sourceRenderer!=null){
-          CopySkinnedMeshRendererProperties(sourceRenderer,renderer,root,ref targetBones,targetBoneMap);
+          CopySkinnedMeshRendererProperties(sourceRenderer,renderer,root,ref targetBones,targetBoneMap,ref armature);
          }
         }
-        private static void CopySkinnedMeshRendererProperties(SkinnedMeshRenderer source,SkinnedMeshRenderer target,Transform targetRoot,ref Transform[]targetBones,Dictionary<Transform,Transform>targetBoneMap){
+        private static void CopySkinnedMeshRendererProperties(SkinnedMeshRenderer source,SkinnedMeshRenderer target,Transform targetRoot,ref Transform[]targetBones,Dictionary<Transform,Transform>targetBoneMap,ref Transform armature){
          targetBoneMap.Clear();
          var sourceArmature=source.rootBone.parent;
          var targetArmature=CloneArmature(sourceArmature,targetRoot,targetBoneMap);
+         armature=targetArmature;
          var sourceBones=source.bones;
          Array.Resize(ref targetBones,sourceBones.Length);
          for(int i=0;i<sourceBones.Length;i++){
@@ -347,6 +367,16 @@ namespace AKCondinoO.SimObjects{
          target.keepAnimatorStateOnDisable =source.keepAnimatorStateOnDisable;
          target.writeDefaultValuesOnDisable=source.writeDefaultValuesOnDisable;
         }
+        internal void SetupSkeletonResolver(
+         SimObjectSkeletonResolver source,
+         ref SimObjectSkeleton target,
+         Transform targetRoot,
+         T simObject
+        ){
+         if(target!=null)return;
+         target=targetRoot.AddComponent<SimObjectSkeleton>();
+         target.Setup(simObject,prefabSkeletonResolver);
+        }
         internal void SetupAnimatorController(
          SimObjectAnimatorController source,
          ref SimObjectAnimatorController target,
@@ -390,39 +420,55 @@ namespace AKCondinoO.SimObjects{
           prefabMeshObject.transform,
           simObject.simObjectCollisionComponents.transform
          );
+         SetupCollisionController(
+          prefabCollisionController,ref simObject.simObjectCollisionController,simObject.simObjectCollisionComponents.transform,simObject
+         );
          if(skinnedMeshCollider!=null){
           SetupSkinnedMeshCollider(
            simObject.simObjectCollisionComponents.transform,
            skinnedMeshCollider,
-           ref simObject.simObjectMeshCollider
+           ref simObject.simObjectCollisionVolume
           );
          }else if(colliderMesh!=null){
           SetupMeshCollider(
            simObject.simObjectCollisionComponents.transform,
            colliderMesh,
-           ref simObject.simObjectMeshCollider
+           ref simObject.simObjectCollisionVolume
           );
          }
         }
-        private static MeshCollider SetupSkinnedMeshCollider(
-         Transform root,
-         Mesh mesh,
-         ref MeshCollider collider
+        internal void SetupCollisionController(
+         SimObjectCollisionController source,
+         ref SimObjectCollisionController target,
+         Transform targetRoot,
+         T simObject
         ){
-         if(mesh==null||collider!=null)return collider;
-         collider=root.gameObject.AddComponent<MeshCollider>();
-         collider.sharedMesh=mesh;
-         return collider;
         }
-        private static MeshCollider SetupMeshCollider(
+        private static SimObjectCollisionVolume SetupSkinnedMeshCollider(
          Transform root,
          Mesh mesh,
-         ref MeshCollider collider
+         ref SimObjectCollisionVolume collisionVolume
         ){
-         if(mesh==null||collider!=null)return collider;
-         collider=root.gameObject.AddComponent<MeshCollider>();
+         if(mesh==null||collisionVolume!=null)return collisionVolume;
+         var collider=root.gameObject.AddComponent<MeshCollider>();
          collider.sharedMesh=mesh;
-         return collider;
+         collisionVolume=new(){
+          collider=collider,isActive=true,
+         };
+         return collisionVolume;
+        }
+        private static SimObjectCollisionVolume SetupMeshCollider(
+         Transform root,
+         Mesh mesh,
+         ref SimObjectCollisionVolume collisionVolume
+        ){
+         if(mesh==null||collisionVolume!=null)return collisionVolume;
+         var collider=root.gameObject.AddComponent<MeshCollider>();
+         collider.sharedMesh=mesh;
+         collisionVolume=new(){
+          collider=collider,isActive=true,
+         };
+         return collisionVolume;
         }
         private void SetupAI(T simObject){
          if(colliderMesh==null)return;
@@ -441,7 +487,7 @@ namespace AKCondinoO.SimObjects{
            transform=simObject.simObjectCollisionComponents.transform.localToWorldMatrix,//  ...deve ser atualizado sempre que o objeto é movido
            shape=NavMeshBuildSourceShape.Mesh,
            sourceObject=colliderMesh,
-           component=simObject.simObjectMeshCollider,
+           component=simObject.simObjectCollisionVolume.collider,
            area=0,
           };
          }
@@ -489,7 +535,7 @@ namespace AKCondinoO.SimObjects{
           SetupMeshCollider(
            part.simObjectPartCollisionComponents.transform,
            partData.colliderMesh,
-           ref part.simObjectPartMeshCollider
+           ref part.simObjectPartCollisionVolume
           );
           simObject.simObjectParts.Add(part);
          }

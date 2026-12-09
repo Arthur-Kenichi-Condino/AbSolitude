@@ -9,7 +9,7 @@ namespace AKCondinoO.SimObjects{
      [SerializeField]internal GameObject simObjectPartCollisionComponents;
      internal MeshRenderer simObjectPartMeshRenderer;
      internal MeshFilter   simObjectPartMeshFilter;
-     internal MeshCollider simObjectPartMeshCollider;
+     internal SimObjectCollisionVolume simObjectPartCollisionVolume;
      protected SimObjectPartStateMachine partStateMachine;
      public StateMachine stateMachine=>partStateMachine;
      internal SimObject holder;

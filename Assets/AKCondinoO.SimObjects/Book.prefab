@@ -93,6 +93,7 @@ MonoBehaviour:
   createNavMeshSource: 0
   meshPrefab: {fileID: 0}
   useMeshObjectSubMeshesForCollider: 
+  simObjectSkeletonComponents: {fileID: 5202002821328763524}
   simObjectRendererComponents: {fileID: 8782092504020385596}
   simObjectCollisionComponents: {fileID: 4927629105668255829}
   simObjectAIComponents: {fileID: 1351915894537827750}
@@ -111,6 +112,11 @@ Transform:
 --- !u!1 &4927629105668255829 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2134435657969575048, guid: aca27bc4849bb1b4f8bfc58fcb1972df, type: 3}
+  m_PrefabInstance: {fileID: 6484477011238540509}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &5202002821328763524 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1282478597783563865, guid: aca27bc4849bb1b4f8bfc58fcb1972df, type: 3}
   m_PrefabInstance: {fileID: 6484477011238540509}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &8782092504020385596 stripped
