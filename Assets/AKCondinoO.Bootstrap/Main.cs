@@ -29,6 +29,7 @@ namespace AKCondinoO.Bootstrap{
         }
         void Start(){
          if(singleton==this){
+          Logs.isPlaying=true;
           Logs.Debug(()=>"...hello, World! I'm alive! :D");
           Pool.MultithreadedReturnDispatcher.Initialize();
           ThreadDispatcher.Initialize(workerCount<=0?null:workerCount);
@@ -46,6 +47,7 @@ namespace AKCondinoO.Bootstrap{
           ActiveZone.ShutdownAny();
           Pool.MultithreadedReturnDispatcher.Shutdown();
           LeastRecentlyUsedCache.Shutdown();
+          Logs.isPlaying=false;
          }
          base.OnDestroy();
         }

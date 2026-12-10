@@ -50,6 +50,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Assets\AKCondinoO\Util\Editor\Boof\NetworkHashFinder.cs" />
+    <Compile Include="Assets\AKCondinoO.SimObjects\Editor\SimObjectAnimatorPreviewerEditor.cs" />
     <Compile Include="Assets\AKCondinoO.Bootstrap\Editor\BaseShaderGUI.cs" />
     <Compile Include="Assets\Editor\AnimTools\BlendTreeCopyPaste.cs" />
     <Compile Include="Assets\AKCondinoO.World\Editor\WorldChunkTerrainShaderGUI.cs" />

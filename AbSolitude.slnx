@@ -12,10 +12,9 @@
   <Project Path="Unity.Mathematics.csproj" />
   <Project Path="UMA_Examples.csproj" />
   <Project Path="Unity.Timeline.Editor.csproj" />
-  <Project Path="Unity.RenderPipelines.Core.Editor.csproj" />
-  <Project Path="Unity.Collections.csproj" />
-  <Project Path="UnityEngine.UI.csproj" />
   <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="Unity.RenderPipelines.Core.Editor.csproj" />
+  <Project Path="UnityEngine.UI.csproj" />
   <Project Path="Unity.Addressables.Editor.csproj" />
   <Project Path="Unity.MemoryProfiler.Editor.csproj" />
   <Project Path="Unity.ProBuilder.Poly2Tri.csproj" />
@@ -24,6 +23,7 @@
   <Project Path="Unity.VisualScripting.Core.Editor.csproj" />
   <Project Path="Unity.PerformanceTesting.Editor.csproj" />
   <Project Path="UnityEngine.TestRunner.csproj" />
+  <Project Path="Unity.Collections.csproj" />
   <Project Path="Unity.Burst.csproj" />
   <Project Path="Unity.Multiplayer.Tools.NetworkProfiler.Editor.csproj" />
   <Project Path="Unity.VisualScripting.Flow.Editor.csproj" />

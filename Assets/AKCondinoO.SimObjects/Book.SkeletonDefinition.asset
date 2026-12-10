@@ -12,11 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63608164d956b0f48ad4c4cc2dc93891, type: 3}
   m_Name: Book.SkeletonDefinition
   m_EditorClassIdentifier: Assembly-CSharp::AKCondinoO.SimObjects.SimObjectSkeletonDefinition
-  anchorDefinitions:
-  - id: Root
+  rootAnchorDefinition:
+    id: Root
     pathCanBeAnyOf:
     - Master
     required: 1
+  anchorDefinitions:
   - id: PageLeft
     pathCanBeAnyOf:
     - Master/Spine_LRoll/Pages.L/Target.L

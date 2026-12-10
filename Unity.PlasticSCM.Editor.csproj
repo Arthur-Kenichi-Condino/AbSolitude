@@ -398,8 +398,8 @@
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@ac5a9def1e96\Editor\Views\Merge\Gluon\IncomingChangesViewMenu.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@ac5a9def1e96\Editor\Views\Merge\Developer\SerializableMergeTabState.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@ac5a9def1e96\Editor\Views\PendingChanges\PendingMergeLinks\MergeLinkListViewItem.cs" />
-    <Compile Include="Library\PackageCache\com.unity.collab-proxy@ac5a9def1e96\Editor\Diff\Asset\Content\UnityObject\UnityObjectContents.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@ac5a9def1e96\Editor\UVCSToolbar\UVCSToolbar.cs" />
+    <Compile Include="Library\PackageCache\com.unity.collab-proxy@ac5a9def1e96\Editor\Diff\Asset\Content\UnityObject\UnityObjectContents.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@ac5a9def1e96\Editor\AssetMenu\Dialogs\AddToCloudDriveDialog.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@ac5a9def1e96\Editor\Topbar\TopbarButtons.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@ac5a9def1e96\Editor\Views\Locks\LocksListViewItem.cs" />

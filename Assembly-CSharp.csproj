@@ -54,8 +54,8 @@
     <Compile Include="Assets\AKCondinoO.SimObjects\SimObjectSkeletonResolver.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Actors\Skills\Catalogue\Area\SkillAoE.cs" />
     <Compile Include="Assets\AKCondinoO.World\WorldSaveSystem.cs" />
-    <Compile Include="Assets\AKCondinoO\Sims\Stats\SimObject.Stats.Sanity.cs" />
     <Compile Include="Assets\AKCondinoO.UIObjects\UIForms\UIUserControls\UIControls\UIControl.cs" />
+    <Compile Include="Assets\AKCondinoO\Sims\Stats\SimObject.Stats.Sanity.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Stats\SimObject.Stats.Integrity.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\_SimObject\SimObject.Targeting.Combat.cs" />
     <Compile Include="Assets\AKCondinoO.UIObjects\UIForms\UIUserControls\UIUserControl.cs" />
@@ -136,8 +136,8 @@
     <Compile Include="Assets\AKCondinoO\Voxels\Water\VoxelWaterEditing.cs" />
     <Compile Include="Assets\AKCondinoO.ExternalCode\ricardojmendez\LibNoise.Unity\Operator\Power.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Actors\_SimActor\_BaseAI\BaseAI.Inventory.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\ricardojmendez\LibNoise.Unity\Operator\Min.cs" />
     <Compile Include="Assets\AKCondinoO.SimObjects\SimActors\SimInteractions\StateMachines\CloseObjectAnimatorStateDefinition.cs" />
+    <Compile Include="Assets\AKCondinoO.ExternalCode\ricardojmendez\LibNoise.Unity\Operator\Min.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\_SimObject\SimObject.OnSkillUsed.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\_SimObject\NetworkSimObject.cs" />
     <Compile Include="Assets\AKCondinoO\Voxels\Terrain\VoxelArraySync.Client.cs" />
@@ -182,6 +182,7 @@
     <Compile Include="Assets\AKCondinoO\Sims\Actors\_SimActor\_BaseAI\BaseAI.Inventory.HandsUsage.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Trees\Pinus_elliottii_1\Pinus_elliottii_1.cs" />
     <Compile Include="Assets\AKCondinoO.SimObjects\InspectablePart.Interactable.cs" />
+    <Compile Include="Assets\AKCondinoO.SimObjects\SimObjectCollisionConfiguration.cs" />
     <Compile Include="Assets\AKCondinoO.SimObjects\SimObjectInstancedRendering.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Weapons\Rifle\_SimRifle\SimRifle.cs" />
     <Compile Include="Assets\AKCondinoO\ScreenInputUtil.cs" />
@@ -246,6 +247,7 @@
     <Compile Include="Assets\AKCondinoO.UIObjects\PinToggle.cs" />
     <Compile Include="Assets\AKCondinoO.UIObjects\UIForms\UIForm.cs" />
     <Compile Include="Assets\AKCondinoO\Util\FileUtil.cs" />
+    <Compile Include="Assets\AKCondinoO.SimObjects\SimObjectAnimatorPreview.cs" />
     <Compile Include="Assets\AKCondinoO.World\NavMeshCluster.cs" />
     <Compile Include="Assets\AKCondinoO.UIObjects\WindowDragArea.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Actors\Skills\Catalogue\MasterSlave\CallHomunculus\CallHomunculus.cs" />
@@ -318,8 +320,8 @@
     <Compile Include="Assets\AKCondinoO.ExternalCode\ricardojmendez\LibNoise.Unity\Properties\AssemblyInfo.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Actors\_SimActor\_BaseAI\BaseAI.Targeting.Combat.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Actors\_SimActor\_BaseAI\_BaseAI.Motion\BaseAI.Motion.UpdateMotion.cs" />
-    <Compile Include="Assets\AKCondinoO.Utilities\PhysicsUtil.cs" />
     <Compile Include="Assets\AKCondinoO.SimObjects\SimActors\SimDescriptionElement.cs" />
+    <Compile Include="Assets\AKCondinoO.Utilities\PhysicsUtil.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\_SimObject\SimObject.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Actors\Skills\Catalogue\MasterSlave\GenerateHomunculus\GenerateHomunculus.cs" />
     <Compile Include="Assets\AKCondinoO\Voxels\Biomes\Wasteland.cs" />
@@ -371,8 +373,8 @@
     <Compile Include="Assets\AKCondinoO\Networking\UnnamedMessageTypes.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Actors\_SimActor\_BaseAI\SimCharacterController.ProcessCommand.cs" />
     <Compile Include="Assets\AKCondinoO.PersistentData\SpawnMapFiles.cs" />
-    <Compile Include="Assets\AKCondinoO\Voxels\Terrain\MarchingCubesTerrain.cs" />
     <Compile Include="Assets\AKCondinoO.SimObjects\SimActors\SimInteractions\StateMachines\StateMachine.cs" />
+    <Compile Include="Assets\AKCondinoO\Voxels\Terrain\MarchingCubesTerrain.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Actors\Skills\Catalogue\Area\AreaSkill.cs" />
     <Compile Include="Assets\AKCondinoO.ExternalCode\ricardojmendez\LibNoise.Unity\Operator\Displace.cs" />
     <Compile Include="Assets\AKCondinoO.Ambience\SimulationTime.cs" />
@@ -434,6 +436,7 @@
     <Compile Include="Assets\AKCondinoO\Ambience\SimTime.cs" />
     <Compile Include="Assets\AKCondinoO\SimObjectToSpriteTool\SimObjectScreenshotHelper.cs" />
     <Compile Include="Assets\AKCondinoO\Voxels\Terrain\VoxelTerrainGetFileEditDataToNetSyncMultithreaded.cs" />
+    <Compile Include="Assets\AKCondinoO.SimObjects\SimObjectCollisionVolumeDefinition.cs" />
     <Compile Include="Assets\AKCondinoO\Voxels\Terrain\VoxelTerrainChunkUnnamedMessageHandler.Server.cs" />
     <Compile Include="Assets\AKCondinoO.SimObjects\SimActors\SimInteractions\InteractionSlot.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Actors\_SimActor\_BaseAI\BaseAI.NavMeshAgent.Pathfinding.cs" />
@@ -511,6 +514,7 @@
     <Compile Include="Assets\AKCondinoO.UIObjects\TabButton.cs" />
     <Compile Include="Assets\AKCondinoO\UI\StatBar.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\_SimObject\PersistentSimInventoryDataSavingMultithreaded.cs" />
+    <Compile Include="Assets\AKCondinoO.SimObjects\SimObjectAnimatorPreviewer.cs" />
     <Compile Include="Assets\AKCondinoO.World\TerrainChunkBuilder.cs" />
     <Compile Include="Assets\AKCondinoO.World\WorldChunkSpawning.cs" />
     <Compile Include="Assets\AKCondinoO\Util\Util.cs" />

@@ -5,6 +5,7 @@ using System.Runtime.CompilerServices;
 using UnityEngine;
 namespace AKCondinoO.Bootstrap{
     internal static class Logs{
+     internal static bool isPlaying=false;
      internal static bool enableAll=false;
      internal static bool isDirectWrite=false;
      internal static bool autoFlush=true;
@@ -60,7 +61,7 @@ namespace AKCondinoO.Bootstrap{
         ){
          if(!condition){return;}
          string className=System.IO.Path.GetFileNameWithoutExtension(file);
-         if(!enableAll&&enabledAt.Count>0&&!enabledAt.Contains(className))
+         if(isPlaying&&!enableAll&&enabledAt.Count>0&&!enabledAt.Contains(className))
           return;
          string message;
          try{
@@ -102,7 +103,7 @@ namespace AKCondinoO.Bootstrap{
         private static void ProcessMessage(LogType logType,string message,Object context=null,bool condition=true,string file="",string member=""
         ){
          if(message==null){return;}
-         if(isDirectWrite){
+         if(isDirectWrite||!isPlaying){
           WriteMessage(logType,message,context,condition,file,member);
           return;
          }

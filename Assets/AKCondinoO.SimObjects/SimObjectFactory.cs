@@ -427,13 +427,13 @@ namespace AKCondinoO.SimObjects{
           SetupSkinnedMeshCollider(
            simObject.simObjectCollisionComponents.transform,
            skinnedMeshCollider,
-           ref simObject.simObjectCollisionVolume
+           ref simObject.simObjectCollisionController.volumes[0]
           );
          }else if(colliderMesh!=null){
           SetupMeshCollider(
            simObject.simObjectCollisionComponents.transform,
            colliderMesh,
-           ref simObject.simObjectCollisionVolume
+           ref simObject.simObjectCollisionController.volumes[0]
           );
          }
         }
@@ -443,6 +443,13 @@ namespace AKCondinoO.SimObjects{
          Transform targetRoot,
          T simObject
         ){
+         if(target!=null)return;
+         if(source==null){
+          target=targetRoot.AddComponent<SimObjectCollisionController>();
+         }else{
+          target=UnityEngine.GameObject.Instantiate(source,targetRoot);
+         }
+         target.Build(simObject);
         }
         private static SimObjectCollisionVolume SetupSkinnedMeshCollider(
          Transform root,
@@ -453,7 +460,7 @@ namespace AKCondinoO.SimObjects{
          var collider=root.gameObject.AddComponent<MeshCollider>();
          collider.sharedMesh=mesh;
          collisionVolume=new(){
-          collider=collider,isActive=true,
+          collider=new Collider[1]{collider},isActive=true,
          };
          return collisionVolume;
         }
@@ -466,7 +473,7 @@ namespace AKCondinoO.SimObjects{
          var collider=root.gameObject.AddComponent<MeshCollider>();
          collider.sharedMesh=mesh;
          collisionVolume=new(){
-          collider=collider,isActive=true,
+          collider=new Collider[1]{collider},isActive=true,
          };
          return collisionVolume;
         }
@@ -487,7 +494,7 @@ namespace AKCondinoO.SimObjects{
            transform=simObject.simObjectCollisionComponents.transform.localToWorldMatrix,//  ...deve ser atualizado sempre que o objeto é movido
            shape=NavMeshBuildSourceShape.Mesh,
            sourceObject=colliderMesh,
-           component=simObject.simObjectCollisionVolume.collider,
+           component=simObject.simObjectCollisionController.volumes[0].collider[0],
            area=0,
           };
          }

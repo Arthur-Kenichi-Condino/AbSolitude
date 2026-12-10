@@ -36,7 +36,6 @@ namespace AKCondinoO.SimObjects{
      internal SimObjectSkeleton simObjectSkeleton;
      internal SimObjectAnimatorController simObjectAnimatorController;
      internal SimObjectCollisionController simObjectCollisionController;
-     internal SimObjectCollisionVolume simObjectCollisionVolume;
      internal NavMeshObstacle simObjectNavMeshObstacle;
      internal NavMeshBuildSource simObjectNavMeshSource;
      internal List<SimObjectPart>simObjectParts=new();
