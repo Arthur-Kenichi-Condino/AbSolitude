@@ -932,7 +932,7 @@ namespace AKCondinoO.World.SimObjects{
               //Logs.Error("cannot determine Y for vertical face");
               return false;
              }
-             float minSurface=float.PositiveInfinity;
+             float maxDrop=0f;
              SamplePoint(bottomCenter,out float bottomCenterY,out float bottomCenterSurface,out float bottomCenterDrop,true);
              SamplePoint(p0,out float p0Y,out float p0Surface,out float p0Drop,true);
              SamplePoint(p1,out float p1Y,out float p1Surface,out float p1Drop,true);
@@ -965,8 +965,8 @@ namespace AKCondinoO.World.SimObjects{
               );
               surface=MarchingCubesHelper.GetMarchingSurfaceHeight(point);
               drop=(y-surface);
-              if(surface<minSurface){
-               minSurface=surface;
+              if(drop>maxDrop){
+               maxDrop=drop;
               }
                  bool IsWithinSampleRadius(Vector3 point){
                   Vector3 delta=point-bottomCenter;
@@ -998,12 +998,9 @@ namespace AKCondinoO.World.SimObjects{
                SamplePoint(p,out float pY,out float pSurface,out float pDrop);
               }}
              }
-             if(float.IsPositiveInfinity(minSurface)){
-              return false;
-             }
-             minSurface-=baseDrop;
+             maxDrop+=baseDrop;
              Vector3 centerOffset=obb.center-obb.spawnPos;
-             obb.spawnPos=new(obb.spawnPos.x,minSurface,obb.spawnPos.z);
+             obb.spawnPos-=rot*Vector3.up*maxDrop;
              obb.center=obb.spawnPos+centerOffset;
              obb.debugData=new OrientedBounds.DebugData(){
               bottomPlaneNormal=bottomPlaneNormal,
