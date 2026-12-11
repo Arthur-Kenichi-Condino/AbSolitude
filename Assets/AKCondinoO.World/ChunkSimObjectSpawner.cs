@@ -386,6 +386,7 @@ namespace AKCondinoO.World.SimObjects{
             }
             internal struct SpawnEntry{
              public SimObject prefab;
+             public Vector3 groundSampleRadius;
              public Bounds bounds;
             }
             internal enum CandidateState{
@@ -487,7 +488,8 @@ namespace AKCondinoO.World.SimObjects{
              }
              candidate.spawnEntry=new SpawnEntry(){
               prefab=spawnEntry.prefab,
-              bounds=spawnEntry.bounds
+              bounds=spawnEntry.bounds,
+              groundSampleRadius=spawnEntry.groundSampleRadius,
              };
              candidate.variation=variation;
              candidate.surface=surface;
@@ -673,6 +675,7 @@ namespace AKCondinoO.World.SimObjects{
               SpawnEntry conflictSpawnEntry=new(){
                prefab=spawnEntry.prefab,
                bounds=spawnEntry.bounds,
+               groundSampleRadius=spawnEntry.groundSampleRadius,
               };
               SpawnConflict conflict=new(){
                worldCoord=worldCoord,
@@ -892,7 +895,7 @@ namespace AKCondinoO.World.SimObjects{
               extents=ext
              };
              //Logs.Debug(()=>"variation.groundOffset:"+variation.groundOffset);
-             if(!FitOrientedBoundsToTerrain(ref obb,1.0f,baseDrop:variation.groundOffset)){
+             if(!FitOrientedBoundsToTerrain(ref obb,rot,spawnEntry.groundSampleRadius,1.0f,baseDrop:variation.groundOffset)){
               //Logs.Error("obb could not be put in a suitable position on the terrain");
              }
              cache.Set(
@@ -902,9 +905,10 @@ namespace AKCondinoO.World.SimObjects{
              return obb;
             }
             [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            internal bool FitOrientedBoundsToTerrain(ref OrientedBounds obb,float sampleMultiplier=1f,float baseDrop=0f){
+            internal bool FitOrientedBoundsToTerrain(ref OrientedBounds obb,Quaternion rot,Vector3 sampleRadius,float sampleMultiplier=1f,float baseDrop=0f){
              sampleMultiplier=Mathf.Clamp01(sampleMultiplier);
-             int sampleStep=sampleMultiplier<=0f?int.MaxValue:sampleMultiplier>=1f?1:Mathf.CeilToInt(1f/sampleMultiplier);
+             int sampleStep=sampleMultiplier<=0f?0:
+              sampleMultiplier>=1f?1:Mathf.CeilToInt(1f/sampleMultiplier);
              Vector3 spawnPos=obb.spawnPos;
              Vector3 obbCenter=obb.center;Vector3 obbAxisX=obb.axisX;Vector3 obbAxisY=obb.axisY;Vector3 obbAxisZ=obb.axisZ;Vector3 obbExtents=obb.extents;
              Vector3 bottomCenter=obbCenter-obbAxisY*obbExtents.y;
@@ -921,14 +925,14 @@ namespace AKCondinoO.World.SimObjects{
                (x==p2Step.x          &&z==p2Step.y)          ||
                (x==p3Step.x          &&z==p3Step.y);
              }
-             Vector3 bottomPlaneNormal=Vector3.Cross(obbAxisX,obbAxisZ);
+             Vector3 bottomPlaneNormal=Vector3.Cross(obbAxisZ,obbAxisX);
              //  Face praticamente vertical: não conseguimos determinar Y
              // por uma linha vertical.
              if(Mathf.Abs(bottomPlaneNormal.y)<0.0001f){
               //Logs.Error("cannot determine Y for vertical face");
               return false;
              }
-             float maxDrop=0f;
+             float minSurface=float.PositiveInfinity;
              SamplePoint(bottomCenter,out float bottomCenterY,out float bottomCenterSurface,out float bottomCenterDrop,true);
              SamplePoint(p0,out float p0Y,out float p0Surface,out float p0Drop,true);
              SamplePoint(p1,out float p1Y,out float p1Surface,out float p1Drop,true);
@@ -937,6 +941,12 @@ namespace AKCondinoO.World.SimObjects{
              //Logs.Debug(()=>"baseDrop:"+baseDrop+";'spawnPos':"+spawnPos+";'obbCenter':"+obbCenter+";'obbAxisX':"+obbAxisX+";'obbAxisY':"+obbAxisY+";'obbAxisZ':"+obbAxisZ+";'obbExtents':"+obbExtents+"'bottomCenter':"+bottomCenter+";'bottomCenterY':"+bottomCenterY+";'bottomCenterSurface':"+bottomCenterSurface+";'bottomCenterDrop':"+bottomCenterDrop+";'bottomCenterStep':"+bottomCenterStep+";'p0':"+p0+";'p0Y':"+p0Y+";'p0Surface':"+p0Surface+";'p0Drop':"+p0Drop+";'p0Step':"+p0Step+";'p1':"+p1+";'p1Y':"+p1Y+";'p1Surface':"+p1Surface+";'p1Drop':"+p1Drop+";'p1Step':"+p1Step+";'p2':"+p2+";'p2Y':"+p2Y+";'p2Surface':"+p2Surface+";'p2Drop':"+p2Drop+";'p2Step':"+p2Step+";'p3':"+p3+";'p3Y':"+p3Y+";'p3Surface':"+p3Surface+";'p3Drop':"+p3Drop+";'p3Step':"+p3Step+";'maxDrop':"+maxDrop);
              void SamplePoint(Vector3 point,out float y,out float surface,out float drop,bool mandatory=false){
               if(!mandatory&&!IsPointInBottomPlane(point,p0,p1,p2,p3)){
+               y=-1f;
+               surface=-1f;
+               drop=-1f;
+               return;
+              }
+              if(!IsWithinSampleRadius(point)){
                y=-1f;
                surface=-1f;
                drop=-1f;
@@ -953,13 +963,21 @@ namespace AKCondinoO.World.SimObjects{
                Height-1,
                point.z
               );
-              Vector2Int cCoord=vecPosTocCoord(samplePoint);
-              Vector3Int vCoord=vecPosTovCoord(samplePoint);
-              surface=MarchingCubesHelper.GetMarchingSurfaceHeight(cCoord,vCoord,point.x,point.z);
+              surface=MarchingCubesHelper.GetMarchingSurfaceHeight(point);
               drop=(y-surface);
-              if(drop>maxDrop){
-               maxDrop=drop;
+              if(surface<minSurface){
+               minSurface=surface;
               }
+                 bool IsWithinSampleRadius(Vector3 point){
+                  Vector3 delta=point-bottomCenter;
+                  if(sampleRadius.x>0f&&Mathf.Abs(delta.x)>sampleRadius.x){
+                   return false;
+                  }
+                  if(sampleRadius.z>0f&&Mathf.Abs(delta.z)>sampleRadius.z){
+                   return false;
+                  }
+                  return true;
+                 }
              }
              //  Projeção da face inferior no plano XZ.
              float minX=Mathf.Min(p0.x,p1.x,p2.x,p3.x);
@@ -970,26 +988,44 @@ namespace AKCondinoO.World.SimObjects{
              int   endX=Mathf. CeilToInt(maxX);
              int startZ=Mathf.FloorToInt(minZ);
              int   endZ=Mathf. CeilToInt(maxZ);
-             for(int x=startX;x<=endX;x+=sampleStep){
-             for(int z=startZ;z<=endZ;z+=sampleStep){
-              if(IsMandatoryStep(x,z)){
-               continue;
-              }
-              Vector3 p=new(x+0.5f,0f,z+0.5f);
-              SamplePoint(p,out float pY,out float pSurface,out float pDrop);
-             }}
-             float slopeDrop=
-              Mathf.Abs(obbAxisX.y)*obbExtents.x+
-              Mathf.Abs(obbAxisZ.y)*obbExtents.z;
-             if(slopeDrop>maxDrop){
-              maxDrop=slopeDrop;
+             if(sampleStep>0){
+              for(int x=startX;x<=endX;x+=sampleStep){
+              for(int z=startZ;z<=endZ;z+=sampleStep){
+               if(IsMandatoryStep(x,z)){
+                continue;
+               }
+               Vector3 p=new(x+0.5f,0f,z+0.5f);
+               SamplePoint(p,out float pY,out float pSurface,out float pDrop);
+              }}
              }
-             maxDrop+=baseDrop;
-             if(maxDrop<=0f){
+             if(float.IsPositiveInfinity(minSurface)){
               return false;
              }
-             obb.center-=Vector3.up*maxDrop;
-             obb.spawnPos-=Vector3.up*maxDrop;
+             minSurface-=baseDrop;
+             Vector3 centerOffset=obb.center-obb.spawnPos;
+             obb.spawnPos=new(obb.spawnPos.x,minSurface,obb.spawnPos.z);
+             obb.center=obb.spawnPos+centerOffset;
+             obb.debugData=new OrientedBounds.DebugData(){
+              bottomPlaneNormal=bottomPlaneNormal,
+              bottomCenter=bottomCenter,
+              bottomCenterSurface=bottomCenterSurface,
+              p0=p0,
+              p1=p1,
+              p2=p2,
+              p3=p3,
+              p0Y=p0Y,
+              p1Y=p1Y,
+              p2Y=p2Y,
+              p3Y=p3Y,
+              p0Surface=p0Surface,
+              p1Surface=p1Surface,
+              p2Surface=p2Surface,
+              p3Surface=p3Surface,
+              minX=minX,
+              maxX=maxX,
+              minZ=minZ,
+              maxZ=maxZ,
+             };
              return true;
             }
             [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1068,7 +1104,51 @@ namespace AKCondinoO.World.SimObjects{
            Bounds bounds =reserve.bounds;
            Quaternion rot=reserve.rot   ;
            Vector3 scale =reserve.scale ;
-           DrawGizmos.RotatedBounds(bounds,pos,rot,scale,Color.green);
+           DrawGizmos.RotatedBounds(bounds,pos,rot,scale,Color.gray);
+           var obb=reserve.obb;
+           var debug=obb.debugData;
+           Vector3 bottomCenter=debug.bottomCenter;
+           Vector3 bottomSurface=new(bottomCenter.x,debug.bottomCenterSurface,bottomCenter.z);
+           Vector3 p0=debug.p0;p0.y=debug.p0Surface;
+           Vector3 p1=debug.p1;p1.y=debug.p1Surface;
+           Vector3 p2=debug.p2;p2.y=debug.p2Surface;
+           Vector3 p3=debug.p3;p3.y=debug.p3Surface;
+           Vector3 p0Y=debug.p0;p0Y.y=debug.p0Y;
+           Vector3 p1Y=debug.p1;p1Y.y=debug.p1Y;
+           Vector3 p2Y=debug.p2;p2Y.y=debug.p2Y;
+           Vector3 p3Y=debug.p3;p3Y.y=debug.p3Y;
+           //  normal da face inferior.
+           Debug.DrawLine(
+            bottomCenter,
+            bottomCenter+debug.bottomPlaneNormal*5f,
+            Color.yellow
+           );
+           //  contorno da face na superfície do terreno.
+           Debug.DrawLine(p0,p1,Color.gray9);
+           Debug.DrawLine(p1,p2,Color.gray8);
+           Debug.DrawLine(p2,p3,Color.gray7);
+           Debug.DrawLine(p3,p0,Color.gray6);
+           //  ligações dos vértices ao centro da superfície.
+           Debug.DrawLine(p0,bottomSurface,Color.gray9);
+           Debug.DrawLine(p1,bottomSurface,Color.gray9);
+           Debug.DrawLine(p2,bottomSurface,Color.gray9);
+           Debug.DrawLine(p3,bottomSurface,Color.gray9);
+           //  ligação do vértice original ao centro da face.
+           Debug.DrawLine(debug.p0,bottomCenter,Color.yellow);
+           //  limites da projeção XZ.
+           Vector3 minMin=new(debug.minX,bottomCenter.y,debug.minZ);
+           Vector3 minMax=new(debug.minX,bottomCenter.y,debug.maxZ);
+           Vector3 maxMax=new(debug.maxX,bottomCenter.y,debug.maxZ);
+           Vector3 maxMin=new(debug.maxX,bottomCenter.y,debug.minZ);
+           Debug.DrawLine(minMin,minMax,Color.blue);
+           Debug.DrawLine(minMax,maxMax,Color.blue);
+           Debug.DrawLine(maxMax,maxMin,Color.blue);
+           Debug.DrawLine(maxMin,minMin,Color.blue);
+           //  contorno nas alturas originais dos vértices.
+           Debug.DrawLine(p0Y,p1Y,Color.darkRed);
+           Debug.DrawLine(p1Y,p2Y,Color.darkRed);
+           Debug.DrawLine(p2Y,p3Y,Color.darkRed);
+           Debug.DrawLine(p3Y,p0Y,Color.darkRed);
           }
          }
          #endif

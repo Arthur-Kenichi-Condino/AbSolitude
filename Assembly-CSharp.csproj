@@ -396,6 +396,7 @@
     <Compile Include="Assets\AKCondinoO\Sims\_SimObject\SimObject.AsInventoryItem.cs" />
     <Compile Include="Assets\CatlikeCoding\Scripts\FXAAEffect.cs" />
     <Compile Include="Assets\AKCondinoO.ExternalCode\ricardojmendez\LibNoise.Unity\Operator\ScaleBias.cs" />
+    <Compile Include="Assets\Resources\AKCondinoO.ExternalResources\Neves482.AbSolitude.ProprietaryAssets\Anadenanthera_colubrina\Anadenanthera_colubrina_1.cs" />
     <Compile Include="Assets\AKCondinoO.Bootstrap\Input\InputInterpreter.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\_SimObject\SimObject.ExperiencePoints.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Actors\Skills\Catalogue\OnHit\OnHitGracePeriod\OnHitGracePeriod.cs" />

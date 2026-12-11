@@ -9,9 +9,14 @@ namespace AKCondinoO.World{
      [SerializeField]private bool debugForceRebuild=false;
         public override void Initialize(){
          base.Initialize();
-         BuildConfiguration();
          if(this!=null){
          }
+        }
+        public override void OnInitialized(){
+         base.OnInitialized();
+         if(this!=null){
+         }
+         BuildConfiguration();
         }
         public override void PreShutdown(){
          if(this!=null){

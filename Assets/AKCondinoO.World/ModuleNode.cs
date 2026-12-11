@@ -161,30 +161,36 @@ namespace AKCondinoO.World.Biomes{
            }
            foreach(var entry in spawnTableLayer.entries){
             Logs.Debug(()=>entry.prefab!=null?"'spawnTable entry':"+entry.prefab.name:"'spawnTable entry':null");
-            ByChanceObjectSpawnEntry<SimObject>pickerEntry=ByChanceObjectSpawnEntry<SimObject>.pool.Rent();
-            pickerEntry.prefab=entry.prefab;
-            pickerEntry.chance=entry.chance;
-            if(pickerEntry.prefab.meshPrefab!=null){
-             var meshPrefab=pickerEntry.prefab.meshPrefab;
-             var prefabMeshRenderer=meshPrefab.GetComponent<MeshRenderer>();
-             var prefabMeshFilter  =meshPrefab.GetComponent<MeshFilter  >();
-             if(prefabMeshRenderer!=null&&prefabMeshFilter!=null){
-              var sharedMesh=prefabMeshFilter.sharedMesh;
-              Logs.Debug(()=>"prefab sharedMesh:"+sharedMesh);
-              if(sharedMesh!=null){
-               var localBounds=sharedMesh.bounds;
-               Logs.Debug(()=>"prefab localBounds:"+localBounds);
-               var bounds=localBounds;
-               bounds.center=Vector3.Scale(bounds.center,meshPrefab.transform.localScale);
-               bounds.size  =Vector3.Scale(bounds.size  ,meshPrefab.transform.localScale);
-               Logs.Debug(()=>"prefab bounds:"+bounds);
-               spawnLayerData.maxBoundsSize=Vector3.Max(spawnLayerData.maxBoundsSize,bounds.size);
-               pickerEntry.bounds=bounds;
+            var type=entry.prefab.simObjectType;
+            var variant=entry.prefab.variant;
+            var key=(type,variant);
+            if(SimObjectManager.singleton.simObjectFactories.TryGetValue(key,out var factory)){
+             ByChanceObjectSpawnEntry<SimObject>pickerEntry=ByChanceObjectSpawnEntry<SimObject>.pool.Rent();
+             pickerEntry.prefab=entry.prefab;
+             pickerEntry.chance=entry.chance;
+             pickerEntry.groundSampleRadius=entry.groundSampleRadius;
+             if(pickerEntry.prefab.meshPrefab!=null){
+              var meshPrefab=pickerEntry.prefab.meshPrefab;
+              var prefabMeshRenderer=meshPrefab.GetComponent<MeshRenderer>();
+              var prefabMeshFilter  =meshPrefab.GetComponent<MeshFilter  >();
+              if(prefabMeshRenderer!=null&&prefabMeshFilter!=null){
+               var sharedMesh=prefabMeshFilter.sharedMesh;
+               Logs.Debug(()=>"prefab sharedMesh:"+sharedMesh);
+               if(sharedMesh!=null){
+                Bounds localBounds=factory.colliderBounds;
+                Logs.Debug(()=>"prefab localBounds:"+localBounds);
+                var bounds=localBounds;
+                bounds.center=Vector3.Scale(bounds.center,meshPrefab.transform.localScale);
+                bounds.size  =Vector3.Scale(bounds.size  ,meshPrefab.transform.localScale);
+                Logs.Debug(()=>"prefab bounds:"+bounds);
+                spawnLayerData.maxBoundsSize=Vector3.Max(spawnLayerData.maxBoundsSize,bounds.size);
+                pickerEntry.bounds=bounds;
+               }
               }
              }
+             pickerEntry.variations=new(pickerEntry,entry.variations);
+             picker.items.Add(pickerEntry);
             }
-            pickerEntry.variations=new(pickerEntry,entry.variations);
-            picker.items.Add(pickerEntry);
            }
            spawnSettingsSnapshot.layerData[layer]=spawnLayerData;
           }

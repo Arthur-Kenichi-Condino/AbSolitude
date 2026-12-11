@@ -484,7 +484,8 @@ namespace AKCondinoO.PersistentData{
                return
                 GetStringSerializationSize(value.prefab.GetType().AssemblyQualifiedName)+
                 GetStringSerializationSize(value.prefab.variant)+
-                sizeof(float)*3+sizeof(float)*3;//  bounds: center and size
+                sizeof(float)*3+sizeof(float)*3+//  bounds: center and size
+                sizeof(float)*3;//  groundSampleRadius
               }
              }
             }
@@ -494,6 +495,7 @@ namespace AKCondinoO.PersistentData{
                writer.Write(value.prefab.GetType().AssemblyQualifiedName);
                writer.Write(value.prefab.variant);
                WriteBounds(writer,value.bounds);
+               WriteVector3(writer,value.groundSampleRadius);
                break;
               }
              }
@@ -508,6 +510,7 @@ namespace AKCondinoO.PersistentData{
                return new(){
                 prefab=prefab,
                 bounds=ReadBounds(reader),
+                groundSampleRadius=ReadVector3(reader),
                };
               }
              }

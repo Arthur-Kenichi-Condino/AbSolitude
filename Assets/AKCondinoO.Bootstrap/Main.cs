@@ -35,6 +35,7 @@ namespace AKCondinoO.Bootstrap{
           ThreadDispatcher.Initialize(workerCount<=0?null:workerCount);
           ActiveZone.EnsureExists(activeZonePrefab);
           SingletonManager.InitializeAll();
+          SingletonManager.OnInitializedAll();
           ActiveZone.InitializeAny();
          }
         }

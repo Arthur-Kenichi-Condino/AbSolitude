@@ -21,6 +21,7 @@ namespace AKCondinoO.World.Spawning{
       );
      internal T prefab;
      internal float chance;
+     internal Vector3 groundSampleRadius;
      internal int priority;
      internal Bounds bounds;
      internal SpawnVariationsSnapshot variations;

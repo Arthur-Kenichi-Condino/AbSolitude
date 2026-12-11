@@ -39,7 +39,7 @@ namespace AKCondinoO.SimObjects{
      internal SimObjectSaveSystem simObjectSaveSystem;
      internal BiomesSimObjectSpawningSystem biomesSpawningSystem;
      internal SimIds simIds;
-     private readonly Dictionary<(Type type,string variant),SimObjectFactory<SimObject>>simObjectFactories=new();
+     internal readonly Dictionary<(Type type,string variant),SimObjectFactory<SimObject>>simObjectFactories=new();
      private Coroutine spawnCoroutine;
      private Coroutine simObjectManualUpdateInLotsCoroutine;
      private int initialized;

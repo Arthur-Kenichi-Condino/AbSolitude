@@ -14,3 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   list:
   - simObject: {fileID: 7242630871969314645, guid: cbd088c9aa919044183cb6c4623e1501, type: 3}
+  - simObject: {fileID: 7329680666373774972, guid: be6d45aa53aeb7f4da531c278038a2f5, type: 3}

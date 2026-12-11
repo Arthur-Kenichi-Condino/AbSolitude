@@ -54,6 +54,12 @@ namespace AKCondinoO.Bootstrap{
           s.Initialize();
          }
         }
+        internal static void OnInitializedAll(){
+         foreach(var s in singletons){
+          Logs.Debug(()=>"'singleton initialized':"+s);
+          s.OnInitialized();
+         }
+        }
         internal static void PreShutdownAll(){
          foreach(var s in singletons){
           Logs.Debug(()=>"'singleton pre-shutdown':"+s);
@@ -77,6 +83,7 @@ namespace AKCondinoO.Bootstrap{
      int initOrder{get;}
         void ClearStaticInstance();
         void Initialize();
+        void OnInitialized();
         void PreShutdown();
         void Shutdown();
         void ManualUpdate();
@@ -101,6 +108,8 @@ namespace AKCondinoO.Bootstrap{
          }
         }
         public virtual void Initialize(){
+        }
+        public virtual void OnInitialized(){
         }
         public virtual void PreShutdown(){
         }

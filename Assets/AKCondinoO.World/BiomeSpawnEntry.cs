@@ -7,6 +7,7 @@ namespace AKCondinoO.World.Biomes{
     internal class BiomeSpawnEntry{
      public SimObject prefab;
      [Range(0,1)]public float chance;
+     public Vector3 groundSampleRadius;
      public SpawnVariations variations;
      [Serializable]
      internal class SpawnVariations{

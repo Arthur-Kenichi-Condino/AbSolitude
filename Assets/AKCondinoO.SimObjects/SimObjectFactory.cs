@@ -23,6 +23,7 @@ namespace AKCondinoO.SimObjects{
      private SimObjectCollisionController prefabCollisionController;
      private Mesh colliderMesh;
      private Mesh skinnedMeshCollider;
+     internal Bounds colliderBounds;
      private StateDefinition[]stateDefinitions;
      private SimObjectPartData[]partsData;
      struct SimObjectPartData{
@@ -59,7 +60,8 @@ namespace AKCondinoO.SimObjects{
            }
            colliderMesh=BuildColliderIfNeeded(
             mesh,
-            prefab.useMeshObjectSubMeshesForCollider
+            prefab.useMeshObjectSubMeshesForCollider,
+            out colliderBounds
            );
           }
           prefabSkinnedMeshRenderer=prefabMeshObject.GetComponentInChildren<SkinnedMeshRenderer>();
@@ -95,7 +97,8 @@ namespace AKCondinoO.SimObjects{
            if(TryGetMesh(partData.prefabFilter,out Mesh partMesh)){
             partData.colliderMesh=BuildColliderIfNeeded(
              partMesh,
-             partPrefab.usePartMeshSubMeshesForCollider
+             partPrefab.usePartMeshSubMeshesForCollider,
+             out colliderBounds
             );
            }
            partData.partStateDefinitions=stateDefinitionComponents.Where(s=>s.transform.parent==partPrefab.transform).ToArray();
@@ -114,10 +117,12 @@ namespace AKCondinoO.SimObjects{
         }
         private static Mesh BuildColliderIfNeeded(
          Mesh mesh,
-         int[]subMeshes
+         int[]subMeshes,
+         out Bounds tightBounds
         ){
+         tightBounds=new();
          if(mesh==null||subMeshes==null||subMeshes.Length<=0)return null;
-         return MeshHelper.BuildColliderMeshFromSubMeshes(mesh,subMeshes);
+         return MeshHelper.BuildColliderMeshFromSubMeshes(mesh,subMeshes,out tightBounds);
         }
         private static bool TryGetSkinnedMesh(
          SkinnedMeshRenderer renderer,

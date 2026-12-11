@@ -51,6 +51,28 @@ namespace AKCondinoO{
             public override string ToString(){
              return$"OrientedBounds(spawnPos:{spawnPos},center:{center},axisX:{axisX},axisY:{axisY},axisZ:{axisZ},extents:{extents})";
             }
+         internal DebugData debugData;
+            internal struct DebugData{
+             internal Vector3 bottomPlaneNormal;
+             internal Vector3 bottomCenter;
+             internal Vector3 p0;
+             internal Vector3 p1;
+             internal Vector3 p2;
+             internal Vector3 p3;
+             internal float p0Y;
+             internal float p1Y;
+             internal float p2Y;
+             internal float p3Y;
+             internal float bottomCenterSurface;
+             internal float p0Surface;
+             internal float p1Surface;
+             internal float p2Surface;
+             internal float p3Surface;
+             internal float minX;
+             internal float maxX;
+             internal float minZ;
+             internal float maxZ;
+            }
         }
         //  Feito com ajuda do(a) ChatGPT e do(a) Gemini
         internal static bool Intersects(this in OrientedBounds A,in OrientedBounds B){
