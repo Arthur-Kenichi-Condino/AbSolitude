@@ -27,6 +27,14 @@ namespace AKCondinoO.SimActors{
      internal Vector3 movementDelta;
      internal float shouldTeleportTimer;
         internal virtual void OnTick(SimActor sim){
+         var controller=simCharacterController;
+         if(sim.doInitialization){
+          controller.transform.localPosition=Vector3.zero;
+          controller.enabled=true;
+          controller.Move(Vector3.zero);
+         }
+         float dt=Mathf.Min(Time.deltaTime,0.02f);
+         //Logs.Debug(()=>"dt:"+dt);
          if(sim.simNavMeshAgentState.NotFollowingPath()){
           ref var ctx=ref sim.navMeshAgentPathContext;
           if(ctx.isNavigationRequested){
@@ -46,14 +54,6 @@ namespace AKCondinoO.SimActors{
          }else{
           shouldTeleportTimer=0f;
          }
-         var controller=simCharacterController;
-         if(sim.doInitialization){
-          controller.transform.localPosition=Vector3.zero;
-          controller.enabled=true;
-          controller.Move(Vector3.zero);
-         }
-         float dt=Mathf.Min(Time.deltaTime,0.02f);
-         //Logs.Debug(()=>"dt:"+dt);
          if(!simNavMeshAgent.enabled){
           if(controller.isGrounded){
            if(controller.velocity.y<0f){

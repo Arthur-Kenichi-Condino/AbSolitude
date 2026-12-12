@@ -75,6 +75,10 @@ namespace AKCondinoO.SimObjects{
           }
          }
         }
+     internal readonly Dictionary<string,List<SimObjectCollisionVolume>>volumesById=new();
+        internal bool TryActivateCollisionGroup(string groupId){
+         return false;
+        }
     }
     internal class SimObjectCollisionVolume{
      internal string groupId="Physical.Base";

@@ -25,3 +25,27 @@ MonoBehaviour:
     - center: {x: 0, y: 0.008, z: 0}
       size: {x: 0.72, y: 0.016, z: 0.4}
       type: 0
+  - volumeId: Interaction.Open.PageLeft
+    groupId: Interaction.Open
+    anchorId: PageLeft
+    category: 3
+    localPosition: {x: 0.008397157, y: 0.0003575636, z: 0}
+    localEulerAngles: {x: -0.000000025267237, y: 180, z: 359.71738}
+    localScale: {x: 0.049999997, y: 0.050000004, z: 0.050000012}
+    isTrigger: 1
+    shapes:
+    - center: {x: 0, y: 0.008, z: 0}
+      size: {x: 0.34, y: 0.029, z: 0.4}
+      type: 0
+  - volumeId: Interaction.Open.PageRight
+    groupId: Interaction.Open
+    anchorId: PageRight
+    category: 3
+    localPosition: {x: -0.008400007, y: 0.0002999967, z: 0}
+    localEulerAngles: {x: -0.0000068301892, y: 180.00005, z: -3.3586658e-12}
+    localScale: {x: 0.050000004, y: 0.050000012, z: 0.050000012}
+    isTrigger: 1
+    shapes:
+    - center: {x: 0, y: 0.008, z: 0}
+      size: {x: 0.34, y: 0.029, z: 0.4}
+      type: 0
