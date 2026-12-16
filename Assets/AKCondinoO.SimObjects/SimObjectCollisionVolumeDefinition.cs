@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 namespace AKCondinoO.SimObjects{
     [Serializable]internal sealed class SimObjectCollisionVolumeDefinition{
@@ -22,5 +23,11 @@ namespace AKCondinoO.SimObjects{
         internal enum Type{
          Box,
         }
+    }
+    [Serializable]internal class SimObjectAnimatorCollisionGroupEvent{
+     [SerializeField]internal string groupId;
+     [SerializeField]internal List<string>volumeIds;
+     [SerializeField]internal bool setEnabled;
+     [SerializeField]internal bool setOtherGroupsDisabled=true;
     }
 }

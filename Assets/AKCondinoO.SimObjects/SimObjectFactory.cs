@@ -441,6 +441,7 @@ namespace AKCondinoO.SimObjects{
            ref simObject.simObjectCollisionController.volumes[0]
           );
          }
+         SetupCollisionVolumeDefault(simObject);
         }
         internal void SetupCollisionController(
          SimObjectCollisionController source,
@@ -520,6 +521,21 @@ namespace AKCondinoO.SimObjects{
          obstacle.carvingMoveThreshold=.001f;
          obstacle.carvingTimeToStationary=.01f;
          return obstacle;
+        }
+        internal void SetupCollisionVolumeDefault(
+         T simObject
+        ){
+         var collisionController=simObject.simObjectCollisionController;
+         if(collisionController==null||collisionController.volumes[0]==null){
+          return;
+         }
+         collisionController.volumesById.Add(
+          SimObjectCollisionController.collisionGroupPhysicalDefault,
+          new Dictionary<string,SimObjectCollisionVolume>{
+           [collisionController.volumes[0].volumeId]=collisionController.volumes[0]
+          }
+         );
+         collisionController.OnSetupCollisionVolumeDefault();
         }
         private void SetupAllParts(T simObject){
          if(prefabMeshObject==null||simObject.simObjectParts.Count>0)return;

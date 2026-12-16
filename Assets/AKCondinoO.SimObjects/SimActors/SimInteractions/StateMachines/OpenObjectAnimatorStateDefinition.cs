@@ -2,6 +2,7 @@ using AKCondinoO.Bootstrap;
 using AKCondinoO.SimActors.SimInteractions;
 using System;
 using UnityEngine;
+using static AKCondinoO.SimObjects.SimObjectAnimatorMotionEventDefinition;
 namespace AKCondinoO.SimObjects.StateMachines{
     internal struct AnimatorTransitionContext{
      internal IInteractable interactable;
@@ -75,6 +76,7 @@ namespace AKCondinoO.SimObjects.StateMachines{
          openMotion=null;
          controller=null;
          started=false;
+         openCollidersConfigured=false;
         }
         public virtual void Setup(in AnimatorTransitionContext context){
          this.context=context;
@@ -84,12 +86,25 @@ namespace AKCondinoO.SimObjects.StateMachines{
          Logs.Debug(()=>"controller:"+controller+";closedMotion:"+closedMotion+";openMotion:"+openMotion);
         }
      protected bool started=false;
+     protected bool openCollidersConfigured;
         public override void Tick(float dt){
          if(!started){
           controller.TryPlayMotion(openMotion);
           started=true;
          }
+         if(
+          !openCollidersConfigured&&
+          controller.TryProcessAnimationEvent(
+           openMotion,
+           SimObjectAnimatorEventId.OpenEnd
+          )
+         ){
+          Logs.Debug(()=>"openCollidersConfigured");
+          openCollidersConfigured=true;
+         }
         }
-        public override bool IsComplete=>OpenObjectAnimatorStateDefinition.IsOpen(context.controller,(OpenObjectAnimatorStateDefinition)definition);
+        public override bool IsComplete=>
+         OpenObjectAnimatorStateDefinition.IsOpen(context.controller,(OpenObjectAnimatorStateDefinition)definition)&&
+         openCollidersConfigured;
     }
 }

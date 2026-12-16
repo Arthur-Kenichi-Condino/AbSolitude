@@ -1,6 +1,8 @@
 using AKCondinoO.Bootstrap;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
+using static AKCondinoO.SimObjects.SimObjectAnimatorMotionEventDefinition;
 namespace AKCondinoO.SimObjects{
     internal class SimObjectAnimatorController:MonoBehaviour{
      [SerializeField]internal SimObjectAnimatorMotionsConfiguration motionsConfigurationScriptableObject;
@@ -16,6 +18,8 @@ namespace AKCondinoO.SimObjects{
          internal int speedMultiplierParameterHash;
          internal int timeParameterHash;
          internal SimObjectAnimatorMotionRuntime runtime;
+         internal SimObjectAnimatorMotionEventDefinition[]events;
+         internal readonly Dictionary<SimObjectAnimatorEventId,int>eventIndicesById=new();
         }
         internal class SimObjectAnimatorMotionRuntime{
          internal SimObjectAnimatorMotion motion;
@@ -27,8 +31,10 @@ namespace AKCondinoO.SimObjects{
          internal int loopCount;
          internal int lastLoopCount;
          internal bool hasStarted;
+         internal bool firstFrame;
          internal bool completed;
          internal bool interrupted;
+         internal bool[]pendingEvents=new bool[0]{};
         }
         internal void Build(SimObject simObject,SimObjectAnimatorEventReceiver eventReceiver){
          var motionsConfiguration=motionsConfigurationScriptableObject;
@@ -43,6 +49,7 @@ namespace AKCondinoO.SimObjects{
           int stateHash=Animator.StringToHash(
            motionDefinition.animatorLayer+"."+motionDefinition.animatorStateOrBlendTree
           );
+          var eventDefinitions=motionDefinition.events;
           var motion=new SimObjectAnimatorMotion{
            definition=motionDefinition,
            motionId=motionId,
@@ -50,20 +57,22 @@ namespace AKCondinoO.SimObjects{
            stateHash=stateHash,
            speedMultiplierParameterHash=Animator.StringToHash(motionDefinition.animatorStateSpeedMultiplier),
            timeParameterHash           =Animator.StringToHash(motionDefinition.animatorStateTimeParameter  ),
+           events=eventDefinitions?.ToArray()??Array.Empty<SimObjectAnimatorMotionEventDefinition>(),
           };
           var motionRuntime=new SimObjectAnimatorMotionRuntime{
            motion=motion,
           };
           motion.runtime=motionRuntime;
+          for(int i=0;i<eventDefinitions.Count;i++){
+           motion.eventIndicesById.Add(eventDefinitions[i].eventId,i);
+          }
+          Array.Resize(ref motionRuntime.pendingEvents,eventDefinitions.Count);
           motionsById .Add(motionId ,motion);
           statesByHash.Add(stateHash,motion);
           if(!currentMotionsByLayer.ContainsKey(layerIndex)){
            currentMotionsByLayer.Add(layerIndex,new());
           }
          }
-        }
-        internal void OnAnimationEvent(int eventId){
-         Logs.Debug(()=>"'OnAnimationEvent eventId':"+eventId);
         }
      internal readonly Dictionary<int,SimObjectAnimatorCurrentMotions>currentMotionsByLayer=new();
         internal class SimObjectAnimatorCurrentMotions{
@@ -134,8 +143,13 @@ namespace AKCondinoO.SimObjects{
          var animator=simObject.animator;
          if(!isNext&&motionRuntime.isActive&&
             currentMotionsByLayer[layerIndex].requested==motionRuntime){
+          motionRuntime.firstFrame=false;
           if(!motionRuntime.hasStarted){
            motionRuntime.hasStarted=state.fullPathHash==motion.stateHash;
+           if(motionRuntime.hasStarted){
+            Array.Clear(motionRuntime.pendingEvents,0,motionRuntime.pendingEvents.Length);
+            motionRuntime.firstFrame=true;
+           }
           }
           if(motionRuntime.hasStarted){
            motionRuntime.previousNormalizedTime=motionRuntime.normalizedTime;
@@ -149,11 +163,55 @@ namespace AKCondinoO.SimObjects{
            motionRuntime.loopCount=Mathf.FloorToInt(motionRuntime.normalizedTime);
            bool wasCompleted=motionRuntime.completed;
            motionRuntime.completed=IsCompleted(state,motionRuntime);
+           ProcessAnimationEvents(motionRuntime);
            if(!wasCompleted&&motionRuntime.completed){
             motionRuntime.isActive=false;
            }
           }
          }
+        }
+        void ProcessAnimationEvents(SimObjectAnimatorMotionRuntime runtime){
+         var motion=runtime.motion;
+         var events=motion.events;
+         for(int i=0;i<events.Length;i++){
+          var animationEvent=events[i];
+          bool isFirstFrame=runtime.firstFrame;
+          bool crossedEvent=
+           (isFirstFrame&&animationEvent.normalizedTime<=runtime.normalizedTime)||
+            (runtime.previousNormalizedTime<animationEvent.normalizedTime&&
+            runtime.normalizedTime>=animationEvent.normalizedTime);
+          if(crossedEvent){
+           OnAnimationEvent((int)animationEvent.eventId,false,runtime);
+          }
+         }
+        }
+        internal virtual void OnAnimationEvent(int eventId,bool fromAnimator,SimObjectAnimatorMotionRuntime runtime){
+         Logs.Debug(()=>"'OnAnimationEvent eventId':"+eventId+";fromAnimator:"+fromAnimator);
+         if(fromAnimator){
+          //  Não processar eventos importantes vindos do Animator da mesma
+          // forma, e usar um bloco diferente se necessário.
+          //  Isso evita eventos repetidos, mal-configurados ou esquecidos:
+          // fazer um teste de duplicação de evento antes de processar
+          return;
+         }
+         RegisterAnimationEvent(runtime,eventId);
+        }
+        void RegisterAnimationEvent(
+         SimObjectAnimatorMotionRuntime runtime,
+         int eventId
+        ){
+         if(!Enum.IsDefined(typeof(SimObjectAnimatorEventId),eventId))
+          return;
+         RegisterAnimationEvent(runtime,(SimObjectAnimatorEventId)eventId);
+        }
+        void RegisterAnimationEvent(
+         SimObjectAnimatorMotionRuntime runtime,
+         SimObjectAnimatorEventId eventId
+        ){
+         if(!runtime.motion.eventIndicesById.TryGetValue(eventId,out int index)){
+          return;
+         }
+         runtime.pendingEvents[index]=true;
         }
         bool IsCompleted(AnimatorStateInfo state,SimObjectAnimatorMotionRuntime runtime){
          return!runtime.isLooping&&runtime.normalizedTime>=1f;
@@ -230,6 +288,53 @@ namespace AKCondinoO.SimObjects{
          }
          Logs.Debug(()=>"IsMotionCompleted:"+motion.definition.simMotion+":"+motion.runtime.completed);
          return motion.runtime.completed;
+        }
+        internal bool TryProcessAnimationEvent(
+         string simMotion,
+         int eventId
+        ){
+         if(!Enum.IsDefined(typeof(SimObjectAnimatorEventId),eventId))
+          return false;
+         return TryProcessAnimationEvent(simMotion,(SimObjectAnimatorEventId)eventId);
+        }
+        internal bool TryProcessAnimationEvent(
+         string simMotion,
+         SimObjectAnimatorEventId eventId
+        ){
+         if(
+          !motionsById.TryGetValue(
+           Animator.StringToHash(simMotion),
+           out var motion
+          )
+         ){
+          return false;
+         }
+         return TryProcessAnimationEvent(motion,eventId);
+        }
+        internal bool TryProcessAnimationEvent(
+         SimObjectAnimatorMotion motion,
+         SimObjectAnimatorEventId eventId
+        ){
+         if(!motion.eventIndicesById.TryGetValue(eventId,out int index)){
+          return false;
+         }
+         if(!motion.runtime.pendingEvents[index]){
+          return false;
+         }
+         motion.runtime.pendingEvents[index]=false;
+         RunAnimationEvent(motion,eventId,index);
+         return true;
+        }
+        void RunAnimationEvent(
+         SimObjectAnimatorMotion motion,
+         SimObjectAnimatorEventId eventId,
+         int eventIndex
+        ){
+         if(simObject.simObjectCollisionController!=null){
+          var collisionController=simObject.simObjectCollisionController;
+          var collisionGroupEvents=motion.events[eventIndex].collisionGroupEvents;
+          collisionController.OnAnimationEvent(collisionGroupEvents);
+         }
         }
     }
 }

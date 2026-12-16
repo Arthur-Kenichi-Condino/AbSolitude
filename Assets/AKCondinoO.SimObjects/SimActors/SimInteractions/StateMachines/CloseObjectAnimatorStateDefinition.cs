@@ -2,6 +2,7 @@ using AKCondinoO.Bootstrap;
 using AKCondinoO.SimActors.SimInteractions;
 using System;
 using UnityEngine;
+using static AKCondinoO.SimObjects.SimObjectAnimatorMotionEventDefinition;
 namespace AKCondinoO.SimObjects.StateMachines{
     internal class CloseObjectAnimatorStateDefinition:OpenObjectAnimatorStateDefinition{
      internal override(Type type,string definitionId)poolId=>(typeof(CloseObjectAnimatorStateDefinition),$"{GetInstanceID()}_{closedMotion}_{openMotion}");
@@ -50,6 +51,10 @@ namespace AKCondinoO.SimObjects.StateMachines{
     internal class CloseObjectAnimatorTask:OpenObjectAnimatorTask{
         internal CloseObjectAnimatorTask(CloseObjectAnimatorStateDefinition definition):base(definition){
         }
+        public override void OnReturnToPoolRecycle(){
+         base.OnReturnToPoolRecycle();
+         closedCollidersConfigured=false;
+        }
         public override void Setup(in AnimatorTransitionContext context){
          this.context=context;
          closedMotion=context.closedMotion;
@@ -57,10 +62,21 @@ namespace AKCondinoO.SimObjects.StateMachines{
          controller=context.controller;
          Logs.Debug(()=>"controller:"+controller+";closedMotion:"+closedMotion+";openMotion:"+openMotion);
         }
+     protected bool closedCollidersConfigured;
         public override void Tick(float dt){
          if(!started){
           controller.TryPlayMotion(closedMotion);
           started=true;
+         }
+         if(
+          !closedCollidersConfigured&&
+          controller.TryProcessAnimationEvent(
+           closedMotion,
+           SimObjectAnimatorEventId.CloseEnd
+          )
+         ){
+          Logs.Debug(()=>"closedCollidersConfigured");
+          closedCollidersConfigured=true;
          }
         }
         public override bool IsComplete=>CloseObjectAnimatorStateDefinition.IsClosed(context.controller,(CloseObjectAnimatorStateDefinition)definition);

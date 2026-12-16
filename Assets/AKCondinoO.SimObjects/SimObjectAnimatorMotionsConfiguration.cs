@@ -22,7 +22,11 @@ namespace AKCondinoO.SimObjects{
      [SerializeField]internal List<SimObjectAnimatorMotionEventDefinition>events=new();
     }
     [Serializable]internal class SimObjectAnimatorMotionEventDefinition{
-     [SerializeField]internal int eventId;
+     [SerializeField]internal SimObjectAnimatorEventId eventId;
      [SerializeField,Range(0f,1f)]internal float normalizedTime;
+     [SerializeField]internal List<SimObjectAnimatorCollisionGroupEvent>collisionGroupEvents;
+        internal enum SimObjectAnimatorEventId:int{
+         OpenStart=0,OpenEnd=1,CloseStart=2,CloseEnd=3,
+        }
     }
 }

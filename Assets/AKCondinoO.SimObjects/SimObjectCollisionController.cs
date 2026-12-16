@@ -3,9 +3,12 @@ using System;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using static AKCondinoO.SimObjects.SimObjectAnimatorMotionEventDefinition;
 using static AKCondinoO.SimObjects.SimObjectCollisionVolumeDefinition;
 namespace AKCondinoO.SimObjects{
     internal class SimObjectCollisionController:MonoBehaviour{
+     internal const string collisionGroupPhysicalDefault="Physical.Default";
+     internal const string collisionVolumeDefault="Default";
      [SerializeField]internal SimObjectCollisionConfiguration simObjectCollisionConfiguration;
      internal SimObject simObject;
      internal SimObjectCollisionVolume[]volumes=new SimObjectCollisionVolume[0];
@@ -65,6 +68,14 @@ namespace AKCondinoO.SimObjects{
            if(volume.collider.Length>0&&
             Array.Exists(volume.collider,c=>c!=null)){
             volumes[i]=volume;
+            if(!volumesById.TryGetValue(volume.groupId,out var groupVolumes)){
+             volumesById.Add(volume.groupId,groupVolumes=new());
+            }
+            if(groupVolumes.ContainsKey(volume.volumeId)){
+             Logs.Warning($"volumeId already exists:{volume.volumeId}");
+            }else{
+             groupVolumes.Add(volume.volumeId,volume);
+            }
            }else{
             Destroy(volumeObject);
            }
@@ -75,18 +86,80 @@ namespace AKCondinoO.SimObjects{
           }
          }
         }
-     internal readonly Dictionary<string,List<SimObjectCollisionVolume>>volumesById=new();
-        internal bool TryActivateCollisionGroup(string groupId){
+        internal void OnSetupCollisionVolumeDefault(){
+         foreach(var kvp in volumesById){
+          var groupId=kvp.Key;
+          if(groupId!=SimObjectCollisionController.collisionGroupPhysicalDefault){
+           TryActivateCollisionGroup(groupId,null,false);
+          }
+         }
+         TryActivateCollisionGroup(
+          SimObjectCollisionController.collisionGroupPhysicalDefault,
+          null,
+          true
+         );
+        }
+     internal readonly Dictionary<string,Dictionary<string,SimObjectCollisionVolume>>volumesById=new();
+        internal bool TryActivateCollisionGroup(string groupId,List<string>volumeIds,bool activate){
+         if(volumesById.TryGetValue(groupId,out var groupVolumes)){
+          foreach(var kvp in groupVolumes){
+           if(volumeIds==null||volumeIds.Count==0||volumeIds.Contains(kvp.Key)){
+            kvp.Value.isActive=activate;
+           }
+          }
+          return true;
+         }
          return false;
+        }
+     readonly HashSet<string>enableGroupIds=new();
+     readonly HashSet<string>disableGroupIds=new();
+        internal void OnAnimationEvent(
+         List<SimObjectAnimatorCollisionGroupEvent>collisionGroupEvents
+        ){
+         bool setOtherGroupsDisabled=false;
+         for(int i=0;i<collisionGroupEvents.Count;i++){
+          var collisionGroupEvent=collisionGroupEvents[i];
+          Logs.Debug(()=>$"OnAnimationEvent:{collisionGroupEvent.groupId}");
+          setOtherGroupsDisabled|=collisionGroupEvent.setOtherGroupsDisabled;
+          if(collisionGroupEvent.setEnabled){
+           enableGroupIds.Add(collisionGroupEvent.groupId);
+           TryActivateCollisionGroup(collisionGroupEvent.groupId,collisionGroupEvent.volumeIds,true);
+          }else{
+           disableGroupIds.Add(collisionGroupEvent.groupId);
+           TryActivateCollisionGroup(collisionGroupEvent.groupId,collisionGroupEvent.volumeIds,false);
+          }
+         }
+         if(setOtherGroupsDisabled){
+          foreach(var kvp in volumesById){
+           var groupId=kvp.Key;
+           if(!enableGroupIds.Contains(groupId)&&!disableGroupIds.Contains(groupId)){
+            TryActivateCollisionGroup(groupId,null,false);
+           }
+          }
+         }
+         enableGroupIds.Clear();
+         disableGroupIds.Clear();
         }
     }
     internal class SimObjectCollisionVolume{
-     internal string groupId="Physical.Base";
-     internal string volumeId="Base";
+     internal string groupId=SimObjectCollisionController.collisionGroupPhysicalDefault;
+     internal string volumeId=SimObjectCollisionController.collisionVolumeDefault;
      internal Collider[]collider=new Collider[0];
      internal string anchorId;
      internal Transform anchor;
      internal VolumeCategory category=VolumeCategory.Physical;
-     internal bool isActive;
+     bool isActiveValue;
+     internal bool isActive{
+      get=>isActiveValue;
+      set{
+       isActiveValue=value;
+       for(int i=0;i<collider.Length;i++){
+        var c=collider[i];
+        if(c!=null){
+         c.enabled=value;
+        }
+       }
+      }
+     }
     }
 }
