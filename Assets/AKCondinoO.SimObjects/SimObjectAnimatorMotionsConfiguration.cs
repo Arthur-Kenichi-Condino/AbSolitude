@@ -4,7 +4,7 @@ using UnityEngine;
 namespace AKCondinoO.SimObjects{
     [CreateAssetMenu(
      fileName="SimObjectAnimatorMotionsConfiguration",
-     menuName="AKCondinoO/SimObjects/Animation/Animator Motions Configuration"
+     menuName="AKCondinoO/SimObjects/Animation/AnimatorMotionsConfiguration"
     )]
     internal class SimObjectAnimatorMotionsConfiguration:ScriptableObject{
      [SerializeField]internal string defaultAnimatorLayer;

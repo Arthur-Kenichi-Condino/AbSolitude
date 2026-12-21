@@ -17,6 +17,8 @@ using static AKCondinoO.SimActors.SimDirector;
 namespace AKCondinoO.SimObjects{
     internal class SimObjectManager:MonoSingleton<SimObjectManager>{
      [SerializeField]private SimObjectPrefabs[]prefabsRegistry;
+     [SerializeField]internal LayersConfiguration layersConfiguration;
+     internal SimObjectPhysics physicsManager;
      [SerializeField]private bool       debugSpawnTest=false;
      [SerializeField]private SimObject  debugSpawnType=null;
      [SerializeField]private int        debugSpawnCount=1;
@@ -26,6 +28,7 @@ namespace AKCondinoO.SimObjects{
      [SerializeField]internal int debugSpawnCoordsDrawHeight=30; 
         protected override void Awake(){
          base.Awake();
+         physicsManager=new(this);
          if(singleton==this){
          }
         }
@@ -41,7 +44,7 @@ namespace AKCondinoO.SimObjects{
      internal SimIds simIds;
      internal readonly Dictionary<(Type type,string variant),SimObjectFactory<SimObject>>simObjectFactories=new();
      private Coroutine spawnCoroutine;
-     private Coroutine simObjectManualUpdateInLotsCoroutine;
+     private Coroutine simStaticObjectManualUpdateInLotsCoroutine;
      private int initialized;
      internal bool isInitialized=>Volatile.Read(ref initialized)!=0;
      internal readonly ManualResetEventSlim initializationCompleted=new(false);
@@ -58,17 +61,19 @@ namespace AKCondinoO.SimObjects{
             var variant=prefab.simObject.variant;
             var key=(type,variant);
             simObjectFactories[key]=new(prefab.simObject,transform);
-            if(!prefab.simObject.IsSimActor()){
-             simObjects.Add(key,new());
+            if(prefab.simObject.IsSimObjectStatic()){
+             simStaticObjects.Add(key,new());
              lazyUpdaterSnapshot.Add(key,new());
-            }else{
+            }else if(prefab.simObject.IsSimActor()){
              sims.Add(key,new());
              SimDirector.singleton.OnSimActorFactoryCreated(key,prefab);
+            }else{
+             simObjects.Add(key,new());
             }
            }
           }
           spawnCoroutine=StartCoroutine(SpawnCoroutine());
-          simObjectManualUpdateInLotsCoroutine=StartCoroutine(SimObjectManualUpdateInLotsCoroutine());
+          simStaticObjectManualUpdateInLotsCoroutine=StartCoroutine(SimStaticObjectManualUpdateInLotsCoroutine());
          }
          Camera.onPreCull+=RenderInstanced;
          Volatile.Write(ref initialized,1);
@@ -90,13 +95,34 @@ namespace AKCondinoO.SimObjects{
           if(spawnCoroutine!=null){
            StopCoroutine(spawnCoroutine);
           }
-          if(simObjectManualUpdateInLotsCoroutine!=null){
-           StopCoroutine(simObjectManualUpdateInLotsCoroutine);
+          if(simStaticObjectManualUpdateInLotsCoroutine!=null){
+           StopCoroutine(simStaticObjectManualUpdateInLotsCoroutine);
           }
          }
          base.PreShutdown();
         }
         public override void Shutdown(){
+         foreach(var kvp1 in simObjects){
+          var simObjectsById=kvp1.Value;
+          foreach(var kvp2 in simObjectsById){
+           var simObject=kvp2.Value;
+           simObject.OnShutdown();
+          }
+         }
+         foreach(var kvp1 in simStaticObjects){
+          var simObjectsById=kvp1.Value;
+          foreach(var kvp2 in simObjectsById){
+           var simObject=kvp2.Value;
+           simObject.OnShutdown();
+          }
+         }
+         foreach(var kvp1 in sims){
+          var simObjectsById=kvp1.Value;
+          foreach(var kvp2 in simObjectsById){
+           var simObject=kvp2.Value;
+           simObject.OnShutdown();
+          }
+         }
          Camera.onPreCull-=RenderInstanced;
          foreach(var kvp in simObjectFactories){
           var factory=kvp.Value;
@@ -138,11 +164,15 @@ namespace AKCondinoO.SimObjects{
         }
         internal bool Exists(Type type,string variant,ulong id,out SimObject simObject){
          var key=(type,variant);
-         if(!SimObject.IsSimActor(type)){
-          if(simObjects.TryGetValue(key,out var simObjectsById)){
-           return simObjectsById.TryGetValue(id,out simObject);
+         if(SimObject.IsSimObjectStatic(type)){
+          if(simStaticObjects.TryGetValue(key,out var simStaticObjectsById)){
+           bool exists=simStaticObjectsById.TryGetValue(id,out var simStaticObject);
+           if(exists){
+            simObject=simStaticObject;
+            return true;
+           }
           }
-         }else{
+         }else if(SimObject.IsSimActor(type)){
           if(sims.TryGetValue(key,out var simsById)){
            bool exists=simsById.TryGetValue(id,out var sim);
            if(exists){
@@ -150,21 +180,29 @@ namespace AKCondinoO.SimObjects{
             return true;
            }
           }
+         }else{
+          if(simObjects.TryGetValue(key,out var simObjectsById)){
+           return simObjectsById.TryGetValue(id,out simObject);
+          }
          }
          simObject=null;
          return false;
         }
      internal readonly Dictionary<(Type type,string variant),Dictionary<ulong,SimObject>>simObjects=new();
+     internal readonly Dictionary<(Type type,string variant),Dictionary<ulong,SimObjectStatic>>simStaticObjects=new();
      internal readonly Dictionary<(Type type,string variant),Dictionary<ulong,SimActor>>sims=new();
         internal void OnSpawn(SimObject simObject){
          var key=(simObject.simObjectType,simObject.variant);
-         if(!simObject.IsSimActor()){
-          simObjects[key][simObject.id]=simObject;
+         if(simObject.IsSimObjectStatic()){
+          simStaticObjects[key][simObject.id]=(SimObjectStatic)simObject;
           WorldSimObjectSpatialMap.singleton.RegisterSimObject(simObject);
-         }else{
+         }else if(simObject.IsSimActor()){
           var simActor=(SimActor)simObject;
           sims[key][simObject.id]=simActor;
           SimDirector.singleton.OnSimSpawn(simActor);
+         }else{
+          simObjects[key][simObject.id]=simObject;
+          WorldSimObjectSpatialMap.singleton.RegisterSimObject(simObject);
          }
         }
         internal void Despawn(SimObject simObject){
@@ -174,13 +212,16 @@ namespace AKCondinoO.SimObjects{
         }
         internal void OnDespawning(SimObject simObject){
          var key=(simObject.simObjectType,simObject.variant);
-         if(!simObject.IsSimActor()){
-          simObjects[key].Remove(simObject.id);
+         if(simObject.IsSimObjectStatic()){
+          simStaticObjects[key].Remove(simObject.id);
           WorldSimObjectSpatialMap.singleton.UnregisterSimObject(simObject);
-         }else{
+         }else if(simObject.IsSimActor()){
           var simActor=(SimActor)simObject;
           sims[key].Remove(simObject.id);
           SimDirector.singleton.OnSimDespawning(simActor);
+         }else{
+          simObjects[key].Remove(simObject.id);
+          WorldSimObjectSpatialMap.singleton.UnregisterSimObject(simObject);
          }
         }
      internal readonly HashSet<StateMachines.StateMachine>stateMachinesRunning=new();
@@ -196,6 +237,13 @@ namespace AKCondinoO.SimObjects{
            sim.DynamicUpdate();
           }
          }
+         foreach(var kvp1 in simObjects){
+          var simObjectsById=kvp1.Value;
+          foreach(var kvp2 in simObjectsById){
+           var simObject=kvp2.Value;
+           simObject.DynamicUpdate();
+          }
+         }
          simObjectSaveSystem.OnManualUpdate();
          FlushSpawnRequests();
         }
@@ -203,20 +251,20 @@ namespace AKCondinoO.SimObjects{
          stateMachinesRunning.Add(stateMachine);
         }
      internal readonly Dictionary<(Type type,string variant),List<SimObject>>lazyUpdaterSnapshot=new();
-        IEnumerator SimObjectManualUpdateInLotsCoroutine(){
+        IEnumerator SimStaticObjectManualUpdateInLotsCoroutine(){
          const double maxTimePerFrame=0.001d;//  ...unidade: em segundos
          while(true){
           double startTime=Time.realtimeSinceStartupAsDouble;
           foreach(var kvp in lazyUpdaterSnapshot){
            var key=kvp.Key;
-           var simObjectsList=kvp.Value;
-           simObjectsList.AddRange(this.simObjects[key].Values);
+           var simStaticObjectsList=kvp.Value;
+           simStaticObjectsList.AddRange(this.simStaticObjects[key].Values);
            if(ShouldYield())yield return null;
-           foreach(var simObject in simObjectsList){
-            simObject.LazyUpdate();
+           foreach(var simStaticObject in simStaticObjectsList){
+            simStaticObject.LazyUpdate();
             if(ShouldYield())yield return null;
            }
-           simObjectsList.Clear();
+           simStaticObjectsList.Clear();
           }
           yield return null;
           bool ShouldYield(){

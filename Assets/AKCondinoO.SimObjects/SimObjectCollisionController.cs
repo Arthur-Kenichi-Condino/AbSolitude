@@ -1,10 +1,12 @@
 using AKCondinoO.Bootstrap;
 using System;
 using System.Collections.Generic;
+using Unity.Jobs;
 using Unity.VisualScripting;
 using UnityEngine;
 using static AKCondinoO.SimObjects.SimObjectAnimatorMotionEventDefinition;
 using static AKCondinoO.SimObjects.SimObjectCollisionVolumeDefinition;
+using static AKCondinoO.SimObjects.SimObjectPhysics;
 namespace AKCondinoO.SimObjects{
     internal class SimObjectCollisionController:MonoBehaviour{
      internal const string collisionGroupPhysicalDefault="Physical.Default";
@@ -99,17 +101,233 @@ namespace AKCondinoO.SimObjects{
           true
          );
         }
-     internal readonly Dictionary<string,Dictionary<string,SimObjectCollisionVolume>>volumesById=new();
-        internal bool TryActivateCollisionGroup(string groupId,List<string>volumeIds,bool activate){
-         if(volumesById.TryGetValue(groupId,out var groupVolumes)){
-          foreach(var kvp in groupVolumes){
-           if(volumeIds==null||volumeIds.Count==0||volumeIds.Contains(kvp.Key)){
-            kvp.Value.isActive=activate;
+        internal void OnShutdown(){
+         OnOverlapTestsEnd(true);
+        }
+     internal bool findingOverlaps;
+        internal void OnValidateTransform(){
+         DoOverlapTests();
+        }
+        internal void OnUpdate(){
+         if(findingOverlaps){
+          DoingOverlapTests();
+         }
+        }
+     readonly Dictionary<Collider,OverlapTest>overlapTests=new();
+        internal class OverlapTest{
+         internal bool running=false;
+         internal TransformSnapshot colliderSnapshot;
+         internal Collider[]overlaps=new Collider[0];
+         internal readonly Dictionary<int,TransformSnapshot>overlapCandidates=new();
+         internal readonly Dictionary<int,bool>overlapResults=new();
+         internal readonly HashSet<int>currentCandidates=new();
+         internal readonly List<int>staleCandidates=new();
+         internal readonly Dictionary<int,OverlapNonAllocNarrowphaseNonConvexMeshJob>jobs=new();
+         internal readonly List<int>jobKeys=new();
+         internal int runningJobs;
+        }
+     internal bool hasOverlaps;
+        void DoOverlapTests(){
+         var manager=SimObjectManager.singleton;
+         var physics=manager.physicsManager;
+         if(findingOverlaps){
+          return;
+         }
+         findingOverlaps=true;
+         hasOverlaps=false;
+         if(TryGetCollisionGroup(collisionGroupPhysicalDefault,null,getVolumes)){
+          bool anyAsync=false;
+          foreach(var kvp in getVolumes){
+           var volume=kvp.Value;
+           var collider=volume.collider;
+           foreach(var colliderComponent in collider){
+            if(!overlapTests.TryGetValue(colliderComponent,out var overlapTest)){
+             overlapTests.Add(colliderComponent,overlapTest=new());
+             overlapTest.colliderSnapshot=new(colliderComponent.transform);
+            }else if(overlapTest.colliderSnapshot.HasChanged(colliderComponent.transform)){
+             overlapTest.colliderSnapshot=new(colliderComponent.transform);
+             overlapTest.overlapResults.Clear();
+            }
+            overlapTest.running=true;
+            int potentialOverlapsCount=physics.OverlapNonAllocBroadphase(
+             colliderComponent,
+             collider,
+             physics.terrainLayerMask,
+             ref overlapTest.overlaps,
+             overlapTest.overlapCandidates,
+             overlapTest.overlapResults,
+             overlapTest.currentCandidates,
+             overlapTest.staleCandidates,
+             VolumeCategory.Physical,
+             out bool bufferSaturated,
+             true
+            );
+            if(bufferSaturated){
+             Logs.Warning("'bufferSaturated'");
+             overlapTest.running=false;
+             hasOverlaps=true;
+             goto _End;
+            }
+            if(potentialOverlapsCount>0){
+             Logs.Debug(()=>"'OverlapNonAllocBroadphase':'has potential overlaps':"+potentialOverlapsCount);
+             int penetrationsCount=physics.OverlapNonAllocNarrowphase(
+              overlapTest.jobs,
+              colliderComponent,
+              overlapTest.overlaps,
+              potentialOverlapsCount,
+              overlapTest.overlapCandidates,
+              overlapTest.overlapResults,
+              out bool colliderAnySync,
+              out bool colliderAnyAsync
+             );
+             if(penetrationsCount>0){
+              if(colliderAnySync){
+               overlapTest.running=false;
+               hasOverlaps=true;
+               goto _End;
+              }
+              anyAsync|=colliderAnyAsync;
+             }
+            }
            }
           }
+          _End:{
+           if(hasOverlaps||!anyAsync){
+            OnOverlapTestsEnd(true);
+           }
+          }
+         }else{
+          OnOverlapTestsEnd(true);
+         }
+        }
+     internal readonly List<OverlapNonAllocNarrowphaseNonConvexMeshJob>narrowphaseJobsRunning=new();
+        void DoingOverlapTests(){
+         bool anyRunning=false;
+         if(narrowphaseJobsRunning.Count<=0){
+          foreach(var kvp1 in overlapTests){
+           var overlapTest=kvp1.Value;
+           if(!overlapTest.running)
+            continue;
+           bool anyJobRunning=false;
+           overlapTest.jobKeys.AddRange(overlapTest.jobs.Keys);
+           for(int i=0;i<overlapTest.jobKeys.Count;++i){
+            int key=overlapTest.jobKeys[i];
+            var job=overlapTest.jobs[key];
+            if(!hasOverlaps&&job.pending&&!job.scheduled){
+             Logs.Debug(()=>"'schedule job'");
+             job.handle=job.jobRuntime.Schedule();
+             job.pending=false;
+             job.scheduled=true;
+            }
+            if(job.scheduled){
+             if(job.handle.IsCompleted){
+              Logs.Debug(()=>"'job done'");
+              job.handle.Complete();
+              bool isPenetrating=job.nativeData.result.Value;
+              overlapTest.overlapResults[job.candidateInstanceId]=isPenetrating;
+              job.scheduled=false;
+              if(isPenetrating){
+               hasOverlaps=true;
+              }
+             }else{
+              job.overlapTest=overlapTest;
+              narrowphaseJobsRunning.Add(job);
+              ++overlapTest.runningJobs;
+              anyJobRunning=true;
+             }
+            }
+           }
+           overlapTest.jobKeys.Clear();
+           if(!anyJobRunning){
+            overlapTest.running=false;
+           }
+           anyRunning|=overlapTest.running;
+          }
+         }else{
+          for(int i=narrowphaseJobsRunning.Count-1;i>=0;--i){
+           var job=narrowphaseJobsRunning[i];
+           if(job.scheduled&&job.handle.IsCompleted){
+            Logs.Debug(()=>"'job done'");
+            job.handle.Complete();
+            bool isPenetrating=job.nativeData.result.Value;
+            job.scheduled=false;
+            --job.overlapTest.runningJobs;
+            job.overlapTest.running=job.overlapTest.runningJobs>0;
+            if(isPenetrating){
+             hasOverlaps=true;
+            }
+            job.overlapTest.overlapResults[job.candidateInstanceId]=isPenetrating;
+            narrowphaseJobsRunning.RemoveAt(i);
+           }else{
+            anyRunning=true;
+           }
+          }
+         }
+         if(!anyRunning&&narrowphaseJobsRunning.Count<=0){
+          OnOverlapTestsEnd(false);
+         }
+        }
+        //  Dar disposes e tentar mais uma vez pra garantir que mudanças não
+        // causaram novo overlap enquanto os testes estavam sendo executados
+        void OnOverlapTestsEnd(bool fromSynchronous){
+         var manager=SimObjectManager.singleton;
+         var physics=manager.physicsManager;
+         findingOverlaps=false;
+         foreach(var kvp in overlapTests){
+          var overlapTest=kvp.Value;
+          if(fromSynchronous){
+           physics.ClearOverlapResults(
+            overlapTest.overlapCandidates,
+            overlapTest.overlapResults,
+            overlapTest.currentCandidates,
+            overlapTest.staleCandidates
+           );
+          }
+          overlapTest.running=false;
+          overlapTest.jobKeys.AddRange(overlapTest.jobs.Keys);
+          for(int i=0;i<overlapTest.jobKeys.Count;++i){
+           int key=overlapTest.jobKeys[i];
+           var job=overlapTest.jobs[key];
+           OverlapNonAllocNarrowphaseNonConvexMeshJob.pool.Return(job);
+           overlapTest.jobs.Remove(key);
+          }
+          overlapTest.jobKeys.Clear();
+          overlapTest.runningJobs=0;
+         }
+         narrowphaseJobsRunning.Clear();
+         Logs.Debug(()=>"hasOverlaps:"+hasOverlaps);
+         if(!fromSynchronous){
+          DoOverlapTests();
+         }
+        }
+     internal readonly Dictionary<string,Dictionary<string,SimObjectCollisionVolume>>volumesById=new();
+        internal bool TryGetCollisionGroup(string groupId,List<string>volumeIds,List<KeyValuePair<string,SimObjectCollisionVolume>>volumes){
+         volumes.Clear();
+         if(!volumesById.TryGetValue(groupId,out var groupVolumes)){
+          return false;
+         }
+         if(volumeIds==null||volumeIds.Count==0){
+          volumes.AddRange(groupVolumes);
           return true;
          }
-         return false;
+         foreach(var kvp in groupVolumes){
+          if(volumeIds.Contains(kvp.Key)){
+           volumes.Add(kvp);
+          }
+         }
+         return true;
+        }
+     readonly List<KeyValuePair<string,SimObjectCollisionVolume>>getVolumes=new();
+        internal bool TryActivateCollisionGroup(string groupId,List<string>volumeIds,bool activate){
+         if(!TryGetCollisionGroup(groupId,null,getVolumes)){
+          return false;
+         }
+         foreach(var kvp in getVolumes){
+          if(volumeIds==null||volumeIds.Count==0||volumeIds.Contains(kvp.Key)){
+           kvp.Value.isActive=activate;
+          }
+         }
+         return true;
         }
      readonly HashSet<string>enableGroupIds=new();
      readonly HashSet<string>disableGroupIds=new();

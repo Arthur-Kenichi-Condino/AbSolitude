@@ -27,6 +27,7 @@ namespace AKCondinoO.Bootstrap{
          if(destroy){
           while(pool.Count>0){
            T item=pool.Dequeue();
+           item.OnPooledShutdown();
            GameObject.Destroy(item.gameObject);
           }
          }
@@ -36,5 +37,6 @@ namespace AKCondinoO.Bootstrap{
     internal abstract class PoolableMonoBehaviour:MonoBehaviour{
      internal virtual void OnRent(){}
      internal virtual void OnPool(){}
+     internal virtual void OnPooledShutdown(){}
     }
 }

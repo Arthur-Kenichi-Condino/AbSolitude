@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.Mathematics;
 using UnityEngine;
 namespace AKCondinoO{
     internal static class MathUtil{
@@ -27,6 +28,14 @@ namespace AKCondinoO{
          if(pos>0&&pos<cycleLen)       return 0;//  bloco de 0
          if(pos>cycleLen&&pos<bigCycle)return 1;//  bloco de 1
          return 2;//  fallback (nunca deve acontecer)
+        }
+        internal static float4x4 ToFloat4x4(Matrix4x4 m){
+         return new float4x4(
+          new float4(m.m00,m.m10,m.m20,m.m30),
+          new float4(m.m01,m.m11,m.m21,m.m31),
+          new float4(m.m02,m.m12,m.m22,m.m32),
+          new float4(m.m03,m.m13,m.m23,m.m33)
+         );
         }
     }
 }

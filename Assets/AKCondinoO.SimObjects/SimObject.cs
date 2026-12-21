@@ -47,6 +47,14 @@ namespace AKCondinoO.SimObjects{
      internal bool isGrounded;
         internal virtual void Awake(){
         }
+        internal override void OnPooledShutdown(){
+         OnShutdown();
+         base.OnPooledShutdown();
+        }
+        internal void OnShutdown(){
+         if((object)simObjectCollisionController!=null)
+          simObjectCollisionController.OnShutdown();
+        }
         internal virtual void OnSpawn(SimObjectPersistentData filePersistentData){
          persistentData=filePersistentData??RentPersistentData();
          UpdatePersistentData();
@@ -79,6 +87,8 @@ namespace AKCondinoO.SimObjects{
         }
         internal virtual void OnUpdate(){
          ValidateTransform();
+         if(simObjectCollisionController!=null)
+          simObjectCollisionController.OnUpdate();
          if(simObjectAnimatorController!=null){
           simObjectAnimatorController.OnUpdate();
          }
@@ -90,6 +100,8 @@ namespace AKCondinoO.SimObjects{
         internal virtual void ValidateTransform(){
          if(transform.hasChanged){
           //Logs.Debug(()=>"'transform.hasChanged'");
+          if(simObjectCollisionController!=null)
+           simObjectCollisionController.OnValidateTransform();
           OnPositionChanged();
           transform.hasChanged=false;
          }

@@ -4,7 +4,7 @@ using UnityEngine;
 namespace AKCondinoO.SimObjects{
     [CreateAssetMenu(
      fileName="SimObjectSkeletonDefinition",
-     menuName="AKCondinoO/SimObjects/Skeleton Definition"
+     menuName="AKCondinoO/SimObjects/SkeletonDefinition"
     )]
     internal class SimObjectSkeletonDefinition:ScriptableObject{
      [SerializeField]internal SimObjectSkeletonAnchorDefinition rootAnchorDefinition;

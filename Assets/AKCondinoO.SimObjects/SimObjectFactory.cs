@@ -175,15 +175,21 @@ namespace AKCondinoO.SimObjects{
         }
         internal virtual SimObject Spawn(SimObjectSpawn item,SimObjectPersistentData persistentData){
          var manager=SimObjectManager.singleton;
-         if(!prefab.IsSimActor()){
-          if(manager.simObjects[spawnKey].TryGetValue(item.id,out _)){
-           Logs.Debug(()=>"'sim object already spawned':item.id:"+item.id);
+         if(prefab.IsSimObjectStatic()){
+          if(manager.simStaticObjects[spawnKey].TryGetValue(item.id,out _)){
+           Logs.Debug(()=>"'sim static object already spawned':item.id:"+item.id);
+           OnCancel(item,persistentData);
+           return null;
+          }
+         }else if(prefab.IsSimActor()){
+          if(manager.sims[spawnKey].TryGetValue(item.id,out _)){
+           Logs.Debug(()=>"'sim already spawned':item.id:"+item.id);
            OnCancel(item,persistentData);
            return null;
           }
          }else{
-          if(manager.sims[spawnKey].TryGetValue(item.id,out _)){
-           Logs.Debug(()=>"'sim already spawned':item.id:"+item.id);
+          if(manager.simObjects[spawnKey].TryGetValue(item.id,out _)){
+           Logs.Debug(()=>"'sim object already spawned':item.id:"+item.id);
            OnCancel(item,persistentData);
            return null;
           }
@@ -204,6 +210,7 @@ namespace AKCondinoO.SimObjects{
           persistentData.ApplyTo(simObject);
          }
          simObject.transform.localScale=Vector3.Max(simObject.transform.localScale,Vector3.one*1e-6f);
+         simObject.transform.hasChanged=true;
          simObject.OnSpawn(persistentData);
          manager.OnSpawn(simObject);
          return simObject;
