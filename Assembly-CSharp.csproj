@@ -56,7 +56,6 @@
     <Compile Include="Assets\AKCondinoO.World\WorldSaveSystem.cs" />
     <Compile Include="Assets\AKCondinoO.UIObjects\UIForms\UIUserControls\UIControls\UIControl.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Stats\SimObject.Stats.Sanity.cs" />
-    <Compile Include="Assets\AKCondinoO.SimObjects\SimObjectPhysics.OverlapNonAllocNarrowphaseNonConvexMeshJob.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Stats\SimObject.Stats.Integrity.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\_SimObject\SimObject.Targeting.Combat.cs" />
     <Compile Include="Assets\AKCondinoO.UIObjects\UIForms\UIUserControls\UIUserControl.cs" />
@@ -270,9 +269,11 @@
     <Compile Include="Assets\AKCondinoO.SimObjects\GroundingPlane.cs" />
     <Compile Include="Assets\AKCondinoO.World\Voxel.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Actors\_SimActor\_BaseAI\_BaseAI.IsUsingAI\BaseAI.State.Enum.cs" />
+    <Compile Include="Assets\AKCondinoO.SimObjects\SimObjectPhysics.OverlappingQueries.OverlapNonConvexMeshJob.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\_SimObject\SimObject.Interactions.cs" />
     <Compile Include="Assets\CatlikeCoding\Scripts\BloomEffect.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Actors\_SimActor\_BaseAI\_BaseAI.Motion\SimAnimatorController.AnimatorStateInfo.cs" />
+    <Compile Include="Assets\AKCondinoO.SimObjects\SimObjectCollisionController.Overlappings.cs" />
     <Compile Include="Assets\AKCondinoO\Util\Vector3PosLerpHelper.cs" />
     <Compile Include="Assets\AKCondinoO.ExternalCode\ricardojmendez\LibNoise.Unity\Operator\Select.cs" />
     <Compile Include="Assets\AKCondinoO\Music\BGM.cs" />
@@ -550,6 +551,7 @@
     <Compile Include="Assets\AKCondinoO.ExternalCode\ricardojmendez\LibNoise.Unity\ModuleBase.cs" />
     <Compile Include="Assets\AKCondinoO.World\ModuleNode.cs" />
     <Compile Include="Assets\AKCondinoO.ExternalCode\ricardojmendez\LibNoise.Unity\Generator\RidgedMultifractal.cs" />
+    <Compile Include="Assets\AKCondinoO.SimObjects\SimObjectPhysics.OverlappingQueries.cs" />
     <Compile Include="Assets\AKCondinoO.PersistentData\SimObjectPersistentData.cs" />
     <Compile Include="Assets\AKCondinoO\Voxels\Biomes\BaseBiome.Water.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Stats\SimObject.Stats.cs" />
