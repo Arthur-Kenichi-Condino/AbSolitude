@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ba4dd810d51ac90469ffde10f6021f79, type: 3}
   m_Name: LayersConfiguration
   m_EditorClassIdentifier: Assembly-CSharp::AKCondinoO.SimObjects.LayersConfiguration
+  terrainLayerNames:
+  - WorldChunkTerrain
   layers:
   - category: 0
     layerNames:
@@ -21,12 +23,16 @@ MonoBehaviour:
     - SimObjectStatic
     - SimObject
     - Sim
+    queryTriggerInteraction: 2
   - category: 1
     layerNames:
     - Hitbox
+    queryTriggerInteraction: 2
   - category: 2
     layerNames:
     - Hitbox
+    queryTriggerInteraction: 2
   - category: 3
     layerNames:
     - Interaction
+    queryTriggerInteraction: 2

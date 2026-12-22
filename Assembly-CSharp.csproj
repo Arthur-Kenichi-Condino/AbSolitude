@@ -56,6 +56,7 @@
     <Compile Include="Assets\AKCondinoO.World\WorldSaveSystem.cs" />
     <Compile Include="Assets\AKCondinoO.UIObjects\UIForms\UIUserControls\UIControls\UIControl.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Stats\SimObject.Stats.Sanity.cs" />
+    <Compile Include="Assets\AKCondinoO.SimObjects\SimObjectPhysics.OverlapNonAllocNarrowphaseNonConvexMeshJob.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Stats\SimObject.Stats.Integrity.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\_SimObject\SimObject.Targeting.Combat.cs" />
     <Compile Include="Assets\AKCondinoO.UIObjects\UIForms\UIUserControls\UIUserControl.cs" />

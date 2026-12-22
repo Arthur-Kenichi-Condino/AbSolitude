@@ -124,6 +124,7 @@ namespace AKCondinoO.SimObjects{
           }
          }
          Camera.onPreCull-=RenderInstanced;
+         physicsManager.OnShutdown();
          foreach(var kvp in simObjectFactories){
           var factory=kvp.Value;
           factory.Destroy();
@@ -244,6 +245,7 @@ namespace AKCondinoO.SimObjects{
            simObject.DynamicUpdate();
           }
          }
+         physicsManager.OnManualUpdate();
          simObjectSaveSystem.OnManualUpdate();
          FlushSpawnRequests();
         }
