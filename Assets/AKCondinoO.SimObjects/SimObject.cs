@@ -36,6 +36,7 @@ namespace AKCondinoO.SimObjects{
      internal SimObjectSkeleton simObjectSkeleton;
      internal SimObjectAnimatorController simObjectAnimatorController;
      internal SimObjectCollisionController simObjectCollisionController;
+     internal Bounds worldBounds;
      internal NavMeshObstacle simObjectNavMeshObstacle;
      internal NavMeshBuildSource simObjectNavMeshSource;
      internal List<SimObjectPart>simObjectParts=new();
@@ -87,11 +88,10 @@ namespace AKCondinoO.SimObjects{
         }
         internal virtual void OnUpdate(){
          ValidateTransform();
+         if(simObjectAnimatorController!=null)
+          simObjectAnimatorController.OnUpdate();
          if(simObjectCollisionController!=null)
           simObjectCollisionController.OnUpdate();
-         if(simObjectAnimatorController!=null){
-          simObjectAnimatorController.OnUpdate();
-         }
         }
         internal virtual void JustUpdated(){
          doInitialization=false;
@@ -100,11 +100,34 @@ namespace AKCondinoO.SimObjects{
         internal virtual void ValidateTransform(){
          if(transform.hasChanged){
           //Logs.Debug(()=>"'transform.hasChanged'");
-          if(simObjectCollisionController!=null)
-           simObjectCollisionController.OnValidateTransform();
-          OnPositionChanged();
+          bool validate=true;
+          if(simObjectCollisionController!=null){
+           if(IsSimActor()){
+            //  outro tipo de processamento
+           }else{
+            var physicsCollider=simObjectCollisionController.volumes[0].collider[0];
+            if(physicsCollider.gameObject.activeInHierarchy){
+             bool wasEnabled=physicsCollider.enabled;
+             if(!physicsCollider.enabled){
+              physicsCollider.enabled=true;
+             }
+             worldBounds=physicsCollider.bounds;
+             physicsCollider.enabled=wasEnabled;
+             validate&=simObjectCollisionController.OnValidateTransform();
+            }else{
+             Logs.Error("tentativa de adquirir o bounds com objeto desativado");
+             validate=false;
+            }
+           }
+          }
+          if(validate){
+           OnTransformValidation();
+          }
           transform.hasChanged=false;
          }
+        }
+        internal void OnTransformValidation(){
+         OnPositionChanged();
         }
         internal void OnPositionChanged(){
          var manager=SimObjectManager.singleton;
@@ -162,6 +185,13 @@ namespace AKCondinoO.SimObjects{
          if(IsSimObjectStatic()){
           isGrounded=true;
          }
+        }
+     internal SimObjectLocation safeLocation;
+        internal struct SimObjectLocation{
+         internal bool isSafe;
+         internal Vector3 position;
+         internal Quaternion rotation;
+         internal Vector3 scale;
         }
         internal bool IsSimObjectStatic(){
          return IsSimObjectStatic(simObjectType);

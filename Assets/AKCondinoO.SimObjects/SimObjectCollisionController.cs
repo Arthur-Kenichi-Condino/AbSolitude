@@ -1,9 +1,11 @@
 using AKCondinoO.Bootstrap;
+using AKCondinoO.World;
 using System;
 using System.Collections.Generic;
 using Unity.Jobs;
 using Unity.VisualScripting;
 using UnityEngine;
+using static AKCondinoO.SimObjects.SimObjectCollisionController.Overlappings;
 using static AKCondinoO.SimObjects.SimObjectCollisionVolumeDefinition;
 namespace AKCondinoO.SimObjects{
     internal partial class SimObjectCollisionController:MonoBehaviour{
@@ -58,6 +60,7 @@ namespace AKCondinoO.SimObjects{
                collider.size=shape.size;
                collider.isTrigger=volumeDefinition.isTrigger;
                volume.collider[j]=collider;
+               collider.AddComponent<SimObjectReferenceComponent>().simObject=simObject;
                break;
               }
              }
@@ -101,14 +104,34 @@ namespace AKCondinoO.SimObjects{
           true
          );
         }
+     readonly List<KeyValuePair<string,SimObjectCollisionVolume>>getVolumes=new();
         internal void OnShutdown(){
          overlappings.OnShutdown();
         }
-        internal void OnValidateTransform(){
-         overlappings.doOverlapQueries=true;
+        internal bool OnValidateTransform(){
+         if(simObject.IsSimActor()){
+          return true;
+         }
+         var spatialMap=WorldSimObjectSpatialMap.singleton;
+         spatialMap.RegisterPotentialSimObject(simObject);
+         overlappings.QueryRequest(false);
+         return false;
         }
         internal void OnUpdate(){
          overlappings.OnUpdate();
+        }
+        internal bool ProcessQueryAnyOverlaps(bool hasOverlaps,HashSet<Collider>anyOverlaps,bool bufferSaturated){
+         if(simObject.IsSimActor()){
+          return true;
+         }
+         var spatialMap=WorldSimObjectSpatialMap.singleton;
+         return spatialMap.TryResolvePlacement(simObject,hasOverlaps,anyOverlaps,bufferSaturated);
+        }
+        internal void OnOverlapping(){
+         Logs.Debug(()=>"'this is overlapping':"+this,this);
+        }
+        internal void OnValidTransform(){
+         simObject.OnTransformValidation();
         }
      internal readonly Dictionary<string,Dictionary<string,SimObjectCollisionVolume>>volumesById=new();
         internal bool TryGetCollisionGroup(string groupId,List<string>volumeIds,List<KeyValuePair<string,SimObjectCollisionVolume>>volumes){
@@ -127,7 +150,6 @@ namespace AKCondinoO.SimObjects{
          }
          return true;
         }
-     readonly List<KeyValuePair<string,SimObjectCollisionVolume>>getVolumes=new();
         internal bool TryActivateCollisionGroup(string groupId,List<string>volumeIds,bool activate){
          if(!TryGetCollisionGroup(groupId,null,getVolumes)){
           return false;

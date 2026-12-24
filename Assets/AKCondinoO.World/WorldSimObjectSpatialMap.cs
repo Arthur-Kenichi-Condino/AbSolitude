@@ -117,9 +117,200 @@ namespace AKCondinoO.World{
          }
          return map;
         }
+     private readonly Dictionary<SimObject,SimObjectSpatialEntry>simObjectEntries=new();
+     private readonly Dictionary<Vector2Int,SimObjectSpatialMap>simObjectSpatialMapsBycCoord=new();
+        internal void RegisterPotentialSimObject(SimObject simObject){
+         if(simObject==null)return;
+         if(!simObjectEntries.TryGetValue(simObject,out var entry)){
+          entry=SimObjectSpatialEntry.pool.Rent();
+          entry.simObject=simObject;
+          simObjectEntries.Add(simObject,entry);
+         }
+         //  Preserva a posição FIFO se já estiver aguardando.
+         EnqueuePlacement(entry);
+         RemoveSimObjectFromMaps(entry);
+         RegisterSimObjectInMaps(entry,false);
+        }
         internal void RegisterSimObject(SimObject simObject){
+         if(simObject==null)return;
+         if(!simObjectEntries.TryGetValue(simObject,out var entry)){
+          return;
+         }
+         DequeuePlacement(entry);
+         RemoveSimObjectFromMaps(entry);
+         RegisterSimObjectInMaps(entry,true);
         }
         internal void UnregisterSimObject(SimObject simObject){
+         if(simObject==null)return;
+         if(!simObjectEntries.Remove(simObject,out var entry)){
+          return;
+         }
+         DequeuePlacement(entry);
+         RemoveSimObjectFromMaps(entry);
+         SimObjectSpatialEntry.pool.Return(entry);
+        }
+        private void RegisterSimObjectInMaps(
+         SimObjectSpatialEntry entry,
+         bool isRegistered
+        ){
+         var worldBounds=entry.worldBounds=entry.simObject.worldBounds;
+         Vector2Int minChunk=vecPosTocCoord(worldBounds.min);
+         Vector2Int maxChunk=vecPosTocCoord(worldBounds.max);
+         Vector2Int simObjectcCoord=vecPosTocCoord(worldBounds.center);
+         entry.simObjectcCoord=simObjectcCoord;
+         entry.isRegistered=isRegistered;
+         for(int x=minChunk.x;x<=maxChunk.x;x++){
+         for(int z=minChunk.y;z<=maxChunk.y;z++){
+          Vector2Int cCoord=new(x,z);
+          entry.occupiedcCoords.Add(cCoord);
+          var map=GetOrAddSimObjectSpatialMap(cCoord);
+          if(isRegistered){
+           map.registered.Add(entry);
+          }else{
+           map.potential.Add(entry);
+          }
+         }}
+        }
+        private void RemoveSimObjectFromMaps(SimObjectSpatialEntry entry){
+         foreach(var cCoord in entry.occupiedcCoords){
+          if(!simObjectSpatialMapsBycCoord.TryGetValue(cCoord,out var map)){
+           continue;
+          }
+          map.potential.Remove(entry);
+          map.registered.Remove(entry);
+         }
+         entry.occupiedcCoords.Clear();
+        }
+        private SimObjectSpatialMap GetOrAddSimObjectSpatialMap(Vector2Int cCoord){
+         if(!simObjectSpatialMapsBycCoord.TryGetValue(cCoord,out var map)){
+          simObjectSpatialMapsBycCoord.Add(cCoord,
+           map=SimObjectSpatialMap.pool.Rent()
+          );
+         }
+         return map;
+        }
+     internal readonly LinkedList<SimObjectSpatialEntry>placementQueue=new();
+        void EnqueuePlacement(SimObjectSpatialEntry entry){
+         if(entry.placementNode!=null)return;
+         entry.placementNode=placementQueue.AddLast(entry);
+        }
+        void DequeuePlacement(SimObjectSpatialEntry entry){
+         var node=entry.placementNode;
+         if(node==null)return;
+         placementQueue.Remove(node);
+         entry.placementNode=null;
+        }
+        internal bool IsNextPlacement(SimObjectSpatialEntry entry){
+         return placementQueue.First!=null&&
+                ReferenceEquals(placementQueue.First.Value,entry);
+        }
+        internal bool IsRegistered(SimObject simObject){
+         return simObject!=null&&
+                simObjectEntries.TryGetValue(simObject,out var entry)&&
+                entry.isRegistered;
+        }
+        internal bool TryResolvePlacement(SimObject simObject,bool hasOverlaps,HashSet<Collider>anyOverlaps,bool bufferSaturated){
+         //  1. Só processa quando este objeto for o primeiro da fila.
+         if(!simObjectEntries.TryGetValue(simObject,out var entry)||entry==null||
+            !IsNextPlacement(entry)){
+          return false;
+         }
+         bool blocked=bufferSaturated;
+         //  2. Sem overlap confirmado, pode ser registrado.
+         if(!blocked&&hasOverlaps){
+          foreach(var collider in anyOverlaps){
+           if(collider==null)continue;
+           //  Identificar o SimObject proprietário do collider.
+           var reference=collider.GetComponent<SimObjectReferenceComponent>();
+           SimObject otherSimObject=null;
+           if(reference!=null){
+            otherSimObject=reference.simObject;
+            if(otherSimObject==null&&reference.simObjectPart!=null){
+             otherSimObject=reference.simObjectPart.holder;
+            }
+           }
+           //  Collider do próprio objeto não pode bloqueá-lo.
+           if(otherSimObject==simObject)continue;
+           //  Objetos ainda não registrados não venceram a disputa FIFO.
+           // Ambiente, objeto sem referência ou SimObject registrado bloqueia.
+           if(otherSimObject==null||IsRegistered(otherSimObject)){
+            blocked=true;
+            break;
+           }
+          }
+         }
+         if(blocked){
+          UnregisterSimObject(simObject);
+          //  Descartar/desativar o objeto.
+          simObject.simObjectCollisionController.OnOverlapping();
+          return true;
+         }
+         //  3. Conquistou a posição segura.
+         RegisterSimObject(simObject);
+         simObject.simObjectCollisionController.OnValidTransform();
+         return true;
+        }
+        internal void CollectOverlappingEntries(
+         Bounds bounds,
+         Collider[]ignoredColliders,
+         int ignoredLayersMask,
+         HashSet<SimObjectSpatialEntry>results
+        ){
+         results.Clear();
+         Vector2Int minChunk=vecPosTocCoord(bounds.min);
+         Vector2Int maxChunk=vecPosTocCoord(bounds.max);
+         for(int x=minChunk.x;x<=maxChunk.x;++x){
+         for(int z=minChunk.y;z<=maxChunk.y;++z){
+          if(!simObjectSpatialMapsBycCoord.TryGetValue(
+           new Vector2Int(x,z),out var map
+          )){
+           continue;
+          }
+          foreach(var entry in map.potential){
+           AddOverlappingEntry(
+            entry,bounds,ignoredColliders,ignoredLayersMask,results
+           );
+          }
+          foreach(var entry in map.registered){
+           AddOverlappingEntry(
+            entry,bounds,ignoredColliders,ignoredLayersMask,results
+           );
+          }
+         }}
+        }
+        static void AddOverlappingEntry(
+         SimObjectSpatialEntry entry,
+         Bounds bounds,
+         Collider[]ignoredColliders,
+         int ignoredLayersMask,
+         HashSet<SimObjectSpatialEntry>results
+        ){
+         if(results.Contains(entry))return;
+         if(entry.simObject==null)return;
+         if(!entry.worldBounds.Intersects(bounds))return;
+         var collisionController=entry.simObject.simObjectCollisionController;
+         if(collisionController==null||collisionController.volumes.Length==0)
+          return;
+         var colliders=collisionController.volumes[0].collider;
+         if(colliders==null)return;
+         for(int i=0;i<colliders.Length;++i){
+          var candidate=colliders[i];
+          if(candidate==null)continue;
+          if((ignoredLayersMask&(1<<candidate.gameObject.layer))!=0)
+           continue;
+          bool ignored=false;
+          if(ignoredColliders!=null){
+           for(int j=0;j<ignoredColliders.Length;++j){
+            if(candidate==ignoredColliders[j]){
+             ignored=true;
+             break;
+            }
+           }
+          }
+          if(ignored)continue;
+          results.Add(entry);
+          return;
+         }
         }
     }
     internal class SpawnSpatialMap{
@@ -182,16 +373,46 @@ namespace AKCondinoO.World{
          layer=default;
         }
     }
-    internal class SpatialEntry{
-     internal static readonly Utilities.ObjectPool<SpatialEntry>pool=
-      Pool.GetPool<SpatialEntry>(
+    internal class SimObjectSpatialMap{
+     internal static readonly Utilities.ObjectPool<SimObjectSpatialMap>pool=
+      Pool.GetPool<SimObjectSpatialMap>(
        "",
        ()=>new(),
-       (SpatialEntry item)=>{
+       (SimObjectSpatialMap item)=>{
         item.OnReturnToPoolRecycle();
        }
       );
         internal void OnReturnToPoolRecycle(){
+         potential.Clear();
+         registered.Clear();
+         cCoord=default;
         }
+     internal Vector2Int cCoord;
+     internal readonly HashSet<SimObjectSpatialEntry>potential=new();
+     internal readonly HashSet<SimObjectSpatialEntry>registered=new();
+    }
+    internal class SimObjectSpatialEntry{
+     internal static readonly Utilities.ObjectPool<SimObjectSpatialEntry>pool=
+      Pool.GetPool<SimObjectSpatialEntry>(
+       "",
+       ()=>new(),
+       (SimObjectSpatialEntry item)=>{
+        item.OnReturnToPoolRecycle();
+       }
+      );
+        internal void OnReturnToPoolRecycle(){
+         occupiedcCoords.Clear();
+         simObject=null;
+         worldBounds=default;
+         simObjectcCoord=default;
+         placementNode=null;
+         isRegistered=false;
+        }
+     internal SimObject simObject;
+     internal Bounds worldBounds;
+     internal Vector2Int simObjectcCoord;
+     internal readonly HashSet<Vector2Int>occupiedcCoords=new();
+     internal LinkedListNode<SimObjectSpatialEntry>placementNode;
+     internal bool isRegistered;
     }
 }

@@ -349,7 +349,7 @@ namespace AKCondinoO.World.SimObjects{
              var gridSize=gridIteration.gridSize;
              var start=gridIteration.start;
              var end=gridIteration.end;
-             Logs.Debug(()=>"gridSize:"+gridSize);
+             //Logs.Debug(()=>"gridSize:"+gridSize);
              int countX=(end.x-start.x)/gridSize+1;
              int countZ=(end.z-start.z)/gridSize+1;
              var scheduler=TaskDispatcher.RentTaskDispatcher(taskDispatcherFactory);

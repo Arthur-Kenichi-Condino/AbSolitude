@@ -198,7 +198,7 @@ namespace AKCondinoO.SimObjects{
          simObject.doInitialization=true;
          simObject.groundingPlane=groundingPlane;
          if(simObject.groundingPlane!=null){
-          Logs.Debug(()=>"simObject.groundingPlane.groundOffset:"+simObject.groundingPlane.groundOffset);
+          //Logs.Debug(()=>"simObject.groundingPlane.groundOffset:"+simObject.groundingPlane.groundOffset);
          }
          AssignId(simObject,item.id);
          SetupSimObject(simObject);
@@ -439,13 +439,15 @@ namespace AKCondinoO.SimObjects{
           SetupSkinnedMeshCollider(
            simObject.simObjectCollisionComponents.transform,
            skinnedMeshCollider,
-           ref simObject.simObjectCollisionController.volumes[0]
+           ref simObject.simObjectCollisionController.volumes[0],
+           simObject
           );
          }else if(colliderMesh!=null){
           SetupMeshCollider(
            simObject.simObjectCollisionComponents.transform,
            colliderMesh,
-           ref simObject.simObjectCollisionController.volumes[0]
+           ref simObject.simObjectCollisionController.volumes[0],
+           simObject
           );
          }
          SetupCollisionVolumeDefault(simObject);
@@ -467,10 +469,17 @@ namespace AKCondinoO.SimObjects{
         private static SimObjectCollisionVolume SetupSkinnedMeshCollider(
          Transform root,
          Mesh mesh,
-         ref SimObjectCollisionVolume collisionVolume
+         ref SimObjectCollisionVolume collisionVolume,
+         T simObject,
+         SimObjectPart part=null
         ){
          if(mesh==null||collisionVolume!=null)return collisionVolume;
          var collider=root.gameObject.AddComponent<MeshCollider>();
+         var reference=collider.AddComponent<SimObjectReferenceComponent>();
+         if(simObject!=null)
+          reference.simObject=simObject;
+         if(part!=null)
+          reference.simObjectPart=part;
          collider.sharedMesh=mesh;
          collisionVolume=new(){
           collider=new Collider[1]{collider},isActive=true,
@@ -480,10 +489,17 @@ namespace AKCondinoO.SimObjects{
         private static SimObjectCollisionVolume SetupMeshCollider(
          Transform root,
          Mesh mesh,
-         ref SimObjectCollisionVolume collisionVolume
+         ref SimObjectCollisionVolume collisionVolume,
+         T simObject,
+         SimObjectPart part=null
         ){
          if(mesh==null||collisionVolume!=null)return collisionVolume;
          var collider=root.gameObject.AddComponent<MeshCollider>();
+         var reference=collider.AddComponent<SimObjectReferenceComponent>();
+         if(simObject!=null)
+          reference.simObject=simObject;
+         if(part!=null)
+          reference.simObjectPart=part;
          collider.sharedMesh=mesh;
          collisionVolume=new(){
           collider=new Collider[1]{collider},isActive=true,
@@ -570,7 +586,9 @@ namespace AKCondinoO.SimObjects{
           SetupMeshCollider(
            part.simObjectPartCollisionComponents.transform,
            partData.colliderMesh,
-           ref part.simObjectPartCollisionVolume
+           ref part.simObjectPartCollisionVolume,
+           simObject,
+           part
           );
           simObject.simObjectParts.Add(part);
          }

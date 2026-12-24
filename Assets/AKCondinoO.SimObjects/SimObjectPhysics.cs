@@ -54,12 +54,14 @@ namespace AKCondinoO.SimObjects{
          return settingsByCategory.TryGetValue(category,out var categoryPhysicsSettings)?categoryPhysicsSettings.queryTriggerInteraction:QueryTriggerInteraction.Ignore;
         }
         internal struct TransformSnapshot{
+         internal bool initialized;
          internal Matrix4x4 localToWorldMatrix;
          internal TransformSnapshot(Transform transform){
           localToWorldMatrix=transform.localToWorldMatrix;
+          initialized=true;
          }
          internal bool HasChanged(Transform transform){
-          return !localToWorldMatrix.Equals(transform.localToWorldMatrix);
+          return!initialized||!localToWorldMatrix.Equals(transform.localToWorldMatrix);
          }
         }
         internal void OnShutdown(){

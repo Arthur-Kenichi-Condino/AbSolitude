@@ -218,10 +218,10 @@ namespace AKCondinoO.SimObjects{
                 var type=key.type;
                 var variant=key.variant;
                 var id=key.id;
-                Logs.Debug(()=>"OnLoad:type:"+type+";variant:"+variant+";id:"+id+";cCoord:"+cCoord+";cnkRgn:"+cnkRgn);
+                //Logs.Debug(()=>"OnLoad:type:"+type+";variant:"+variant+";id:"+id+";cCoord:"+cCoord+";cnkRgn:"+cnkRgn);
                 var persistentData=SimObjectPersistentData.RentFor(type);
                 bool read=simObjectFiles.ReadFromSimObjectFile(cnkRgn,type,variant,id,persistentData);
-                Logs.Debug(()=>"OnLoad:id:"+id+";read:"+read+";persistentData:"+persistentData);
+                //Logs.Debug(()=>"OnLoad:id:"+id+";read:"+read+";persistentData:"+persistentData);
                 if(!read){
                  PoolPersistentData(persistentData);
                 }else{

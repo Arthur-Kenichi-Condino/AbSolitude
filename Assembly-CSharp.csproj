@@ -443,6 +443,7 @@
     <Compile Include="Assets\AKCondinoO\Voxels\Terrain\VoxelTerrainGetFileEditDataToNetSyncMultithreaded.cs" />
     <Compile Include="Assets\AKCondinoO.SimObjects\SimObjectCollisionVolumeDefinition.cs" />
     <Compile Include="Assets\AKCondinoO\Voxels\Terrain\VoxelTerrainChunkUnnamedMessageHandler.Server.cs" />
+    <Compile Include="Assets\AKCondinoO.SimObjects\SimObjectReferenceComponent.cs" />
     <Compile Include="Assets\AKCondinoO.SimObjects\SimActors\SimInteractions\InteractionSlot.cs" />
     <Compile Include="Assets\AKCondinoO\Sims\Actors\_SimActor\_BaseAI\BaseAI.NavMeshAgent.Pathfinding.cs" />
     <Compile Include="Assets\AKCondinoO.PersistentData\SimObjectFiles.cs" />

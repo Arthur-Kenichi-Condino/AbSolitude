@@ -1,3 +1,4 @@
+using AKCondinoO.World;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -99,12 +100,14 @@ namespace AKCondinoO.SimObjects{
              OverlapNonConvexMeshJob.pool.Return(job);
             }
             internal int OverlapNonAllocBroadphase(
+             Bounds worldBounds,
              Collider collider,
              Collider[]ignoredColliders,
              int ignoredLayersMask,
              OverlapQuery overlapQuery,
              VolumeCategory category,
              out bool bufferSaturated,
+             bool includeInactiveSimObjects=false,
              bool growBuffer=true
             ){
              ref var broadphaseOverlaps=ref overlapQuery.broadphaseOverlaps;
@@ -114,7 +117,7 @@ namespace AKCondinoO.SimObjects{
              var currentCandidates=overlapQuery.currentCandidates;
              var staleCandidates=overlapQuery.staleCandidates;
              bufferSaturated=false;
-             if(collider==null||!collider.enabled||!collider.gameObject.activeInHierarchy){
+             if(collider==null||(!includeInactiveSimObjects&&(!collider.enabled||!collider.gameObject.activeInHierarchy))){
               OnFail();
               return 0;
              }
@@ -141,16 +144,15 @@ namespace AKCondinoO.SimObjects{
               }
               Array.Resize(ref broadphaseOverlaps,8);
              }
-             Bounds bounds=collider.bounds;
-             if(bounds.size==Vector3.zero){
+             if(worldBounds.size==Vector3.zero){
               OnFail();
               return 0;
              }
              int count;
              do{
               count=Physics.OverlapBoxNonAlloc(
-               bounds.center,
-               bounds.extents,
+               worldBounds.center,
+               worldBounds.extents,
                broadphaseOverlaps,
                Quaternion.identity,
                layerMask,
@@ -167,35 +169,70 @@ namespace AKCondinoO.SimObjects{
               }
               Array.Resize(ref broadphaseOverlaps,broadphaseOverlaps.Length*2);
              }while(true);
+             if(includeInactiveSimObjects){
+              var spatialMap=WorldSimObjectSpatialMap.singleton;
+              spatialMap.CollectOverlappingEntries(
+               worldBounds,
+               ignoredColliders,
+               ignoredLayersMask,
+               overlapQuery.spatialCandidates
+              );
+              //  adicionar aos candidates?
+             }
              int overlapsCount=0;
              currentCandidates.Clear();
+             bool hitTriggers=
+              queryTriggerInteraction==QueryTriggerInteraction.Collide||
+              (queryTriggerInteraction==QueryTriggerInteraction.UseGlobal&&
+               Physics.queriesHitTriggers);
+             //  1. Candidatos encontrados pelo PhysX.
              for(int i=0;i<count;++i){
               Collider other=broadphaseOverlaps[i];
-              if(other==null||other==collider||!other.enabled||!other.gameObject.activeInHierarchy)
-               continue;
-              bool ignored=false;
-              if(ignoredColliders!=null){
-               for(int j=0;j<ignoredColliders.Length;++j){
-                if(other==ignoredColliders[j]){
-                 ignored=true;
-                 break;
-                }
+              AddBroadphaseCandidate(
+               other,
+               collider,
+               worldBounds,
+               ignoredColliders,
+               layerMask,
+               hitTriggers,
+               includeInactiveSimObjects,
+               false,
+               growBuffer,
+               ref broadphaseOverlaps,
+               ref overlapsCount,
+               overlapQuery,
+               currentCandidates,
+               ref bufferSaturated
+              );
+             }
+             //  2. Candidatos encontrados pelo mapa espacial.
+             if(includeInactiveSimObjects){
+              foreach(var entry in overlapQuery.spatialCandidates){
+               if(entry.simObject==null)continue;
+               var collisionController=entry.simObject.simObjectCollisionController;
+               if(collisionController==null||collisionController.volumes.Length==0)
+                continue;
+               var colliders=collisionController.volumes[0].collider;
+               if(colliders==null)continue;
+               for(int i=0;i<colliders.Length;++i){
+                AddBroadphaseCandidate(
+                 colliders[i],
+                 collider,
+                 worldBounds,
+                 ignoredColliders,
+                 layerMask,
+                 hitTriggers,
+                 true,
+                 true,
+                 growBuffer,
+                 ref broadphaseOverlaps,
+                 ref overlapsCount,
+                 overlapQuery,
+                 currentCandidates,
+                 ref bufferSaturated
+                );
                }
               }
-              if(ignored)
-               continue;
-              broadphaseOverlaps[overlapsCount++]=other;
-              int instanceId=other.GetInstanceID();
-              currentCandidates.Add(instanceId);
-              if(broadphaseCandidates.TryGetValue(instanceId,out var snapshot)){
-               if(snapshot.HasChanged(other.transform)){
-                broadphaseCandidates[instanceId]=new TransformSnapshot(other.transform);
-                overlapResults.Remove(instanceId);
-               }
-              }else{
-               broadphaseCandidates.Add(instanceId,new TransformSnapshot(other.transform));
-              }
-              broadphaseColliders[instanceId]=other;
              }
              if(!bufferSaturated){
               staleCandidates.Clear();
@@ -215,12 +252,69 @@ namespace AKCondinoO.SimObjects{
                  overlapQuery.ClearOverlapResults();
                 }
             }
+            private static void AddBroadphaseCandidate(
+             Collider other,
+             Collider collider,
+             Bounds bounds,
+             Collider[]ignoredColliders,
+             int layerMask,
+             bool hitTriggers,
+             bool includeInactiveSimObjects,
+             bool testBounds,
+             bool growBuffer,
+             ref Collider[]broadphaseOverlaps,
+             ref int overlapsCount,
+             OverlapQuery overlapQuery,
+             HashSet<int>currentCandidates,
+             ref bool bufferSaturated
+            ){
+             if(other==null||other==collider)return;
+             bool active=other.enabled&&other.gameObject.activeInHierarchy;
+             if(!includeInactiveSimObjects&&!active)return;
+             if((layerMask&(1<<other.gameObject.layer))==0)return;
+             if(other.isTrigger&&!hitTriggers)return;
+             if(testBounds&&active&&!other.bounds.Intersects(bounds))
+              return;
+             if(ignoredColliders!=null){
+              for(int i=0;i<ignoredColliders.Length;++i){
+               if(other==ignoredColliders[i])return;
+              }
+             }
+             int instanceId=other.GetInstanceID();
+             if(currentCandidates.Contains(instanceId))return;
+             if(overlapsCount>=broadphaseOverlaps.Length){
+              if(!growBuffer){
+               bufferSaturated=true;
+               return;
+              }
+              if(broadphaseOverlaps.Length>int.MaxValue/2){
+               bufferSaturated=true;
+               return;
+              }
+              int newSize=Math.Max(8,broadphaseOverlaps.Length*2);
+              Array.Resize(ref broadphaseOverlaps,newSize);
+             }
+             currentCandidates.Add(instanceId);
+             broadphaseOverlaps[overlapsCount++]=other;
+             var broadphaseCandidates=overlapQuery.broadphaseCandidates;
+             var overlapResults=overlapQuery.overlapResults;
+             if(broadphaseCandidates.TryGetValue(instanceId,out var snapshot)){
+              if(snapshot.HasChanged(other.transform)){
+               broadphaseCandidates[instanceId]=new TransformSnapshot(other.transform);
+               overlapResults.Remove(instanceId);
+              }
+             }else{
+              broadphaseCandidates.Add(instanceId,new TransformSnapshot(other.transform));
+             }
+             overlapQuery.broadphaseColliders[instanceId]=other;
+            }
             internal int OverlapNonAllocNarrowphase(
              OverlapQuery overlapQuery,
              Collider collider,
              int potentialOverlapsCount,
              out bool anySync,
-             out bool anyAsync
+             out bool anyAsync,
+             bool includeInactiveSimObjects=false
             ){
              ref var broadphaseOverlaps=ref overlapQuery.broadphaseOverlaps;
              var broadphaseCandidates=overlapQuery.broadphaseCandidates;
@@ -281,7 +375,8 @@ namespace AKCondinoO.SimObjects{
                    (MeshCollider)colliderA,
                    (MeshCollider)colliderB,
                    candidateInstanceId,
-                   candidateSnapshot
+                   candidateSnapshot,
+                   includeInactiveSimObjects
                   );
                  }
                  if(isNonConvexA)
@@ -303,14 +398,15 @@ namespace AKCondinoO.SimObjects{
              MeshCollider meshA,
              MeshCollider meshB,
              int candidateInstanceId,
-             TransformSnapshot candidateSnapshot
+             TransformSnapshot candidateSnapshot,
+             bool includeInactiveSimObjects=false
             ){
              if(meshA==null||
                 meshB==null||
-                !meshA.enabled||
-                !meshB.enabled||
-                !meshA.gameObject.activeInHierarchy||
-                !meshB.gameObject.activeInHierarchy)
+                (!includeInactiveSimObjects&&!meshA.enabled)||
+                (!includeInactiveSimObjects&&!meshB.enabled)||
+                (!includeInactiveSimObjects&&!meshA.gameObject.activeInHierarchy)||
+                (!includeInactiveSimObjects&&!meshB.gameObject.activeInHierarchy))
               return false;
              Mesh sharedMeshA=meshA.sharedMesh;
              Mesh sharedMeshB=meshB.sharedMesh;
