@@ -49,57 +49,57 @@
     <Analyzer Include="C:\Unity\Hub\Editor\6000.3.28f1\Editor\Data\Tools\BuildPipeline\Unity.SourceGenerators\Unity.UIToolkit.SourceGenerator.dll" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Windows\List\ListViewNetwork.cs" />
-    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Tabs\TabNames.cs" />
     <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Persistence\DetailsViewFoldoutState.cs" />
-    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\ExtensibilityProfiler\NetcodeObjectsProfilerModule.cs" />
     <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\AssemblyInfo.cs" />
     <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Persistence\DetailsViewPersistentState.cs" />
     <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\LegacyProfiler\LegacyProfilerModules.cs" />
-    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Windows\ViewModels\NetworkVariableEventViewModel.cs" />
     <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\ExtensibilityProfiler\NetworkDetailsViewController.cs" />
-    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Windows\TreeModel\TreeModel.cs" />
-    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Windows\Formatting\RowDataSorting.cs" />
     <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Windows\ViewModels\GameObjectViewModel.cs" />
     <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\NetworkProfilerDetailsView.cs" />
-    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Windows\ViewModels\RpcEventViewModel.cs" />
-    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Tooltips.cs" />
-    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Windows\TreeView\TreeViewNetworkLegacy.cs" />
     <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Persistence\DetailsViewSelectedState.cs" />
-    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\ExtensibilityProfiler\NetcodeMessagesProfilerModule.cs" />
-    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\ProfilerModuleDefinitions.cs" />
     <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Windows\ViewModels\SpawnEventViewModel.cs" />
-    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\ModuleNames.cs" />
     <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Windows\NoDataView\ProfilerNoData.cs" />
     <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Windows\ViewModels\UnnamedMessageEventViewModel.cs" />
-    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Analytics\ProfilerSelected.cs" />
-    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Windows\TreeModel\TreeModelBuilder.cs" />
-    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\DataProvider\NetworkProfilerDataProvider.cs" />
     <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\ExtensibilityProfiler\ProfilerModuleDefinitionExtensions.cs" />
     <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Windows\List\ListViewContainer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Windows\DetailsView\DetailsViewRow.cs" />
-    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Windows\ViewModels\OwnershipChangeEventViewModel.cs" />
     <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Windows\TreeView\TreeView.cs" />
     <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Windows\ViewModels\ServerLogEventViewModel.cs" />
-    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Windows\Formatting\SortDirection.cs" />
-    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Windows\TreeView\TreeViewItem.cs" />
-    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Windows\ViewModels\IRowData.cs" />
-    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Windows\Search\SearchBar.cs" />
-    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Windows\ViewModels\NamedMessageEventViewModel.cs" />
     <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Windows\Search\Filters.cs" />
     <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Windows\ViewModels\DestroyEventViewModel.cs" />
     <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Windows\TreeView\ITreeViewItem.cs" />
     <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Windows\TreeModel\ViewModelBase.cs" />
     <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Windows\TreeModel\TreeModelUtility.cs" />
-    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Windows\Columns\ColumnBarState.cs" />
     <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Windows\Columns\ColumnBarNetwork.cs" />
     <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Tabs\TreeViewTabElement.cs" />
-    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Windows\VisualElementExtensions.cs" />
-    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Windows\TreeView\TreeViewNetwork.cs" />
     <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Windows\ViewModels\NetworkMessageEventViewModel.cs" />
     <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Windows\TreeModel\TreeModelNode.cs" />
-    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Windows\ViewModels\SceneEventViewModel.cs" />
     <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Windows\ViewModels\ConnectionViewModel.cs" />
+    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Windows\List\ListViewNetwork.cs" />
+    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Tabs\TabNames.cs" />
+    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\ExtensibilityProfiler\NetcodeObjectsProfilerModule.cs" />
+    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Windows\ViewModels\NetworkVariableEventViewModel.cs" />
+    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Windows\Formatting\RowDataSorting.cs" />
+    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Windows\TreeModel\TreeModel.cs" />
+    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Windows\ViewModels\RpcEventViewModel.cs" />
+    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Tooltips.cs" />
+    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Windows\TreeView\TreeViewNetworkLegacy.cs" />
+    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\ExtensibilityProfiler\NetcodeMessagesProfilerModule.cs" />
+    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\ProfilerModuleDefinitions.cs" />
+    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\ModuleNames.cs" />
+    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Analytics\ProfilerSelected.cs" />
+    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Windows\TreeModel\TreeModelBuilder.cs" />
+    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\DataProvider\NetworkProfilerDataProvider.cs" />
+    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Windows\DetailsView\DetailsViewRow.cs" />
+    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Windows\ViewModels\OwnershipChangeEventViewModel.cs" />
+    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Windows\Formatting\SortDirection.cs" />
+    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Windows\TreeView\TreeViewItem.cs" />
+    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Windows\ViewModels\IRowData.cs" />
+    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Windows\Search\SearchBar.cs" />
+    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Windows\ViewModels\NamedMessageEventViewModel.cs" />
+    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Windows\Columns\ColumnBarState.cs" />
+    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Windows\VisualElementExtensions.cs" />
+    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Windows\TreeView\TreeViewNetwork.cs" />
+    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Windows\ViewModels\SceneEventViewModel.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetworkProfiler\Editor\Unity.Multiplayer.Tools.NetworkProfiler.Editor.asmdef" />
@@ -1231,8 +1231,8 @@
     <ProjectReference Include="Unity.Collections.csproj" />
     <ProjectReference Include="UnityEditor.UI.csproj" />
     <ProjectReference Include="UnityEngine.UI.csproj" />
-    <ProjectReference Include="UnityEditor.TestRunner.csproj" />
     <ProjectReference Include="UnityEngine.TestRunner.csproj" />
+    <ProjectReference Include="UnityEditor.TestRunner.csproj" />
   </ItemGroup>
   <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
   <ItemGroup>

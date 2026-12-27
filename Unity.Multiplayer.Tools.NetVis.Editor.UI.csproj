@@ -49,30 +49,30 @@
     <Analyzer Include="C:\Unity\Hub\Editor\6000.3.28f1\Editor\Data\Tools\BuildPipeline\Unity.SourceGenerators\Unity.UIToolkit.SourceGenerator.dll" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetVis\Editor\UI\AssemblyInfo.cs" />
     <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetVis\Editor\UI\Constants\NetVisIcon.cs" />
-    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetVis\Editor\UI\Views\NetvisToolbarOverlay.cs" />
-    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetVis\Editor\UI\Views\OwnershipConfigurationView.cs" />
     <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetVis\Editor\UI\Views\CommonSettingsView.cs" />
-    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetVis\Editor\UI\Constants\NetVisEditorPaths.cs" />
-    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetVis\Editor\UI\Views\BandwidthShadingConfigurationView.cs" />
     <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetVis\Editor\UI\Views\SettingsToolbarButton.cs" />
     <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetVis\Editor\UI\Views\BandwidthToolbarDropdownToggle.cs" />
-    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetVis\Editor\UI\Views\NetVisPopupWindowContent.cs" />
     <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetVis\Editor\UI\Views\BandwidthConfigurationView.cs" />
     <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetVis\Editor\UI\Views\OwnershipToolbarDropdownToggle.cs" />
     <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetVis\Editor\UI\Views\Components\MeshShadingFillGradientField.cs" />
     <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetVis\Editor\UI\Views\Components\MeshShadingGradientPickerPopup.cs" />
     <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetVis\Editor\UI\Systems\SaveLoadEditorPrefs.cs" />
     <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetVis\Editor\UI\Views\PanelOverlayView.cs" />
+    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetVis\Editor\UI\Util\JsonColorConverter.cs" />
+    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetVis\Editor\UI\Systems\JsonSerialization.cs" />
+    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetVis\Editor\UI\Views\OwnershipServerClientConfigurationView.cs" />
+    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetVis\Editor\UI\AssemblyInfo.cs" />
+    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetVis\Editor\UI\Views\NetvisToolbarOverlay.cs" />
+    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetVis\Editor\UI\Views\OwnershipConfigurationView.cs" />
+    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetVis\Editor\UI\Constants\NetVisEditorPaths.cs" />
+    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetVis\Editor\UI\Views\BandwidthShadingConfigurationView.cs" />
+    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetVis\Editor\UI\Views\NetVisPopupWindowContent.cs" />
     <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetVis\Editor\UI\Views\Components\MeshShadingFillDropdown.cs" />
     <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetVis\Editor\UI\Context\PresentationContext.cs" />
     <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetVis\Editor\UI\Views\NetVisToolbarDropdownToggle.cs" />
-    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetVis\Editor\UI\Util\JsonColorConverter.cs" />
     <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetVis\Editor\UI\Views\ToolbarOverlayView.cs" />
-    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetVis\Editor\UI\Systems\JsonSerialization.cs" />
     <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetVis\Editor\UI\Util\VisualElementUtils.cs" />
-    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetVis\Editor\UI\Views\OwnershipServerClientConfigurationView.cs" />
     <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\NetVis\Editor\UI\Views\Components\MeshShadingGradientPicker.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -1211,8 +1211,8 @@
     <ProjectReference Include="Unity.Multiplayer.Tools.DependencyInjection.UIElements.csproj" />
     <ProjectReference Include="UnityEditor.UI.csproj" />
     <ProjectReference Include="UnityEngine.UI.csproj" />
-    <ProjectReference Include="UnityEditor.TestRunner.csproj" />
     <ProjectReference Include="UnityEngine.TestRunner.csproj" />
+    <ProjectReference Include="UnityEditor.TestRunner.csproj" />
   </ItemGroup>
   <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
   <ItemGroup>

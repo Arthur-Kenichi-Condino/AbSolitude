@@ -49,14 +49,14 @@
     <Analyzer Include="C:\Unity\Hub\Editor\6000.3.28f1\Editor\Data\Tools\BuildPipeline\Unity.SourceGenerators\Unity.UIToolkit.SourceGenerator.dll" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\Core\ShaderPackages\ShaderPackager-main\Scripts\Editor\RenderPipelineDefine.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\Core\ShaderPackages\ShaderPackager-main\Scripts\Editor\ShaderPackage.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\Core\ShaderPackages\ShaderPackager-main\Scripts\Editor\ShaderPackagePostProcessor.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\Core\ShaderPackages\ShaderPackager-main\Scripts\Editor\ShaderPackageImporter.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\Core\ShaderPackages\ShaderPackager-main\Scripts\Editor\ShaderPackageImporterEditor.cs" />
+    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\ShaderPackages\ShaderPackager-main\Scripts\Editor\ShaderPackageImporterEditor.cs" />
+    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\ShaderPackages\ShaderPackager-main\Scripts\Editor\ShaderPackagePostProcessor.cs" />
+    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\ShaderPackages\ShaderPackager-main\Scripts\Editor\ShaderPackageImporter.cs" />
+    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\ShaderPackages\ShaderPackager-main\Scripts\Editor\RenderPipelineDefine.cs" />
+    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\ShaderPackages\ShaderPackager-main\Scripts\Editor\ShaderPackage.cs" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\Core\ShaderPackages\ShaderPackager-main\Scripts\Editor\Shaderpackager-editor.asmdef" />
+    <None Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\ShaderPackages\ShaderPackager-main\Scripts\Editor\Shaderpackager-editor.asmdef" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="UnityEngine">
@@ -1175,8 +1175,8 @@
   <ItemGroup>
     <ProjectReference Include="UnityEditor.UI.csproj" />
     <ProjectReference Include="UnityEngine.UI.csproj" />
-    <ProjectReference Include="UnityEditor.TestRunner.csproj" />
     <ProjectReference Include="UnityEngine.TestRunner.csproj" />
+    <ProjectReference Include="UnityEditor.TestRunner.csproj" />
   </ItemGroup>
   <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
   <ItemGroup>

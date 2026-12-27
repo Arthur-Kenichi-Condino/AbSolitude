@@ -49,57 +49,57 @@
     <Analyzer Include="C:\Unity\Hub\Editor\6000.3.28f1\Editor\Data\Tools\BuildPipeline\Unity.SourceGenerators\Unity.UIToolkit.SourceGenerator.dll" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\SpriteEditorModule\SpriteFrameModule\Overlay\SpriteFrameModeToolStripBase.cs" />
-    <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\SpriteEditorModule\SpriteFrameModule\SpritePolygonModeModule.cs" />
-    <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\SpriteEditor\SpriteNameFileIdPair.cs" />
     <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\ShapeEditor\ShapeEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\ShapeEditor\ShapeEditorRectSelection.cs" />
     <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\SpriteEditor\SpriteEditorHintPopup\SpriterEditorHintPopup.cs" />
-    <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\SpriteEditor\SpriteEditorWindowSettings.cs" />
     <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\Interface\ITexture.cs" />
+    <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\Utilities.cs" />
+    <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\Undo\UndoObject.cs" />
+    <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\SpriteEditorModule\SpriteFrameModule\SpriteFrameEditor\SpriteFrameEditorModeToggle.cs" />
+    <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\Interface\IGUIUtility.cs" />
+    <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\ObjectMenuCreation\ItemCreationUtility.cs" />
+    <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\SpriteEditor\SpriteEditorWindow.cs" />
+    <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\SpriteEditorModule\ISpriteEditorModule.cs" />
+    <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\SpriteEditor\SpriteEditorMenu.cs" />
+    <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\SpriteEditorModule\TextureImporterDataProviderImplementation.cs" />
+    <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\Interface\IGL.cs" />
+    <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\SpriteEditorModule\SpriteFrameModule\Overlay\SpriteFrameModeOverlay.cs" />
+    <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\Interface\IAssetDatabase.cs" />
+    <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\SpriteEditorModule\SpriteFrameModule\DefaultSpriteNameFileIdDataProvider.cs" />
+    <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\SpriteEditorModule\SpriteSecondaryTexturesModule.cs" />
+    <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\SpriteEditorModule\SpritePhysicsShapeModule.cs" />
+    <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\SpriteEditorModule\SpriteFrameModule\SpritePivotUtility.cs" />
+    <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\ObjectMenuCreation\MenuItems.cs" />
+    <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\SpriteEditorModule\SpriteFrameModule\SpriteFrameEditor\SpriteFrameEditorMode.cs" />
+    <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\SpriteEditorModule\SpriteFrameModule\SpriteFrameModuleBaseSpriteEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\SpriteEditorModule\SpriteFrameModule\SpriteFrameModule.cs" />
+    <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\Interface\IEvent.cs" />
+    <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\SpriteEditor\SpriteRect.cs" />
+    <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\SpriteEditorModule\SpriteFrameModule\EditCapability.cs" />
+    <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\SpriteEditorModule\SpriteFrameModule\SpriteFrameModuleView.cs" />
+    <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\SpriteEditorModule\SpriteFrameModule\Overlay\SpriteFrameModeToolStripBase.cs" />
+    <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\SpriteEditorModule\SpriteFrameModule\SpritePolygonModeModule.cs" />
+    <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\SpriteEditor\SpriteNameFileIdPair.cs" />
+    <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\SpriteEditor\SpriteEditorWindowSettings.cs" />
     <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\SpriteEditor\SpriteEditorUtility.cs" />
     <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\Interface\ISpriteEditorDataProvider.cs" />
     <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\SpriteEditorModule\SpriteFrameModule\IsometricSlicingUtility.cs" />
     <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\AssemblyInfo.cs" />
     <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\SpriteEditorModule\SpriteFrameModule\SpriteFrameEditor\SpriteFrameScenePreview.cs" />
     <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\SpriteEditorModule\TextureImporterDataProvider.cs" />
-    <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\Utilities.cs" />
-    <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\Undo\UndoObject.cs" />
     <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\SpriteEditorModule\SpriteFrameModule\SpriteFrameModuleBase.cs" />
-    <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\SpriteEditorModule\SpriteFrameModule\SpriteFrameEditor\SpriteFrameEditorModeToggle.cs" />
-    <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\Interface\IGUIUtility.cs" />
-    <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\ObjectMenuCreation\ItemCreationUtility.cs" />
     <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\SpriteEditorModule\SpriteFrameModule\SpritePolygonModeModuleView.cs" />
-    <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\SpriteEditor\SpriteEditorWindow.cs" />
     <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\SpriteEditorModule\SpriteFrameModule\UndoObject\SpriteFrameModeUndoObject.cs" />
     <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\SpriteEditorModule\SpriteFrameModule\UndoObject\EditCapabilityUndoObject.cs" />
-    <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\SpriteEditorModule\ISpriteEditorModule.cs" />
-    <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\SpriteEditor\SpriteEditorMenu.cs" />
     <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\SpriteEditorModule\SpriteFrameModule\SpriteSlicePostprocessor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\SpriteEditorModule\TextureImporterDataProviderImplementation.cs" />
-    <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\Interface\IGL.cs" />
-    <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\SpriteEditorModule\SpriteFrameModule\Overlay\SpriteFrameModeOverlay.cs" />
-    <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\Interface\IAssetDatabase.cs" />
-    <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\SpriteEditorModule\SpriteFrameModule\DefaultSpriteNameFileIdDataProvider.cs" />
     <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\Interface\IHandles.cs" />
     <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\SpriteEditorModule\SpriteFrameModule\SpriteFrameModuleBaseView.cs" />
-    <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\SpriteEditorModule\SpriteSecondaryTexturesModule.cs" />
     <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\SpriteEditorModule\SpriteEditorData.cs" />
     <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\SpriteEditor\SpriteEditorHandles.cs" />
-    <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\SpriteEditorModule\SpritePhysicsShapeModule.cs" />
-    <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\SpriteEditorModule\SpriteFrameModule\SpritePivotUtility.cs" />
-    <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\ObjectMenuCreation\MenuItems.cs" />
     <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\SpriteEditor\SpriteUtilityWindow.cs" />
-    <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\SpriteEditorModule\SpriteFrameModule\SpriteFrameEditor\SpriteFrameEditorMode.cs" />
     <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\SpriteEditorModule\SpriteOutlineModule.cs" />
-    <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\SpriteEditorModule\SpriteFrameModule\SpriteFrameModuleBaseSpriteEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\SpriteEditorModule\SpriteFrameModule\SpriteFrameModule.cs" />
-    <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\Interface\IEvent.cs" />
-    <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\SpriteEditor\SpriteRect.cs" />
     <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\SpriteEditorModule\SpriteFrameModule\SpriteFrameCapabilityWindow.cs" />
     <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\Interface\IUndoSystem.cs" />
-    <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\SpriteEditorModule\SpriteFrameModule\EditCapability.cs" />
-    <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\SpriteEditorModule\SpriteFrameModule\SpriteFrameModuleView.cs" />
     <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\SpriteEditorModule\SpriteOutlineOverlay.cs" />
     <Compile Include="Library\PackageCache\com.unity.2d.sprite@5b922524bd83\Editor\SpriteEditorModule\SpriteFrameModule\SpriteFameModuleDataProviderOverride.cs" />
   </ItemGroup>
@@ -1233,8 +1233,8 @@
   <ItemGroup>
     <ProjectReference Include="UnityEditor.UI.csproj" />
     <ProjectReference Include="UnityEngine.UI.csproj" />
-    <ProjectReference Include="UnityEditor.TestRunner.csproj" />
     <ProjectReference Include="UnityEngine.TestRunner.csproj" />
+    <ProjectReference Include="UnityEditor.TestRunner.csproj" />
   </ItemGroup>
   <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
   <ItemGroup>

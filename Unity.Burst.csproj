@@ -54,8 +54,8 @@
     <Compile Include="Library\PackageCache\com.unity.burst@bfa84123c21a\Runtime\Editor\BurstEditorOptions.cs" />
     <Compile Include="Library\PackageCache\com.unity.burst@bfa84123c21a\Runtime\Intrinsics\x86\Sse2.cs" />
     <Compile Include="Library\PackageCache\com.unity.burst@bfa84123c21a\Runtime\FunctionPointer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.burst@bfa84123c21a\Runtime\Intrinsics\f16.cs" />
     <Compile Include="Library\PackageCache\com.unity.burst@bfa84123c21a\Runtime\Editor\BurstReflection.cs" />
+    <Compile Include="Library\PackageCache\com.unity.burst@bfa84123c21a\Runtime\Intrinsics\f16.cs" />
     <Compile Include="Library\PackageCache\com.unity.burst@bfa84123c21a\Runtime\CompilerServices\IgnoreWarningAttribute.cs" />
     <Compile Include="Library\PackageCache\com.unity.burst@bfa84123c21a\Runtime\Intrinsics\v64.cs" />
     <Compile Include="Library\PackageCache\com.unity.burst@bfa84123c21a\Runtime\Intrinsics\SimdDebugViews.cs" />

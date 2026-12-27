@@ -54,8 +54,8 @@
     <Compile Include="Library\PackageCache\com.unity.burst@bfa84123c21a\Editor\BurstDisassembler.Core.x86.cs" />
     <Compile Include="Library\PackageCache\com.unity.burst@bfa84123c21a\Editor\BurstAotCompiler.cs" />
     <Compile Include="Library\PackageCache\com.unity.burst@bfa84123c21a\Editor\LabeledPopup.cs" />
-    <Compile Include="Library\PackageCache\com.unity.burst@bfa84123c21a\Editor\BurstDisassembler.cs" />
     <Compile Include="Library\PackageCache\com.unity.burst@bfa84123c21a\Editor\BurstDisassembler.Core.x86.info.cs" />
+    <Compile Include="Library\PackageCache\com.unity.burst@bfa84123c21a\Editor\BurstDisassembler.cs" />
     <Compile Include="Library\PackageCache\com.unity.burst@bfa84123c21a\Editor\BurstMath.cs" />
     <Compile Include="Library\PackageCache\com.unity.burst@bfa84123c21a\Editor\BurstDisassembler.Core.Wasm.cs" />
     <Compile Include="Library\PackageCache\com.unity.burst@bfa84123c21a\Editor\BurstDisassembler.Core.LLVMIR.info.cs" />
@@ -1190,8 +1190,8 @@
     <ProjectReference Include="Unity.Burst.csproj" />
     <ProjectReference Include="UnityEditor.UI.csproj" />
     <ProjectReference Include="UnityEngine.UI.csproj" />
-    <ProjectReference Include="UnityEditor.TestRunner.csproj" />
     <ProjectReference Include="UnityEngine.TestRunner.csproj" />
+    <ProjectReference Include="UnityEditor.TestRunner.csproj" />
   </ItemGroup>
   <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
   <ItemGroup>

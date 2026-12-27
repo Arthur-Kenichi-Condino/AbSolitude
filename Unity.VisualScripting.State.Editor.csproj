@@ -70,8 +70,8 @@
     <Compile Include="Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.State\Flow\StateUnitDescriptor.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.State\Graph\StateGraphContext.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.State\Plugin\Changelogs\Changelog_1_4_1.cs" />
-    <Compile Include="Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.State\Transitions\NesterStateTransitionDescriptor.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.State\Plugin\Changelogs\Changelog_1_3_0.cs" />
+    <Compile Include="Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.State\Transitions\NesterStateTransitionDescriptor.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.State\Transitions\NesterStateTransitionEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.State\Transitions\StateTransitionWidget.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.State\Transitions\TriggerStateTransitionWidget.cs" />
@@ -1243,8 +1243,8 @@
     <ProjectReference Include="Unity.VisualScripting.Flow.Editor.csproj" />
     <ProjectReference Include="UnityEditor.UI.csproj" />
     <ProjectReference Include="UnityEngine.UI.csproj" />
-    <ProjectReference Include="UnityEditor.TestRunner.csproj" />
     <ProjectReference Include="UnityEngine.TestRunner.csproj" />
+    <ProjectReference Include="UnityEditor.TestRunner.csproj" />
   </ItemGroup>
   <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
   <ItemGroup>

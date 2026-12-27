@@ -101,8 +101,8 @@
     <Compile Include="Library\PackageCache\com.unity.probuilder@7ffe746297d0\Runtime\Core\Vertex.cs" />
     <Compile Include="Library\PackageCache\com.unity.probuilder@7ffe746297d0\Runtime\Core\AssemblyInfo.cs" />
     <Compile Include="Library\PackageCache\com.unity.probuilder@7ffe746297d0\Runtime\Core\PreferenceKeys.cs" />
-    <Compile Include="Library\PackageCache\com.unity.probuilder@7ffe746297d0\Runtime\Core\IHasDefault.cs" />
     <Compile Include="Library\PackageCache\com.unity.probuilder@7ffe746297d0\Runtime\Core\TransformUtility.cs" />
+    <Compile Include="Library\PackageCache\com.unity.probuilder@7ffe746297d0\Runtime\Core\IHasDefault.cs" />
     <Compile Include="Library\PackageCache\com.unity.probuilder@7ffe746297d0\Runtime\Core\SelectionPickerRendererHDRP.cs" />
     <Compile Include="Library\PackageCache\com.unity.probuilder@7ffe746297d0\Runtime\Core\EntityBehaviour.cs" />
     <Compile Include="Library\PackageCache\com.unity.probuilder@7ffe746297d0\Runtime\MeshOperations\MergeElements.cs" />

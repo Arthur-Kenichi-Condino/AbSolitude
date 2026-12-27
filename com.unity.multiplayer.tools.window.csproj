@@ -50,14 +50,14 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\Editor\MultiplayerToolsWindow\Features\NetworkSimulator.cs" />
-    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\Editor\MultiplayerToolsWindow\MultiplayerToolsWindow.cs" />
-    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\Editor\MultiplayerToolsWindow\Features\Decorator.cs" />
     <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\Editor\MultiplayerToolsWindow\Analytics\Opened.cs" />
     <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\Editor\MultiplayerToolsWindow\Features\NetworkProfiler.cs" />
     <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\Editor\MultiplayerToolsWindow\Analytics\Interacted.cs" />
-    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\Editor\MultiplayerToolsWindow\Features\Rnsm.cs" />
     <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\Editor\MultiplayerToolsWindow\Features\HierarchyWindowDecorator.cs" />
     <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\Editor\MultiplayerToolsWindow\Features\NetSceneVis.cs" />
+    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\Editor\MultiplayerToolsWindow\MultiplayerToolsWindow.cs" />
+    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\Editor\MultiplayerToolsWindow\Features\Decorator.cs" />
+    <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\Editor\MultiplayerToolsWindow\Features\Rnsm.cs" />
     <Compile Include="Library\PackageCache\com.unity.multiplayer.tools@ab0f93c2f1f1\Editor\MultiplayerToolsWindow\Features\SceneToolInstance.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -1190,8 +1190,8 @@
     <ProjectReference Include="Unity.Netcode.Runtime.csproj" />
     <ProjectReference Include="UnityEditor.UI.csproj" />
     <ProjectReference Include="UnityEngine.UI.csproj" />
-    <ProjectReference Include="UnityEditor.TestRunner.csproj" />
     <ProjectReference Include="UnityEngine.TestRunner.csproj" />
+    <ProjectReference Include="UnityEditor.TestRunner.csproj" />
   </ItemGroup>
   <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
   <ItemGroup>
