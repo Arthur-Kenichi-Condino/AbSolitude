@@ -1,0 +1,6 @@
+{
+  "name": "com.unity.graph-authoring",
+  "displayName": "Graph Authoring",
+  "version": "1.0.0",
+  "description": "Shared graph tooling for Shader Graph and Visual Effect Graph."
+}

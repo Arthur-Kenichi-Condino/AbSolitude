@@ -1,0 +1,11 @@
+﻿@import "Base.uss";
+
+#Status {
+    color: red;
+}
+
+#StatusHelpBox {
+    flex-grow: 1;
+    flex-shrink: 1;
+    margin: 0;
+}

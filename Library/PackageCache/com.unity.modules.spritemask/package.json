@@ -1,0 +1,10 @@
+{
+  "name": "com.unity.modules.spritemask",
+  "version": "1.0.0",
+  "type": "module",
+  "displayName": "Sprite Mask",
+  "description": "The SpriteMask module implements the SpriteMask class for masking sprites in 2D scenes. Scripting API: https://docs.unity3d.com/ScriptReference/UnityEngine.SpriteMaskModule.html",
+  "dependencies": {
+    "com.unity.modules.tilemap": "1.0.0"
+  }
+}

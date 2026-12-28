@@ -14,7 +14,7 @@ namespace AKCondinoO.SimObjects.StateMachines{
      [SerializeField]internal Transform closed;
      [SerializeField]internal Transform open;
      [SerializeField]internal float duration;
-     internal override(Type type,string definitionId)poolId=>(typeof(OpenObjectState),$"{GetInstanceID()}_{closed.GetInstanceID()}_{open.GetInstanceID()}");
+     internal override(Type type,string definitionId)poolId=>(typeof(OpenObjectState),$"{GetEntityId()}_{closed.GetEntityId()}_{open.GetEntityId()}");
      
         internal override void RegisterState(){
          Logs.Debug(()=>"register:"+poolId+";closed:"+closed+";open:"+open);

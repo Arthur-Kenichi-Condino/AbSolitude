@@ -42,7 +42,7 @@ namespace AKCondinoO.SimObjects{
              internal bool queued;
              internal bool scheduled;
              internal TransformSnapshot  colliderSnapshot;
-             internal int candidateInstanceId;
+             internal EntityId candidateInstanceId;
              internal TransformSnapshot candidateSnapshot;
              internal MeshDescription  colliderSharedMeshData;
              internal MeshDescription candidateSharedMeshData;

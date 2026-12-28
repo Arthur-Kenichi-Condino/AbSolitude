@@ -103,11 +103,11 @@ namespace AKCondinoO.World{
          simObjectComparer.clusterBounds=snapshot.cluster.clusterBounds;
          simObjectsSourcesPendingAdd[simObject]=simObject.simObjectNavMeshSource;
         }
-     private readonly HashSet<int>simObjectsSourcesPendingRemove=new();
+     private readonly HashSet<EntityId>simObjectsSourcesPendingRemove=new();
      private readonly Dictionary<SourceKey,int>sourcesIndexMap=new();
      private readonly List<SourceKey>indexToSourceKey=new();
         struct SourceKey{
-         public int id;
+         public EntityId id;
          public SourceType type;
          public Vector2Int chunk;
             internal SourceKey(Vector2Int chunk){
@@ -143,7 +143,7 @@ namespace AKCondinoO.World{
      private readonly SortedDictionary<SimObject,NavMeshBuildSource>appendingSimObjectsSources;
      private IEnumerator<KeyValuePair<SimObject,NavMeshBuildSource>>appendingSimObjectsSourcesEnumerator;
      private readonly HashSet<Vector2Int>sourcesMarkedForRemoval=new();
-     private readonly HashSet<int>simObjectsSourcesMarkedForRemoval=new();
+     private readonly HashSet<EntityId>simObjectsSourcesMarkedForRemoval=new();
      private readonly List<NavMeshBuildSource>ordered=new();
      bool removalInProgress;
      int removalReadIndex;

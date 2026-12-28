@@ -1,0 +1,17 @@
+{
+  "name": "com.unity.collections",
+  "displayName": "Collections",
+  "version": "6.7.0",
+  "dependencies": {
+    "com.unity.burst": "1.8.25",
+    "com.unity.nuget.mono-cecil": "1.11.6",
+    "com.unity.test-framework": "1.4.6",
+    "com.unity.test-framework.performance": "3.2.0"
+  },
+    "description": "Formerly, a C# collections library providing data structures that can be used in jobs, and optimized by Burst compiler. Now moved to an engine module, and only forwards to that.",
+  "keywords": [
+    "dots",
+    "collections",
+    "unity"
+  ]
+}

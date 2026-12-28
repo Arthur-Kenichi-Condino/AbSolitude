@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UXML xmlns:ui="UnityEngine.UIElements" xmlns:eui="UnityEditor.UIElements" xmlns:aui="UnityEditor.U2D.Sprites.SpriteEditorTool">
+  <aui:SpritePhysicsOutlineToolOverlayPanel name="SpritePhysicsOutlineToolOverlayPanel" picking-mode="Ignore">
+    <ui:PopupWindow name="spritePhysicsOutlineTool" text="Physics Outline Tool">
+      <ui:VisualElement name="Content">
+
+        <ui:VisualElement class="form-row">
+          <ui:Slider name="OutlineDetailSlider" class="named-slider" direction="Horizontal" low-value="0" high-value="1" label="Outline Detail" tooltip="Accuracy of the generated outline. Small values will produce simpler outlines. Large values will produce denser outlines that fit to the Sprite better." />
+          <eui:FloatField name="OutlineDetailField" class="slider-field" value="0" />
+        </ui:VisualElement>
+
+        <ui:VisualElement class="form-row">
+          <ui:SliderInt name="AlphaToleranceSlider" class="named-slider" direction="Horizontal" low-value="0" high-value="254" label="Alpha Tolerance" tooltip="Pixels with alpha value smaller than tolerance will be considered transparent during outline detection." />
+          <eui:IntegerField name="AlphaToleranceField" class="slider-field" value="0" />
+        </ui:VisualElement>
+
+        <ui:VisualElement class="form-row">
+          <ui:Label name="DetectHoles" text="Detect Holes" tooltip="Detect fully-enclosed transparent regions and cut them out as holes in the generated outline." class="row-label" />
+          <ui:Toggle name="HoleDetectionToggle" value="true" />
+        </ui:VisualElement>
+
+        <ui:VisualElement class="form-row">
+          <ui:Label name="Snap" text="Snap" tooltip="Snap points to nearest pixel." class="row-label" />
+          <ui:Toggle name="SnapToggle" value="true" />
+        </ui:VisualElement>
+
+        <ui:VisualElement class="form-row" name="OptimizeOutlineGroup" style="display: none;">
+          <ui:Label name="OptimizeOutline" text="Optimize Outline" tooltip="Initialize weights automatically for the generated geometry" class="row-label" />
+          <ui:Toggle name="OptimizeOutlineToggle" value="true" />
+        </ui:VisualElement>
+
+        <ui:VisualElement class="form-separator" />
+
+        <ui:VisualElement name="GenerateRow" class="form-row">
+          <ui:Button name="GenerateButton" text="Generate" class="action-button" tooltip="Generate physics outlines for the chosen scope." />
+          <eui:EnumField name="GenerateScopeField" class="action-scope" tooltip="Which sprites the Generate action applies to." />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="ResetRow" class="form-row">
+          <ui:Button name="ResetButton" text="Reset" class="action-button" tooltip="Reset the physics outline to this sprite's Custom Outline shape, for the chosen scope." />
+          <eui:EnumField name="ResetScopeField" class="action-scope" tooltip="Which sprites the Reset action applies to." />
+        </ui:VisualElement>
+
+        <ui:VisualElement class="form-separator" />
+
+        <ui:VisualElement name="CopyPasteRow" class="form-row">
+          <ui:Button name="CopyButton" text="Copy" class="cell" tooltip="Copy outline from Sprite" />
+          <ui:Button name="PasteButton" text="Paste" class="cell" tooltip="Paste outline to Sprite" />
+          <ui:Button name="PasteAllButton" text="Paste All" class="cell" tooltip="Paste outline to all Sprites" />
+        </ui:VisualElement>
+
+      </ui:VisualElement>
+    </ui:PopupWindow>
+  </aui:SpritePhysicsOutlineToolOverlayPanel>
+</UXML>

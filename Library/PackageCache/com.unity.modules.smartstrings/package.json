@@ -1,0 +1,10 @@
+{
+  "name": "com.unity.modules.smartstrings",
+  "version": "1.0.0",
+  "type": "module",
+  "displayName": "Smart Strings",
+  "description": "The Smart Strings module provides string formatting with named placeholders, pluralization, and conditional text, based on SmartFormat. Scripting API: https://docs.unity3d.com/ScriptReference/UnityEngine.SmartStringsModule.html",
+  "dependencies": {
+    "com.unity.modules.uielements": "1.0.0"
+  }
+}

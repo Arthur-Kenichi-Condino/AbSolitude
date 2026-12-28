@@ -1,0 +1,19 @@
+{
+  "name": "com.unity.profiling.core",
+  "displayName": "Unity Profiling Core API",
+  "version": "1.0.3",
+  "description": "The Unity Profiling Core package provides an API for code instrumentation markup, and for profiling statistic collection.",
+  "keywords": [
+    "profiler",
+    "profiling",
+    "api"
+  ],
+  "dependencies": {},
+  "samples": [
+    {
+      "displayName": "ProfilerMarker Sample",
+      "description": "Example of ProfilerMarker usage with metadata parameters",
+      "path": "Samples~/ProfilerMarker"
+    }
+  ]
+}

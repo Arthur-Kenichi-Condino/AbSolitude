@@ -1,0 +1,39 @@
+{
+    "name": "Unity.ScriptableBuildPipeline.Editor",
+    "rootNamespace": "",
+    "references": [
+        "Unity.ScriptableBuildPipeline"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": true,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [
+        {
+            "name": "Unity",
+            "expression": "6000.6.0b1",
+            "define": "ENABLE_CONTENT_DIRECTORIES"
+        },
+        {
+            "name": "Unity",
+            "expression": "[6000.5.6f1,6000.6.0a1)",
+            "define": "ENABLE_BUILDUSAGE_WARNING_SCOPE"
+        },
+        {
+            "name": "Unity",
+            "expression": "[6000.6.0b4,6000.7.0a1)",
+            "define": "ENABLE_BUILDUSAGE_WARNING_SCOPE"
+        },
+        {
+            "name": "Unity",
+            "expression": "6000.7.0a2",
+            "define": "ENABLE_BUILDUSAGE_WARNING_SCOPE"
+        }
+    ],
+    "noEngineReferences": false
+}

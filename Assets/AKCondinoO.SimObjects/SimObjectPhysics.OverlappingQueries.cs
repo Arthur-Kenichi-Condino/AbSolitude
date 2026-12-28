@@ -241,7 +241,7 @@ namespace AKCondinoO.SimObjects{
                 staleCandidates.Add(kvp.Key);
               }
               for(int i=0;i<staleCandidates.Count;++i){
-               int instanceId=staleCandidates[i];
+               EntityId instanceId=staleCandidates[i];
                broadphaseCandidates.Remove(instanceId);
                overlapResults.Remove(instanceId);
                broadphaseColliders.Remove(instanceId);
@@ -265,7 +265,7 @@ namespace AKCondinoO.SimObjects{
              ref Collider[]broadphaseOverlaps,
              ref int overlapsCount,
              OverlapQuery overlapQuery,
-             HashSet<int>currentCandidates,
+             HashSet<EntityId>currentCandidates,
              ref bool bufferSaturated
             ){
              if(other==null||other==collider)return;
@@ -280,7 +280,7 @@ namespace AKCondinoO.SimObjects{
                if(other==ignoredColliders[i])return;
               }
              }
-             int instanceId=other.GetInstanceID();
+             EntityId instanceId=other.GetEntityId();
              if(currentCandidates.Contains(instanceId))return;
              if(overlapsCount>=broadphaseOverlaps.Length){
               if(!growBuffer){
@@ -327,7 +327,7 @@ namespace AKCondinoO.SimObjects{
               Collider other=broadphaseOverlaps[i];
               if(other==null)
                continue;
-              int instanceId=other.GetInstanceID();
+              EntityId instanceId=other.GetEntityId();
               if(overlapResults.TryGetValue(instanceId,out bool isPenetrating)){
                if(isPenetrating){
                 ++penetrationsCount;
@@ -359,7 +359,7 @@ namespace AKCondinoO.SimObjects{
                  OverlapQuery query,
                  Collider colliderA,
                  Collider colliderB,
-                 int candidateInstanceId,
+                 EntityId candidateInstanceId,
                  TransformSnapshot candidateSnapshot,
                  out OverlapNonConvexMeshJob job
                 ){
@@ -397,7 +397,7 @@ namespace AKCondinoO.SimObjects{
              OverlapNonConvexMeshJob job,
              MeshCollider meshA,
              MeshCollider meshB,
-             int candidateInstanceId,
+             EntityId candidateInstanceId,
              TransformSnapshot candidateSnapshot,
              bool includeInactiveSimObjects=false
             ){

@@ -6,7 +6,7 @@ using System.Linq;
 using UnityEngine;
 namespace AKCondinoO.SimObjects.StateMachines{
     internal class StateDefinition:MonoBehaviour{
-     internal virtual(Type type,string definitionId)poolId=>(typeof(State),$"{GetInstanceID()}");
+     internal virtual(Type type,string definitionId)poolId=>(typeof(State),$"{GetEntityId()}");
         internal virtual void RegisterState(){
         }
         internal virtual State SetupState(IInteractable interactable){

@@ -1,0 +1,85 @@
+---
+uid: input-system-control-paths
+---
+
+# Control paths
+
+The Input System can look up controls using textual paths. [Bindings](bindings.md) on Input [Actions](actions.md) rely on this feature to identify the control(s) they read input from. For example, `<Gamepad>/leftStick/x` means "X control on left stick of gamepad". However, you can also use them for lookup directly on controls and devices, or to let the Input System search for controls among all devices using [`InputSystem.FindControls`](xref:UnityEngine.InputSystem.InputSystem.FindControls(System.String)):
+
+At runtime, the Input System performs a look-up of all control paths against the currently connected devices to discover which controls match the ones specified in the paths. This process is called [binding resolution](binding-resolution.md).
+
+
+## Specificity
+
+When [selecting a control path for binding](select-control-binding.md), there are various levels of specificity you can use. These are available in the **Control paths** menu, in the [Binding Properties panel](binding-properties-panel-reference.md).
+
+These levels of specificity depend on whether you want to refer to a certain type of device, specific models of device, or certain usages of a control regardless of device type.
+
+### By generic device
+
+You can refer to a generic type of device, for example referring to a common control across all types of gamepad (such as the left stick on a gamepad). In this case, this matches the left stick on all types of gamepad.
+
+### By specific device
+
+You can refer to a specific control on a specific model of gamepad (such as the `A` button on an Xbox controller). In this case, the path does not match any controls on any other type of gamepad even if they're similar in position or usage.
+
+### By usage
+
+You can also refer to controls by usage, which allows you to use a variety of common names that controls are associated with by convention, such as a `Back` button, or a `Submit` button. Refer to [control usages](control-usages.md) for more information about these.
+
+## The device and control tree
+
+The device and control tree is organized hierarchically from generic to specific. For example, the __Gamepad__ control path `<Gamepad>/buttonSouth` matches the lower action button on any gamepad. Alternatively, if you navigate to __Gamepad__ > __More Specific Gamepads__ and select __PS4 Controller__, and then choose the control path `<DualShockGamepad>/buttonSouth`, this only matches the "Cross" button on PlayStation gamepads, and doesn't match any other gamepads.
+
+
+## Format
+
+Control paths resemble file system paths: they contain components separated by a forward slash (`/`):
+
+```
+component/component...
+```
+
+Each component itself contains a set of fields with its own syntax. Each field is individually optional, provided that at least one of the fields is present as either a name or a wildcard:
+
+```structured text
+<layoutName>{usageName}#(displayName)controlName
+```
+
+The following table explains the use of each field:
+
+|Field|Description|Example|
+|-----|-----------|-------|
+|`<layoutName>`|Requires the control at the current level to be based on the given layout. The actual layout of the control may be the same or a layout *based* on the given layout.|`<Gamepad>/buttonSouth`|
+|`{usageName}`|Works differently for controls and Devices.<br><br>When used on a Device (the first component of a path), it requires the device to have the given usage. Refer to [Device usages](device-usages.md) for more details.<br><br>For looking up a control, the usage field is currently restricted to the path component immediately following the Device (the second component in the path). It finds the control on the Device that has the given usage. The control can be anywhere in the control hierarchy of the Device.|Device:<br><br>`<XRController>{LeftHand}/trigger`<br><br>Control:<br><br>`<Gamepad>/{Submit}`|
+|`controlName`|Requires the control at the current level to have the given name. Takes both "proper" names ([`InputControl.name`](xref:UnityEngine.InputSystem.InputControl)) and aliases ([`InputControl.aliases`](xref:UnityEngine.InputSystem.InputControl)) into account.<br><br>This field can also be a wildcard (`*`) to match any name.|`MyGamepad/buttonSouth`<br><br>`*/{PrimaryAction}` (match `PrimaryAction` usage on Devices with any name)|
+|`#(displayName)`|Requires the control at the current level to have the given display name (That is, [`InputControl.displayName`](xref:UnityEngine.InputSystem.InputControl)). The display name may contain whitespace and symbols.|`<Keyboard>/#(a)` (matches the key that generates the "a" character, if any, according to the current keyboard layout).<br><br>`<Gamepad>/#(Cross)`|
+
+Here are examples of control paths:
+
+[!code-cs[pathExamples](../DocCodeSamples.Tests/ControlPaths.cs#pathExamples)]
+
+### Wildcard characters
+
+If you enter a control path as text, you can use the wildcard asterisk character (`*`) to match multiple controls in the hierarchy specified. For example, you can use `<Touchscreen>/touch*/press` to bind to any finger pressed on the touchscreen, instead of individually binding to `<Touchscreen>/touch0/press`, `<Touchscreen>/touch1/press` and each other numbered touch separately.
+
+
+## Find the path of a control
+
+To find the control path of a control, use one of the following methods:
+
+- In the **Input Actions Editor** window, select a binding, open the **Path** dropdown in the **Binding Properties** panel, then select **Listen** and actuate the control on your device. For more information, refer to [Select the control path using the listen feature](select-control-binding.md#select-the-control-path-using-the-listen-feature).
+- In the **Input Debugger** window, open a device. The **Layout** field shows the layout of the device, and the **Controls** section lists its controls by name. To build a control path, put the layout in angle brackets, then add the names of the controls, separated by `/`. For example, `<XInputControllerWindows>/leftStick/x` matches the left stick of an Xbox controller on Windows. To match the same control on every gamepad, use a base layout instead, such as `<Gamepad>/leftStick/x`. For more information, refer to [Debug a device](debug-device.md).
+- In the **Input Debugger** window, expand a layout in the **Layouts** list to view the controls it defines. For more information, refer to [Debug layouts](debug-layouts.md).
+- In code, read the [`InputControl.path`](xref:UnityEngine.InputSystem.InputControl.path) property. For more information, refer to [Access from code](#access-from-code).
+
+## Access from code
+
+You can access the literal path of a given control with its [`InputControl.path`](xref:UnityEngine.InputSystem.InputControl.path) property. If you need to, you can manually parse a control path into its components using the [`InputControlPath.Parse(path)`](xref:UnityEngine.InputSystem.InputControlPath.Parse(System.String)) API:
+
+
+[!code-cs[parse](../DocCodeSamples.Tests/ControlPaths.cs#parse)]
+
+You can use control paths to directly reference controls, or to let the Input System search for Controls among all devices using [`InputSystem.FindControls`](xref:UnityEngine.InputSystem.InputSystem).
+
+[!code-cs[findcontrols](../DocCodeSamples.Tests/ControlPaths.cs#findcontrols)]

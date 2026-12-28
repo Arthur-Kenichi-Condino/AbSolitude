@@ -1,0 +1,165 @@
+# Physics
+
+Unity Netcode has some integration with [Unity Physics](https://docs.unity3d.com/Packages/com.unity.physics@latest?subfolder=/manual/index.html) to make it easier to use physics in a networked game. The integration handles interpolated ghosts with physics, and support for predicted ghosts with physics.
+
+The integration works without any configuration, but assumes that all dynamic physics objects are ghosts, so either fully simulated by the server (interpolated ghosts), or by both with the client also simulating forward (at predicted/server tick) and server correcting prediction errors (predicted ghosts), the two types can be mixed together. To run the physics simulation only locally for certain objects some setup is required.
+
+Physics Ghost Setup Checklist:
+
+| GhostAuthoringComponent | Rigidbody             | Static | In a separate physics world | ------------ |
+|-------------------------|-----------------------|--------|-----------------------------|-------------:|
+| yes                     | yes                   | both   | no                          |        valid |
+| no                      | yes                   | no     | yes                         |        valid |
+| not required            | no                    | yes    | both                        |        valid |
+| yes                     | both                  | yes    | both                        |        valid |
+| no                      | on a child of a ghost | no     | both                        |        error |
+| no                      | yes                   | no     | no                          |        error |
+
+**Important**: For physics to run at all, Netcode currently requires at least a single predicted ghost to exist in your scene. With this, the prediction update loop will run and tick the physics loop.
+
+## Interpolated ghosts
+
+For interpolated ghosts it's important that the physics simulation only runs on the server. On the client, the ghost's position and rotation are controlled by the snapshots from the server and the client shouldn't run the physics simulation for interpolated ghosts.
+
+To make sure this is true, Netcode disables the `Simulate` component data tag on clients on appropriate ghost entities at the beginning on each frame. This makes the physics object `kinematic` and they won't be moved by the physics simulation.
+
+In particular:
+
+- The `PhysicsVelocity` is ignored (set to zero).
+- The `Translation` and `Rotation` are preserved.
+
+## Predicted ghosts and physics simulation
+
+Predicted physics means that the physics simulation runs in the prediction loop (possibly multiple times per update from the tick of the last received snapshot update) on the client, as well as running normally on the server.
+
+During initialization, Netcode moves the `PhysicsSystemGroup` and all `FixedStepSimulationSystemGroup` systems into the `PredictedFixedStepSimulationSystemGroup`. This group is the predicted version of `FixedStepSimulationSystemGroup`, so everything here will be called multiple times up to the required number of predicted ticks. On clients, these groups run once the client has a valid server tick, even when no predicted physics ghosts exist. To change when physics steps, refer to [Physics run mode](#physics-run-mode).
+
+All predicted ghosts with physics components run this kind of simulation when they are dynamic. Like with interpolated ghosts, the `Simulate` tag will be enabled/disabled as appropriate at the beginning of each predicted frame, but this time multiple simulation steps might be needed.
+
+Since the physics simulation can be quite CPU intensive, it can spiral out of control when it needs to run multiple times. Needing to predict multiple simulation frames could then result in needing to run multiple ticks in one frame as the fixed timesteps falls behind the simulation tick rate, making the situation worse. On the server it can be beneficial to enable simulation batching in the [`ClientServerTickRate`](xref:Unity.Netcode.ClientServerTickRate) component, see the `MaxSimulationStepBatchSize` and `MaxSimulationStepsPerFrame` options. On clients there are options for prediction batching exposed in the [`ClientTickRate`](xref:Unity.Netcode.ClientTickRate), see `MaxPredictionStepBatchSizeFirstTimeTick` and `MaxPredictionStepBatchSizeRepeatedTick`. However, this WILL increase the chance of mispredictions.
+
+By default, the current [quantization](optimization/compression.md#quantization) level is set to 1000 for transform and velocity. This is enough in most cases, but does create discrepancies in simulation which can create visible corrections or jitter. [Increasing quantization](optimization/compression.md#quantization) for physics ghosts will result in more precise simulations at the cost of more bandwidth consumption.
+
+### Using lag compensation predicted collision worlds
+
+When using predicted physics the client will see his predicted physics objects at a slightly different view as the _correct_ authoritative view seen by the server, since it is forward predicting where objects will be at the current server tick. When interacting with such physics objects there is a lag compensation system available so the server can _look up_ what collision world the client saw at a particular tick (to for example better account for if he hit a particular collider). This is enabled via the `EnableLagCompensation` tick in the [`NetcodePhysicsConfig`](xref:Unity.Netcode.NetcodePhysicsConfig) component. Then you can use the [`PhysicsWorldHistorySingleton`](xref:Unity.Netcode.PhysicsWorldHistorySingleton) to query for the collision world at a particular tick.
+
+## Requirements for predicted physics
+
+Because the `PhysicsSystemGroup` is moved to the `PredictedFixedStepSimulationSystemGroup` at the beginning of the first world update (unless the physics run mode is `UserControlled`), the `PhysicsSystemGroup` only updates when the `PredictedFixedStepSimulationSystemGroup` does.
+
+The `PredictedFixedStepSimulationSystemGroup` is part of the `PredictedSimulationSystemGroup`, which on clients runs once the client has a valid server tick: a singleton `NetworkStreamInGame` must exist in the world, and a snapshot must have been received. (`ClientTickRate.PredictionLoopUpdateMode` is deprecated. Its `RequirePredictedGhost` value, which existing `NetcodeConfig` assets may still have saved, additionally requires predicted ghosts to exist.)
+
+Further requirements are imposed by the `RateManager` assigned to the `PredictedFixedStepSimulationSystemGroup`:
+
+- The system must run at fixed tick rate.
+- Physics doesn't run for [partial ticks](intro-to-prediction.md#partial-ticks), unless configured to run at a tick rate faster than the `ClientServerTickRate.SimulationTickRate`.
+
+### Physics run mode
+
+Set the physics run mode project-wide with `NetcodeConfig.PhysicsRunMode`. To override it for a scene, add a `NetcodePhysicsConfig` and set its `PhysicGroupRunMode` to anything other than `InheritOrAuto` (the default).
+
+| Physics run mode        | Physics runs                                                                                                                              |
+|-------------------------|-------------------------------------------------------------------------------------------------------------------------------------------|
+| `AlwaysRun` (default)   | On every prediction tick, whether or not any physics entities exist.                                                                      |
+| `UserControlled`        | Never. Netcode leaves the physics systems in the `FixedStepSimulationSystemGroup` and never changes `Physics.simulationMode`, either for you to step physics inside the prediction loop yourself, or to leave physics to the engine because something else owns it. Predicted physics ghosts need the former: a `GhostRigidbody` under the engine's `FixedUpdate` simulation is stepped out of sync with the ticks and never re-simulated on rollback. |
+
+`LagCompensationEnabledOrKinematicGhosts` and `LagCompensationEnabledOrAnyPhysicsEntities` are deprecated aliases of `AlwaysRun`.
+
+## Client-only physics simulation with multiple physics worlds
+
+Predicted simulation works by default and all general physics objects in the world should be replicated ghosts. To enable client-only physics simulation for visual effects, particles, and any other physics interactions that don't need to be replicated, you need to create another physics world.
+
+By default, the main physics world at index 0 is the predicted physics world, and you can create the client-only physics world by implementing a custom physics system group and providing it with a new physics world index.
+
+### Set up the multi-physics world
+
+#### Authoring setup
+
+1. Add the `NetcodePhysicsConfig` component to your sub-scene.
+2. Set __Client Non Ghost World__ to a value other than 0.
+3. Add a [`PhysicsWorldIndex`](xref:Unity.Physics.PhysicsWorldIndex) component to each physics GameObject you want to simulate in your client-only physics world.
+4. Set the world index value to the same value you set in step 2.
+
+As part of the entity baking process, a `PhysicsWorldIndex` shared component is added to all physics entities, indicating which physics world simulation the entity should be part of.
+
+#### Code setup
+
+Create a secondary physics world group that simulates a specific `PhysicsWorldIndex`:
+
+[!code-cs[blobs](../Tests/Editor/DocCodeSamples/physics.cs#MultiplePhysicsWorlds)]
+
+The arguments passed to the custom class constructor are the world index and a Boolean indicating if it should share static colliders with the main physics world.
+
+A physics simulation set up this way runs inside the `FixedUpdateSimulationGroup` as usual. Refer to the [Unity Physics documentation](https://docs.unity3d.com/Packages/com.unity.physics@latest/index.html?subfolder=/manual/) for more information about `CustomPhysicsSystemGroup`.
+
+The two simulations can use different fixed-time steps and are not required to be in sync, meaning that in the same frame it is possible to have both, or only one of them to be executed independently.
+However, as mentioned in the previous section, for the predicted simulation **when a rollback occurs the simulation may runs multiple times in the same frame, one the for each rollback tick**. The client only simulation of course just runs once as normally.
+
+> [!NOTE]
+> It is the responsibility of the user to setup their prefab properly to make them run in the correct physics world. This can be achieved with the `PhysicsWorldIndexAuthoring` component, provided with the Unity Physics package, which allows setting the physics world index for rigid bodies. For more information, please refer to the [Unity Physics documentation](https://docs.unity3d.com/Packages/com.unity.physics@latest/index.html?subfolder=/manual/).
+
+### `CustomPhysicsSystemGroup` update requirement
+
+Having multiple physics worlds requires the `PhysicsSystemGroup` to run at least once before any `CustomPhysicsSystemGroup` is able to update.
+
+This constraint is necessary because the `Unity.Physics.SimulationSingleton.Type` property must have been set to be different than `SimulationType.NoPhysics`. The simulation type is updated by an internal physics system.
+
+Refer to [requirements for predicted physics](#requirements-for-predicted-physics) for more information.
+
+### Interaction between predicted and client-only physics entities
+
+There are situations when you would like to make the ghosts interact with physics object that are present only on the client (ex: debris). However, them being a part of a different simulation islands they can't interact with each-other.
+The Physics package provides for that use-case a specific workflow using `Custom Physics Proxy` entities.
+
+For each physics entity present in the predicted world where you would like to interact with the client-only world, you need to add the `CustomPhysicsProxyAuthoring` component. The baking process will then automatically create a proxy entity with the necessary physics components (PhysicsBody, PhysicsMass, PhysicsVelocity) along with a [`CustomPhysicsProxyDriver`](xref:Unity.Physics.CustomPhysicsProxyDriver) which is the link to the root ghost entity. It will make a copy of the ghosts collider as well and configure the proxy physics body as kinematic. The simulated ghost entity in the predicted world will then be used to _drive_ the proxy by copying the necessary component data and setup the physics velocity to let the proxy move and interact with the other physics entities in the  client-only world.
+
+The ghost proxy position and rotation and are automatically handled by [`SyncCustomPhysicsProxySystem`](xref:Unity.Physics.Systems.SyncCustomPhysicsProxySystem) system.
+By default the kinematic physics entity is moved using kinematic velocity, by altering the PhysicsVelocity component. It is possible to change the default behavior for the prefab by setting the
+`GenerateGhostPhysicsProxy.DriveMode` component property.
+Furthermore, it is possible to change that behavior dynamically at runtime by setting the `PhysicsProxyGhostDriver.driveMode` property to the desired mode.
+
+## Custom client physics
+
+There may be situations in which you want to customize how physics is simulated on clients, such as:
+
+- Not having predicted physics on the client.
+- Ensuring that physics simulation runs before a connection exists.
+- Ensuring that physics simulation runs before the `NetworkStreamInGame` is added to the connection.
+
+For example, if you have:
+
+- A lobby that isn't connected to the server yet.
+- A connection that exists, but will never enable streaming ghosts and so never run the `PredictedSimulationSystemGroup`.
+- A simulation that only runs on the server.
+
+In these cases, you can manually [disable predicted physics](#disable-predicted-physics) on the client.
+
+### Disable predicted physics
+
+When you don't want or need to have the physics simulation run inside the `PredictedSimulationSystemGroup`, you can force this by manually disabling the `PredictedPhysicsConfigSystem` system.
+
+[!code-cs[blobs](../Tests/Editor/DocCodeSamples/physics.cs#DisablePhysicsInitialization)]
+
+Because the system doesn't run, the `PhysicsSystemGroup` continues to update inside the `FixedStepSimulationSystemGroup` as usual.
+
+### Enabling multi-physics worlds without connection or predicted ghosts
+
+If disabling the `PredictedPhysicsConfigSystem` is not an option and you still need to run physics before you start receiving ghost data, you can instead use a [multiple physics worlds setup](#set-up-the-multi-physics-world).
+
+Because the `Unity.Physics.SimulationSingleton` must be initialized for physics to run, you can forcibly run the `PhysicsSystemGroup` once at the beginning of the frame.
+
+[!code-cs[blobs](../Tests/Editor/DocCodeSamples/physics.cs#ForcePhysicsInitialization)]
+
+The custom physics world will now update at fixed rate on the client, even if not connected with the server or in-game at all.
+
+## Limitations
+
+As mentioned on this page there are some limitations you must be aware of to use physics and Netcode together.
+
+- Physics simulation will not use partial ticks on the client, you must use physics interpolation if you want physics to update more frequently than it is simulating.
+- The Unity.Physics debug systems does not work correctly in presence of multiple world (only the default physics world is displayed).
+
+## Additional resources
+
+* [Unity Physics](https://docs.unity3d.com/Packages/com.unity.physics@latest?subfolder=/manual/index.html)

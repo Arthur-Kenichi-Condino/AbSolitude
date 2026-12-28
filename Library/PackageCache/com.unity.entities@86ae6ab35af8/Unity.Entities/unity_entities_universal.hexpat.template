@@ -1,0 +1,610 @@
+#pragma endian little
+#pragma pattern_limit 1000000
+
+import std.mem;
+import std.string;
+
+// === BEGIN GENERATED TYPES ===
+// === END GENERATED TYPES ===
+
+// ============================================================================
+// Unity Entities .entities File Universal Pattern
+// ============================================================================
+//
+// Node Type ID.x values (derived from Hash128 strings):
+// WorldNodeType:                    0xBEDFDF9E
+// DebugSectionNodeType:             0x9EFAB285
+// TypesNameStringTableNodeType:     0x14737484
+// TypesNameNodeType:                0xAF015828
+// ChunkLayoutNodeType:              0xD1A5E2B7
+// ArchetypesNodeType:               0xC1E4635F
+// SharedAndManagedComponentsNodeType: 0xC553565D
+// EnabledBitsNodeType:              0x005E6485
+// BlobAssetsNodeType:               0xF45962A9
+// ChunksNodeType:                   0x33EC7AE2
+// BufferDataNodeType:               0xFB42133E
+// PrefabNodeType:                   0x381A48A2
+//
+
+struct Hash128 {
+    u32 x, y, z, w;
+};
+
+struct FixedString64Bytes {
+    u16 length;
+    char data[62];
+};
+
+struct FileHeader {
+    char magic[8];
+    s32 fileVersion;
+    s32 headerSize;
+    Hash128 fileId;
+    FixedString64Bytes fileType;
+    s32 firstLevelNodesCount;
+    padding[4];
+    s64 nodesSectionOffset;
+    s32 nodesSectionSize;
+    padding[4];
+    s64 metadataSectionOffset;
+    s32 metadataSectionSize;
+    padding[4];
+    s64 dataSectionOffset;
+    s64 dataSectionSize;
+};
+
+fn get_node_type_name(u32 idX) {
+    match (idX) {
+        (0xBEDFDF9E): return "World";
+        (0x9EFAB285): return "DebugSection";
+        (0x14737484): return "TypesNameStringTable";
+        (0xAF015828): return "TypesName";
+        (0xD1A5E2B7): return "ChunkLayout";
+        (0xC1E4635F): return "Archetypes";
+        (0xC553565D): return "SharedAndManagedComponents";
+        (0x005E6485): return "EnabledBits";
+        (0xF45962A9): return "BlobAssets";
+        (0x33EC7AE2): return "Chunks";
+        (0xFB42133E): return "BufferData";
+        (0x381A48A2): return "Prefab";
+        (_): return "Unknown";
+    }
+};
+
+fn format_node_header(ref auto node) {
+    return get_node_type_name(node.id.x);
+};
+
+struct NodeHeader {
+    u64 nodeTypeHash;
+    Hash128 id;
+    s32 size;
+    s32 nextSiblingOffset;
+    s32 childrenCount;
+    padding[4];
+    s64 metadataStartingOffset;
+    s32 metadataSize;
+    padding[4];
+    s64 dataStartingOffset;
+    s64 dataSize;
+} [[format("format_node_header")]];
+
+FileHeader header @ 0x00;
+NodeHeader rootNode @ header.nodesSectionOffset;
+
+// ============================================================================
+// Debug child node
+// ============================================================================
+
+struct DebugChildNode {
+    NodeHeader node;
+    if (node.size > 72) {
+        u8 extraData[node.size - 72];
+    }
+};
+
+// ============================================================================
+// Top-level child node
+// ============================================================================
+
+struct TopLevelChild {
+    NodeHeader node;
+    if (node.size > 72) {
+        u8 extraData[node.size - 72];
+    }
+
+    if (node.id.x == 0x9EFAB285 && node.childrenCount >= 1) {
+        DebugChildNode debugChild1;
+    }
+    if (node.id.x == 0x9EFAB285 && node.childrenCount >= 2) {
+        DebugChildNode debugChild2;
+    }
+    if (node.id.x == 0x9EFAB285 && node.childrenCount >= 3) {
+        DebugChildNode debugChild3;
+    }
+    if (node.id.x == 0x9EFAB285 && node.childrenCount >= 4) {
+        DebugChildNode debugChild4;
+    }
+};
+
+TopLevelChild children[rootNode.childrenCount] @ (header.nodesSectionOffset + rootNode.size);
+
+// ============================================================================
+// Helper functions to find node data offsets
+// ============================================================================
+
+fn find_node_data_offset(u32 targetIdX, u64 startOffset, s32 count) {
+    u64 pos = startOffset;
+    for (s32 i = 0, i < count, i = i + 1) {
+        u32 idX = std::mem::read_unsigned(pos + 8, 4);
+        s64 dataOffset = std::mem::read_signed(pos + 56, 8);
+        s32 nextSibling = std::mem::read_signed(pos + 28, 4);
+        if (idX == targetIdX) {
+            return dataOffset;
+        }
+        if (nextSibling <= 0) {
+            return 0;
+        }
+        pos = header.nodesSectionOffset + nextSibling;
+    }
+    return 0;
+};
+
+fn find_node_start(u32 targetIdX, u64 startOffset, s32 count) {
+    u64 pos = startOffset;
+    for (s32 i = 0, i < count, i = i + 1) {
+        u32 idX = std::mem::read_unsigned(pos + 8, 4);
+        if (idX == targetIdX) {
+            return pos;
+        }
+        s32 nextSibling = std::mem::read_signed(pos + 28, 4);
+        if (nextSibling <= 0) return 0;
+        pos = header.nodesSectionOffset + nextSibling;
+    }
+    return 0;
+};
+
+fn get_first_child_of(u64 nodeStart) {
+    s32 nodeSize = std::mem::read_signed(nodeStart + 24, 4);
+    return nodeStart + nodeSize;
+};
+
+fn get_children_count_of(u64 nodeStart) {
+    return std::mem::read_signed(nodeStart + 32, 4);
+};
+
+u64 g_childrenStart = header.nodesSectionOffset + rootNode.size;
+u64 g_archetypesOffset = find_node_data_offset(0xC1E4635F, g_childrenStart, rootNode.childrenCount);
+
+// DebugSection > StringTable > TypesName
+// ChunkLayout is a direct child of DebugSection
+u64 g_debugStart = find_node_start(0x9EFAB285, g_childrenStart, rootNode.childrenCount);
+u64 g_debugFirstChild = g_debugStart != 0 ? get_first_child_of(g_debugStart) : 0;
+s32 g_debugChildCount = g_debugStart != 0 ? get_children_count_of(g_debugStart) : 0;
+
+u64 g_stringTableStart = g_debugFirstChild != 0 ? find_node_start(0x14737484, g_debugFirstChild, g_debugChildCount) : 0;
+u64 g_stringTableOffset = g_stringTableStart != 0 ? std::mem::read_signed(g_stringTableStart + 56, 8) : 0;
+
+u64 g_stFirstChild = g_stringTableStart != 0 ? get_first_child_of(g_stringTableStart) : 0;
+s32 g_stChildCount = g_stringTableStart != 0 ? get_children_count_of(g_stringTableStart) : 0;
+
+u64 g_typesNameOffset = g_stFirstChild != 0 ? find_node_data_offset(0xAF015828, g_stFirstChild, g_stChildCount) : 0;
+fn get_types_name_count() {
+    if (g_stFirstChild == 0) return 0;
+    u64 nodeStart = find_node_start(0xAF015828, g_stFirstChild, g_stChildCount);
+    if (nodeStart == 0) return 0;
+    s64 dataSize = std::mem::read_signed(nodeStart + 64, 8);
+    return dataSize / 12;
+};
+
+u32 g_typesNameCount = get_types_name_count();
+
+fn get_type_hashes_start() {
+    if (g_archetypesOffset == 0) return 0;
+    return g_archetypesOffset + 4;
+};
+
+fn get_type_hash_count() {
+    if (g_archetypesOffset == 0) return 0;
+    return std::mem::read_signed(g_archetypesOffset, 4);
+};
+
+u64 g_typeHashesStart = get_type_hashes_start();
+s32 g_typeHashCount = get_type_hash_count();
+
+// ============================================================================
+// TypeName entry with readable name
+// ============================================================================
+
+fn read_type_name(u64 stringTableBase, s32 offset) {
+    s32 len = std::mem::read_signed(stringTableBase + offset, 4);
+    return std::mem::read_string(stringTableBase + offset + 4, len);
+};
+
+fn format_type_name_entry(ref auto entry) {
+    return read_type_name(g_stringTableOffset, entry.stringTableOffset);
+};
+
+struct TypeNameEntry {
+    u64 stableTypeHash;
+    s32 stringTableOffset;
+} [[format("format_type_name_entry")]];
+
+TypeNameEntry typeEntries[g_typesNameCount] @ g_typesNameOffset;
+
+fn lookup_type_name_by_hash(u64 hash) {
+    for (u32 i = 0, i < g_typesNameCount, i = i + 1) {
+        if (typeEntries[i].stableTypeHash == hash) {
+            return read_type_name(g_stringTableOffset, typeEntries[i].stringTableOffset);
+        }
+    }
+    return "Unknown";
+};
+
+fn get_type_name_for_index(s32 indexWithFlags) {
+    s32 index = indexWithFlags & 0x7FFFFFFF;
+    if (index < 0 || index >= g_typeHashCount) {
+        return "InvalidIndex";
+    }
+    u64 hash = std::mem::read_unsigned(g_typeHashesStart + index * 8, 8);
+    return lookup_type_name_by_hash(hash);
+};
+
+// ============================================================================
+// Archetypes section
+// ============================================================================
+
+fn format_component_type(ref auto comp) {
+    return get_type_name_for_index(comp.typeIndexWithFlags);
+};
+
+struct ComponentType {
+    s32 typeIndexWithFlags;
+} [[format("format_component_type")]];
+
+struct Archetype {
+    s32 entityCount;
+    s32 typesCount;
+    ComponentType types[typesCount];
+};
+
+struct ArchetypesData {
+    s32 typeHashCount;
+    if (typeHashCount >= 0 && typeHashCount < 100000) {
+        u64 typeHashes[typeHashCount];
+        s32 archetypeCount;
+        if (archetypeCount >= 0 && archetypeCount < 100000) {
+            Archetype archetypes[archetypeCount];
+        }
+    }
+};
+
+ArchetypesData archetypesData @ g_archetypesOffset;
+
+// ============================================================================
+// Chunk Layout (per-archetype component offsets and sizes)
+// ============================================================================
+
+u64 g_chunkLayoutOffset = g_debugFirstChild != 0 ? find_node_data_offset(0xD1A5E2B7, g_debugFirstChild, g_debugChildCount) : 0;
+
+fn format_chunk_component(ref auto comp) {
+    return lookup_type_name_by_hash(comp.stableTypeHash);
+};
+
+struct ChunkComponentLayout {
+    u64 stableTypeHash;
+    s32 offset;
+    s32 sizeOf;
+} [[format("format_chunk_component")]];
+
+struct ArchetypeLayout {
+    s32 chunkCapacity;
+    s32 componentCount;
+    if (componentCount > 0 && componentCount < 10000) {
+        ChunkComponentLayout components[componentCount];
+    }
+};
+
+struct ChunkLayoutData {
+    s32 chunkSize;
+    s32 chunkHeaderSize;
+    s32 archetypeCount;
+    if (archetypeCount > 0 && archetypeCount < 100000) {
+        ArchetypeLayout archetypes[archetypeCount];
+    }
+};
+
+ChunkLayoutData chunkLayout @ g_chunkLayoutOffset;
+s32 g_chunkSize = g_chunkLayoutOffset != 0 ? chunkLayout.chunkSize : 16384;
+s32 g_chunkHeaderSize = g_chunkLayoutOffset != 0 ? chunkLayout.chunkHeaderSize : 64;
+s32 g_chunkBufferSize = g_chunkSize - g_chunkHeaderSize;
+
+// ============================================================================
+// Helper: read chunk layout for a given archetype index
+// ============================================================================
+
+fn get_archetype_component_count(s32 archIdx) {
+    if (g_chunkLayoutOffset == 0) return 0;
+    if (archIdx < 0 || archIdx >= chunkLayout.archetypeCount) return 0;
+    return chunkLayout.archetypes[archIdx].componentCount;
+};
+
+fn get_archetype_component_offset(s32 archIdx, s32 compIdx) {
+    return chunkLayout.archetypes[archIdx].components[compIdx].offset;
+};
+
+fn get_archetype_component_size(s32 archIdx, s32 compIdx) {
+    return chunkLayout.archetypes[archIdx].components[compIdx].sizeOf;
+};
+
+fn get_archetype_component_hash(s32 archIdx, s32 compIdx) {
+    return chunkLayout.archetypes[archIdx].components[compIdx].stableTypeHash;
+};
+
+fn get_archetype_capacity(s32 archIdx) {
+    return chunkLayout.archetypes[archIdx].chunkCapacity;
+};
+
+// ============================================================================
+// Chunk data (16KB per chunk)
+// ============================================================================
+
+fn format_entity(ref auto ent) {
+    return std::format("{}:{}", ent.Index, ent.Version);
+};
+
+struct Entity {
+    s32 Index;
+    s32 Version;
+} [[format("format_entity")]];
+
+struct ChunkHeader {
+    s32 archetypeIndex;
+    s32 entityCount;
+    Entity metaChunkEntity;
+    s32 listWithEmptySlotsIndex;
+    u32 flags;
+    padding[g_chunkHeaderSize - 24];
+};
+
+fn get_slice_info(u64 addr) {
+    u32 chunkIdx = (addr - g_chunksOffset) / g_chunkSize;
+    s32 archIdx = std::mem::read_signed(g_chunksOffset + chunkIdx * g_chunkSize, 4);
+    s32 bufOffset = (addr - g_chunksOffset) % g_chunkSize - g_chunkHeaderSize;
+    s32 compCount = chunkLayout.archetypes[archIdx].componentCount;
+
+    for (s32 c = 0, c < compCount, c = c + 1) {
+        if (chunkLayout.archetypes[archIdx].components[c].offset == bufOffset) {
+            if (c < compCount - 1) {
+                return chunkLayout.archetypes[archIdx].components[c + 1].offset - bufOffset;
+            } else {
+                return g_chunkBufferSize - bufOffset;
+            }
+        }
+    }
+    return g_chunkBufferSize - bufOffset;
+};
+
+fn compute_hash_at(u64 addr) {
+    u32 chunkIdx = (addr - g_chunksOffset) / g_chunkSize;
+    s32 archIdx = std::mem::read_signed(g_chunksOffset + chunkIdx * g_chunkSize, 4);
+    s32 bufOffset = (addr - g_chunksOffset) % g_chunkSize - g_chunkHeaderSize;
+    s32 compCount = chunkLayout.archetypes[archIdx].componentCount;
+    for (s32 c = 0, c < compCount, c = c + 1) {
+        if (chunkLayout.archetypes[archIdx].components[c].offset == bufOffset) {
+            return chunkLayout.archetypes[archIdx].components[c].stableTypeHash;
+        }
+    }
+    return 0;
+};
+
+fn compute_entity_count_at(u64 addr) {
+    u32 chunkIdx = (addr - g_chunksOffset) / g_chunkSize;
+    return std::mem::read_signed(g_chunksOffset + chunkIdx * g_chunkSize + 4, 4);
+};
+
+fn format_component_slice(ref auto slice) {
+    u64 addr = addressof(slice);
+    u32 chunkIdx = (addr - g_chunksOffset) / g_chunkSize;
+    s32 archIdx = std::mem::read_signed(g_chunksOffset + chunkIdx * g_chunkSize, 4);
+    s32 entityCount = std::mem::read_signed(g_chunksOffset + chunkIdx * g_chunkSize + 4, 4);
+    s32 bufOffset = (addr - g_chunksOffset) % g_chunkSize - g_chunkHeaderSize;
+    s32 compCount = chunkLayout.archetypes[archIdx].componentCount;
+
+    for (s32 c = 0, c < compCount, c = c + 1) {
+        if (chunkLayout.archetypes[archIdx].components[c].offset == bufOffset) {
+            u64 typeHash = chunkLayout.archetypes[archIdx].components[c].stableTypeHash;
+            s32 sizeOf = chunkLayout.archetypes[archIdx].components[c].sizeOf;
+            str name = lookup_type_name_by_hash(typeHash);
+            if (sizeOf == 0) return name + " (tag)";
+            return std::format("{} ({}B x {}ent)", name, sizeOf, entityCount);
+        }
+    }
+    return "unknown";
+};
+
+struct ComponentSlice {
+    // === BEGIN GENERATED DISPATCH ===
+    u8 data[get_slice_info($)] [[no_unique_address]];
+    // === END GENERATED DISPATCH ===
+    padding[get_slice_info($)];
+} [[format("format_component_slice")]];
+
+fn format_chunk(ref auto chunk) {
+    s32 ai = chunk.chunkHeader.archetypeIndex;
+    s32 ec = chunk.chunkHeader.entityCount;
+    s32 cc = get_archetype_component_count(ai);
+    return std::format("arch={} ent={} comp={}", ai, ec, cc);
+};
+
+struct Chunk {
+    ChunkHeader chunkHeader;
+    ComponentSlice components[get_archetype_component_count(chunkHeader.archetypeIndex)] [[no_unique_address]];
+    padding[g_chunkBufferSize];
+} [[format("format_chunk")]];
+
+fn get_chunks_offset() {
+    return find_node_data_offset(0x33EC7AE2, g_childrenStart, rootNode.childrenCount);
+};
+
+fn get_chunks_data_size() {
+    u64 pos = g_childrenStart;
+    for (s32 i = 0, i < rootNode.childrenCount, i = i + 1) {
+        u32 idX = std::mem::read_unsigned(pos + 8, 4);
+        s64 dataSize = std::mem::read_signed(pos + 64, 8);
+        s32 nextSibling = std::mem::read_signed(pos + 28, 4);
+        if (idX == 0x33EC7AE2) {
+            return dataSize;
+        }
+        if (nextSibling <= 0) return 0;
+        pos = header.nodesSectionOffset + nextSibling;
+    }
+    return 0;
+};
+
+u64 g_chunksOffset = get_chunks_offset();
+u64 g_chunksDataSize = get_chunks_data_size();
+u32 g_chunkCount = g_chunksDataSize / g_chunkSize;
+
+Chunk chunks[g_chunkCount] @ g_chunksOffset;
+
+// ============================================================================
+// Blob Assets
+// ============================================================================
+
+fn get_blob_assets_offset() {
+    return find_node_data_offset(0xF45962A9, g_childrenStart, rootNode.childrenCount);
+};
+
+fn get_blob_assets_size() {
+    u64 pos = g_childrenStart;
+    for (s32 i = 0, i < rootNode.childrenCount, i = i + 1) {
+        u32 idX = std::mem::read_unsigned(pos + 8, 4);
+        s64 dataSize = std::mem::read_signed(pos + 64, 8);
+        s32 nextSibling = std::mem::read_signed(pos + 28, 4);
+        if (idX == 0xF45962A9) {
+            return dataSize;
+        }
+        if (nextSibling <= 0) return 0;
+        pos = header.nodesSectionOffset + nextSibling;
+    }
+    return 0;
+};
+
+u64 g_blobAssetsOffset = get_blob_assets_offset();
+u64 g_blobAssetsSize = get_blob_assets_size();
+
+struct BlobAssetBatch {
+    s32 totalDataSize;
+    s32 blobAssetHeaderCount;
+    s32 refCount;
+    s32 padding__;
+};
+
+fn format_blob_asset(ref auto blob) {
+    return std::format("hash=0x{:016X} len={}", blob.hash, blob.length);
+};
+
+struct BlobAsset {
+    u64 validationPtr;
+    s32 length;
+    s32 allocator;
+    u64 hash;
+    u64 padding__;
+    u8 data[length];
+} [[format("format_blob_asset")]];
+
+fn format_blob_assets(ref auto blobs) {
+    return std::format("{} blob assets", blobs.batch.blobAssetHeaderCount);
+};
+
+struct BlobAssetsData {
+    BlobAssetBatch batch;
+    BlobAsset blobs[batch.blobAssetHeaderCount];
+} [[format("format_blob_assets")]];
+
+BlobAssetsData blobAssets @ g_blobAssetsOffset;
+
+// ============================================================================
+// Buffer Data (dynamic buffers)
+// ============================================================================
+
+fn get_buffer_data_offset() {
+    return find_node_data_offset(0xFB42133E, g_childrenStart, rootNode.childrenCount);
+};
+
+fn get_buffer_data_size() {
+    u64 pos = g_childrenStart;
+    for (s32 i = 0, i < rootNode.childrenCount, i = i + 1) {
+        u32 idX = std::mem::read_unsigned(pos + 8, 4);
+        s64 dataSize = std::mem::read_signed(pos + 64, 8);
+        s32 nextSibling = std::mem::read_signed(pos + 28, 4);
+        if (idX == 0xFB42133E) {
+            return dataSize;
+        }
+        if (nextSibling <= 0) return 0;
+        pos = header.nodesSectionOffset + nextSibling;
+    }
+    return 0;
+};
+
+u64 g_bufferDataOffset = get_buffer_data_offset();
+u64 g_bufferDataSize = get_buffer_data_size();
+
+u8 bufferData[g_bufferDataSize] @ g_bufferDataOffset;
+
+// ============================================================================
+// Enabled Bits
+// ============================================================================
+
+fn get_enabled_bits_offset() {
+    return find_node_data_offset(0x005E6485, g_childrenStart, rootNode.childrenCount);
+};
+
+fn get_enabled_bits_size() {
+    u64 pos = g_childrenStart;
+    for (s32 i = 0, i < rootNode.childrenCount, i = i + 1) {
+        u32 idX = std::mem::read_unsigned(pos + 8, 4);
+        s64 dataSize = std::mem::read_signed(pos + 64, 8);
+        s32 nextSibling = std::mem::read_signed(pos + 28, 4);
+        if (idX == 0x005E6485) {
+            return dataSize;
+        }
+        if (nextSibling <= 0) return 0;
+        pos = header.nodesSectionOffset + nextSibling;
+    }
+    return 0;
+};
+
+u64 g_enabledBitsOffset = get_enabled_bits_offset();
+u64 g_enabledBitsSize = get_enabled_bits_size();
+
+u8 enabledBitsData[g_enabledBitsSize] @ g_enabledBitsOffset;
+
+// ============================================================================
+// Shared and Managed Components
+// ============================================================================
+
+fn get_shared_components_offset() {
+    return find_node_data_offset(0xC553565D, g_childrenStart, rootNode.childrenCount);
+};
+
+fn get_shared_components_size() {
+    u64 pos = g_childrenStart;
+    for (s32 i = 0, i < rootNode.childrenCount, i = i + 1) {
+        u32 idX = std::mem::read_unsigned(pos + 8, 4);
+        s64 dataSize = std::mem::read_signed(pos + 64, 8);
+        s32 nextSibling = std::mem::read_signed(pos + 28, 4);
+        if (idX == 0xC553565D) {
+            return dataSize;
+        }
+        if (nextSibling <= 0) return 0;
+        pos = header.nodesSectionOffset + nextSibling;
+    }
+    return 0;
+};
+
+u64 g_sharedComponentsOffset = get_shared_components_offset();
+u64 g_sharedComponentsSize = get_shared_components_size();
+
+u8 sharedComponentsData[g_sharedComponentsSize] @ g_sharedComponentsOffset;

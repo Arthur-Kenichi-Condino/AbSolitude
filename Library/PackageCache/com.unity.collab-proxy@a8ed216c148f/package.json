@@ -1,0 +1,40 @@
+{
+  "name": "com.unity.collab-proxy",
+  "displayName": "Unity Version Control",
+  "version": "2.15.0",
+  "unity": "6000.0",
+  "description": "The package gives you the ability to use Unity Version Control in the Unity editor. To use Unity Version Control, a subscription is required. Learn more about how you can get started for free by visiting https://unity.com/solutions/version-control",
+  "keywords": [
+    "backup",
+    "cloud",
+    "collab",
+    "collaborate",
+    "collaboration",
+    "control",
+    "devops",
+    "plastic",
+    "plasticscm",
+    "source",
+    "team",
+    "teams",
+    "version",
+    "vcs",
+    "uvcs"
+  ],
+  "category": "Editor",
+  "relatedPackages": {
+    "com.unity.collab-proxy.tests": "2.15.0"
+  },
+  "_upm": {
+    "changelog": "### Added\n\n- Added Markdown support for attribute values: hover a value to see it rendered in a popup, and edit multi-line values with a live preview.\n- Added a \"Discard local changes\" option to the dialog shown when you switch with pending changes, so you can undo them and switch in one step.\n- Added a \"Display hidden branches\" option to the Branch Explorer display options.\n\n### Changed\n\n- Migrated the Unity Version Control package to UI Toolkit, including all views, the Inspector panels, the toolbar popups, and the dialogs.\n\n### Fixed\n\n- Fixed meta files of parent folders not being included in check-in operations.\n- Fixed unchanged files appearing in Pending Changes after Unity saves assets.\n- Fixed an Editor crash when diffing scenes that contain prefab instances in the Differences window.\n- Fixed a conflicted file staying in Changed Items after merging with \"Merge keeping the incoming changes (head/source)\".\n- Fixed the \"Create a new repository\" dialog title capitalization.\n- Fixed long repository names overlapping the Server column in the \"Choose repository\" dialog.\n- Fixed the \"Server:\" dropdown arrow in the \"Choose repository\" dialog going off-center after adding a Build Profile.\n- Fixed a memory leak on code reload in Unity Editors running on CoreCLR.\n- Fixed the Pending Changes toolbar, tree header, and summary field getting squashed when the window is resized.\n- Fixed the Pending Changes select-all checkbox and item count when the filter matches no items.\n- Fixed the Shelves view not refreshing after a shelve and switch.\n- Fixed the background view flickering on macOS after opening a modal dialog.\n- Fixed the Branch Explorer options window closing when maximized.\n- Fixed package windows staying open after turning off Unity Version Control with one of them maximized.\n- Fixed a \"ScriptableSingleton already exists\" error when opening ProjectSettings assets from the Inspector."
+  },
+  "upmCi": {
+    "footprint": "8eaf05e7ba5ff2bba0b795dcba2c67cb5931cb23"
+  },
+  "documentationUrl": "https://docs.unity3d.com/Packages/com.unity.collab-proxy@2.15/manual/index.html",
+  "repository": {
+    "url": "https://github.cds.internal.unity3d.com/unity/com.unity.cloud.collaborate.git",
+    "type": "git",
+    "revision": "ec6badf798986e9d3924d114ec3f87b634d693b0"
+  }
+}

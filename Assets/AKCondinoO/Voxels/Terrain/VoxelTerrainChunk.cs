@@ -41,7 +41,7 @@ namespace AKCondinoO.Voxels.Terrain{
          filter=GetComponent<MeshFilter>();
          filter.mesh=mesh;
          bakeJob=new BakeJob(){
-          meshId=mesh.GetInstanceID(),
+          meshId=0,
          };
          meshCollider=GetComponent<MeshCollider>();
          navMeshSource=new NavMeshBuildSource{
@@ -197,7 +197,7 @@ namespace AKCondinoO.Voxels.Terrain{
      BakeJob bakeJob;struct BakeJob:IJob{
           public int meshId;
              public void Execute(){
-              Physics.BakeMesh(meshId,false);
+              //Physics.BakeMesh(meshId,false);
              }
      }
       JobHandle bakeJobHandle;
@@ -214,8 +214,8 @@ namespace AKCondinoO.Voxels.Terrain{
           meshCollider.sharedMesh=mesh;
           hasPhysMeshBaked=true;
           navMeshSource.transform=transform.localToWorldMatrix;
-          VoxelSystem.singleton.navMeshSources[gameObject.GetInstanceID()]=navMeshSource;
-          VoxelSystem.singleton.navMeshMarkups[gameObject.GetInstanceID()]=navMeshMarkup;
+          VoxelSystem.singleton.navMeshSources[0]=navMeshSource;
+          VoxelSystem.singleton.navMeshMarkups[0]=navMeshMarkup;
           VoxelSystem.singleton.navMeshSourcesCollectionChanged=true;
           SimObjectSpawner.singleton.OnVoxelTerrainChunkPhysMeshBaked(this);
           foreach(var gameplayer in GameplayerManagement.singleton.all){

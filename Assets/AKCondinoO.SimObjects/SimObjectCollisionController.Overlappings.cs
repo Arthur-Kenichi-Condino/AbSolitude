@@ -45,14 +45,14 @@ namespace AKCondinoO.SimObjects{
              internal TransformSnapshot colliderSnapshot;
              internal readonly HashSet<SimObjectSpatialEntry>spatialCandidates=new();
              internal Collider[]broadphaseOverlaps=new Collider[0];
-             internal readonly Dictionary<int,Collider>broadphaseColliders=new();
-             internal readonly Dictionary<int,TransformSnapshot>broadphaseCandidates=new();
-             internal readonly HashSet<int>currentCandidates=new();
-             internal readonly List<int>staleCandidates=new();
-             internal readonly Dictionary<int,OverlapNonConvexMeshJob>jobs=new();
-             internal readonly List<int>jobKeys=new();
+             internal readonly Dictionary<EntityId,Collider>broadphaseColliders=new();
+             internal readonly Dictionary<EntityId,TransformSnapshot>broadphaseCandidates=new();
+             internal readonly HashSet<EntityId>currentCandidates=new();
+             internal readonly List<EntityId>staleCandidates=new();
+             internal readonly Dictionary<EntityId,OverlapNonConvexMeshJob>jobs=new();
+             internal readonly List<EntityId>jobKeys=new();
              internal int runningJobs;
-             internal readonly Dictionary<int,bool>overlapResults=new();
+             internal readonly Dictionary<EntityId,bool>overlapResults=new();
                 internal void ClearOverlapResults(){
                  running=false;
                  colliderSnapshot=default;
@@ -70,7 +70,7 @@ namespace AKCondinoO.SimObjects{
                  var physics=manager.physicsManager;
                  jobKeys.AddRange(jobs.Keys);
                  for(int i=0;i<jobKeys.Count;++i){
-                  int key=jobKeys[i];
+                  EntityId key=jobKeys[i];
                   var job=jobs[key];
                   physics.overlappingQueries.ReturnJob(job);
                   jobs.Remove(key);
@@ -191,7 +191,7 @@ namespace AKCondinoO.SimObjects{
                 int queuedJobsCount=0;
                 overlapQuery.jobKeys.AddRange(overlapQuery.jobs.Keys);
                 for(int i=0;i<overlapQuery.jobKeys.Count;++i){
-                 int key=overlapQuery.jobKeys[i];
+                 EntityId key=overlapQuery.jobKeys[i];
                  var job=overlapQuery.jobs[key];
                  if(job.pending){
                   job.pending=false;

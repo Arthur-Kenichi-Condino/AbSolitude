@@ -1,0 +1,13 @@
+{
+    "name" : "MyDevice",
+    "extend" : "Gamepad",
+    "controls" : [
+        {
+            "name" : "axis",
+            "layout" : "Axis",
+            "offset" : 4,
+            "format" : "FLT",
+            "processors" : "AxisDeadzone(min=0.2)"
+        }
+    ]
+}

@@ -1,0 +1,8 @@
+* [Scriptable Build Pipeline package](index.md)
+    * [Install Scriptable Build Pipeline](install-and-upgrade.md)
+    * [Get started with Scriptable Build Pipeline](GettingStarted.md)
+    * [Convert existing AssetBundle code](UpgradeGuide.md)
+    * [Build AssetBundles](build-assetbundles.md)
+    * [Load files by name](load-files-by-name.md)
+    * [Analyze build logs](BuildLogger.md)
+    * [Scriptable Build Pipeline Preferences window reference](scriptable-build-pipeline-preferences.md)

@@ -9,7 +9,7 @@ namespace AKCondinoO.SimObjects.StateMachines{
      internal IInteractable interactable;
     }
     internal class InspectStateDefinition:StateDefinition{
-     internal override(Type type,string definitionId)poolId=>(typeof(OpenObjectState),$"{GetInstanceID()}");
+     internal override(Type type,string definitionId)poolId=>(typeof(OpenObjectState),$"{GetEntityId()}");
         internal override void RegisterState(){
          Logs.Debug(()=>"register:"+poolId);
          IState    .Register(poolId,()=>new InspectState(this));

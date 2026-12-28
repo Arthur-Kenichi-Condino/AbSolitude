@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &1
+MonoBehaviour:
+  m_ObjectHideFlags: 53
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3384a7959be844281999a6e2a811997b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.NetCode.Editor::Unity.Netcode.Editor.Tracing.TracingToolUserSettings
+  m_Version: 1
+  m_TargetSelection: []
+  m_DisabledDiffTags:
+  - DeltaTime
+  - BatchedTick
+  - PartialTick
+  m_FuzzyDiffThreshold: 0
+  m_ChangedValuesOnly: 0
+  m_FilterPanelVisibility: 0
+  m_ReplayFrequency: 0
+  m_ReplaySpeed: 1
+  m_ColumnFilters:
+  - columnName: tracing-column-predicted
+    enabled: 1
+    hiddenValues:
+    - Not predicted
+  - columnName: tracing-column-unmanaged
+    enabled: 1
+    hiddenValues:
+    - Managed
+  m_TargetSelectionTab: 0
+  m_SceneVisEnabled: 1
+  m_SceneVisShowPredicted: 1
+  m_SceneVisShowAuthority: 1
+  m_SceneVisShowDifference: 1
+  m_SceneVisPredictedColor: {r: 1, g: 0.64705884, b: 0, a: 1}
+  m_SceneVisAuthorityColor: {r: 0.69803923, g: 0.69803923, b: 0.69803923, a: 1}
+  m_SceneVisDifferenceColor: {r: 0, g: 0, b: 0, a: 0}
+  m_SceneVisDifferenceColorCustomized: 0

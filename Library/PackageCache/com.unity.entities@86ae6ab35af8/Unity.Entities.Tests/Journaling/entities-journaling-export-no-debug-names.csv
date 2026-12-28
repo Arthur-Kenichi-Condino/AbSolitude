@@ -1,0 +1,7 @@
+﻿Index,RecordType,FrameIndex,World,ExecutingSystem,OriginSystem,Entities,ComponentTypes,Data
+0,CreateEntity,9,"Test World",,,Entity(26486:7);Entity(26487:45);Entity(26488:55),Unity.Entities.Simulate;Unity.Entities.Tests.EcsTestData;Unity.Entities.Tests.EcsTestData2;Unity.Entities.Tests.EcsTestData3,
+1,CreateEntity,9,"Test World",,,Entity(26489:49),Unity.Entities.HideInHierarchy;Unity.Entities.Simulate;Unity.Entities.SystemInstance,
+2,GetComponentDataRW,9,"Test World",,,Entity(26489:49),Unity.Entities.SystemInstance,[{}]
+3,SystemAdded,9,"Test World",,,,,Unity.Entities.Tests.EntitiesJournalingTests+TestComponentSystem
+4,GetComponentDataRW,9,"Test World",Unity.Entities.Tests.EntitiesJournalingTests+TestComponentSystem,,Entity(26486:7);Entity(26487:45);Entity(26488:55),Unity.Entities.Tests.EcsTestData,"[{value=0} {value=0} {value=0}]"
+5,GetComponentDataRW,9,"Test World",Unity.Entities.Tests.EntitiesJournalingTests+TestComponentSystem,,Entity(26486:7);Entity(26487:45);Entity(26488:55),Unity.Entities.Tests.EcsTestData2,"[{value0=0 value1=0} {value0=0 value1=0} {value0=0 value1=0}]"

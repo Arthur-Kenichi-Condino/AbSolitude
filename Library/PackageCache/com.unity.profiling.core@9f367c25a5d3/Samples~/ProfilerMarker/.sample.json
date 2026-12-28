@@ -1,0 +1,5 @@
+{
+	"displayName":"ProfilerMarker Sample",
+	"description": "Example of ProfilerMarker usage with metadata parameters",
+	"createSeparatePackage": false
+}

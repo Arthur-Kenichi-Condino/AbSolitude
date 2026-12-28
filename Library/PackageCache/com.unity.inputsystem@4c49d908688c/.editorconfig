@@ -1,0 +1,10 @@
+# Public API scraping (com.unity.coding)
+[*.asmdef]
+scrape_api = false
+
+[Unity.InputSystem.asmdef]
+scrape_api = true
+
+# InputTestFixture is public API too: consumers write their own input tests against it.
+[Unity.InputSystem.TestFramework.asmdef]
+scrape_api = true

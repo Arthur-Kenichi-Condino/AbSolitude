@@ -104,14 +104,14 @@ namespace AKCondinoO.Sims.Actors.Pathfinding{
            for(nCoord1.z=0             ;nCoord1.z<container.depth;nCoord1.z++){
             for(nCoord1.y=0;nCoord1.y<container.height;nCoord1.y++){
              var ground=container.GetGroundHits.ElementAt(c);
-             bool hasGround=ground.colliderInstanceID!=0;
+             bool hasGround=false;//ground.colliderInstanceID!=0;
              //Log.DebugMessage("hasGround:"+hasGround);
              bool invalidObstaclesOverlap=false;
              bool hasObstacle=false;
              for(int i=0;i<container.getObstaclesMaxHits;++i){
               int index=(c*container.getObstaclesMaxHits)+i;
               var obstacle=container.GetObstaclesOverlaps.ElementAt(index);
-              invalidObstaclesOverlap|=obstacle.instanceID==0;
+              invalidObstaclesOverlap|=false;//obstacle.instanceID==0;
               hasObstacle|=!invalidObstaclesOverlap;
               if(!invalidObstaclesOverlap){
               }

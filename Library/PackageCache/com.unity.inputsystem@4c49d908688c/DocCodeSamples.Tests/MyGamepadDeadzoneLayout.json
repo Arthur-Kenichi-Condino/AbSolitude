@@ -1,0 +1,14 @@
+{
+    "name" : "MyGamepad",
+    "extend" : "Gamepad",
+    "controls" : [
+        {
+            "name" : "leftStick",
+            "processors" : "stickDeadzone(min=0.125,max=0.925)"
+        },
+        {
+            "name" : "rightStick",
+            "processors" : "stickDeadzone(min=0.125,max=0.925)"
+        }
+    ]
+}

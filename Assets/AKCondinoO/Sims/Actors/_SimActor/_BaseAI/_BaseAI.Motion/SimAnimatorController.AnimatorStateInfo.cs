@@ -33,7 +33,7 @@ namespace AKCondinoO.Sims.Actors{
                                           animator.GetCurrentAnimatorClipInfo (layerIndex,clipList);
           if(clipList.Count>0){
            //Log.DebugMessage("clipList[0].clip.wrapMode:"+clipList[0].clip.wrapMode);
-           if(currentClipInstanceID[layerIndex]!=(currentClipInstanceID[layerIndex]=clipList[0].clip.GetInstanceID())||currentClipName[layerIndex]!=clipList[0].clip.name){
+           if(currentClipInstanceID[layerIndex]!=(currentClipInstanceID[layerIndex]=0)||currentClipName[layerIndex]!=clipList[0].clip.name){
             //Log.DebugMessage("changed to new clipList[0].clip.name:"+clipList[0].clip.name+";clipList[0].clip.GetInstanceID():"+clipList[0].clip.GetInstanceID());
             OnAnimationChanged(animatorState:animatorState,layerIndex:layerIndex,lastClipName:currentClipName[layerIndex],currentClipName:clipList[0].clip.name);
             currentClipName[layerIndex]=clipList[0].clip.name;

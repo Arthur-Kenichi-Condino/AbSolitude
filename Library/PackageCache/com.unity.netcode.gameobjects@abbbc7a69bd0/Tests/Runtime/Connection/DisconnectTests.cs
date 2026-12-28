@@ -1,0 +1,245 @@
+using System.Collections;
+using System.Collections.Generic;
+using NUnit.Framework;
+using Unity.Netcode.TestHelpers.Runtime;
+using UnityEngine;
+using UnityEngine.TestTools;
+
+namespace Unity.Netcode.RuntimeTests
+{
+    /// <summary>
+    /// Validates the client disconnection process.
+    /// This assures that:
+    /// - When a client disconnects from the server that the server:
+    /// -- Detects the client disconnected.
+    /// -- Cleans up the transport to NGO client (and vice versa) mappings.
+    /// - When a server disconnects a client that:
+    /// -- The client detects this disconnection.
+    /// -- The server cleans up the transport to NGO client (and vice versa) mappings.
+    /// </summary>
+    [TestFixture(HostOrServer.Host)]
+#if UNIFIED_NETCODE
+    [TestFixture(HostOrServer.UnifiedHost)]
+#endif
+    internal class DisconnectTests : NetcodeIntegrationTest
+    {
+        public enum OwnerPersistence
+        {
+            DestroyWithOwner,
+            DontDestroyWithOwner
+        }
+
+        public enum ClientDisconnectType
+        {
+            ServerDisconnectsClient,
+            ClientDisconnectsFromServer
+        }
+
+        protected override int NumberOfClients => 2;
+
+#if UNIFIED_NETCODE
+        protected override bool UseUnifiedTests()
+        {
+            return true;
+        }
+#endif
+        private bool m_ClientDisconnected;
+        private Dictionary<NetworkManager, ConnectionEventData> m_DisconnectedEvent = new Dictionary<NetworkManager, ConnectionEventData>();
+        private ulong m_TransportClientId;
+        private ulong m_ClientId;
+
+        private GameObject m_TestPrefab;
+
+        public DisconnectTests(HostOrServer hostOrServer) : base(hostOrServer) { }
+
+        protected override void OnServerAndClientsCreated()
+        {
+            // Adjusting client and server timeout periods to reduce test time
+            // Get the tick frequency in milliseconds and triple it for the heartbeat timeout
+            var heartBeatTimeout = (int)(300 * (1.0f / m_ServerNetworkManager.NetworkConfig.TickRate));
+            var unityTransport = m_ServerNetworkManager.NetworkConfig.NetworkTransport as Transports.UTP.UnityTransport;
+            if (unityTransport != null)
+            {
+                unityTransport.HeartbeatTimeoutMS = heartBeatTimeout;
+            }
+
+            unityTransport = m_ClientNetworkManagers[0].NetworkConfig.NetworkTransport as Transports.UTP.UnityTransport;
+            if (unityTransport != null)
+            {
+                unityTransport.HeartbeatTimeoutMS = heartBeatTimeout;
+            }
+            m_TestPrefab = CreateNetworkObjectPrefab("TestObject");
+
+            base.OnServerAndClientsCreated();
+        }
+
+        protected override IEnumerator OnSetup()
+        {
+            m_ClientDisconnected = false;
+            m_ClientId = 0;
+            m_TransportClientId = 0;
+            return base.OnSetup();
+        }
+
+        /// <summary>
+        /// Used to detect the client disconnected on the server side
+        /// </summary>
+        private void OnClientDisconnectCallback(ulong obj)
+        {
+            m_ClientDisconnected = true;
+        }
+
+        private void OnConnectionEvent(NetworkManager networkManager, ConnectionEventData connectionEventData)
+        {
+            if (connectionEventData.EventType != ConnectionEvent.ClientDisconnected)
+            {
+                return;
+            }
+            if (!m_DisconnectedEvent.ContainsKey(networkManager))
+            {
+                m_DisconnectedEvent.Add(networkManager, connectionEventData);
+            }
+            else
+            {
+                m_DisconnectedEvent[networkManager] = connectionEventData;
+            }
+        }
+
+        /// <summary>
+        /// Conditional check to assure the transport to client (and vice versa) mappings are cleaned up
+        /// </summary>
+        private bool TransportIdCleanedUp()
+        {
+            var (clientId, isConnected) = m_ServerNetworkManager.ConnectionManager.TransportIdToClientId(m_TransportClientId);
+            if (isConnected)
+            {
+                return false;
+            }
+
+            if (clientId == m_ClientId)
+            {
+                return false;
+            }
+
+            var (transportId, connectionExists) = m_ServerNetworkManager.ConnectionManager.ClientIdToTransportId(m_ClientId);
+            if (connectionExists)
+            {
+                return false;
+            }
+
+            return transportId != m_TransportClientId;
+        }
+
+        /// <summary>
+        /// Used to compare against when the client-side disconnects
+        /// </summary>
+        private int m_ExpectedConnectedClientCount;
+
+        [UnityTest]
+        public IEnumerator ClientPlayerDisconnected([Values] ClientDisconnectType clientDisconnectType)
+        {
+            // Validates that having an object spawned does not throw an exception when a client is disconnected.
+            var instance = SpawnObject(m_TestPrefab, GetAuthorityNetworkManager());
+
+            yield return WaitForSpawnedOnAllOrTimeOut(instance);
+            AssertOnTimeout($"Failed to spawn {instance.name}!");
+
+            for (int i = 0; i < m_ClientNetworkManagers.Length; i++)
+            {
+                m_ExpectedConnectedClientCount = m_ServerNetworkManager.ConnectedClients.Count;
+                yield return DisconnectClient(m_ClientNetworkManagers[i], clientDisconnectType);
+            }
+
+            // Validate the host-client generates a OnClientDisconnected event when it shuts down.
+            // Only test when the clients disconnected from the server (the server-side disconnect path is already validated above)
+            if (clientDisconnectType == ClientDisconnectType.ClientDisconnectsFromServer)
+            {
+                m_DisconnectedEvent.Clear();
+                m_ClientDisconnected = false;
+                m_ServerNetworkManager.Shutdown();
+
+                yield return WaitForConditionOrTimeOut(() => m_ClientDisconnected);
+                AssertOnTimeout("Timed out waiting for host-client to generate disconnect message!");
+
+                Assert.IsTrue(m_DisconnectedEvent.ContainsKey(m_ServerNetworkManager), $"Could not find the server {nameof(NetworkManager)} disconnect event entry!");
+                Assert.IsTrue(m_DisconnectedEvent[m_ServerNetworkManager].ClientId == NetworkManager.ServerClientId, $"Expected ClientID {NetworkManager.ServerClientId} but found ClientID {m_DisconnectedEvent[m_ServerNetworkManager].ClientId} for the server {nameof(NetworkManager)} disconnect event entry!");
+                yield return s_DefaultWaitForTick;
+                if (m_ServerNetworkManager.ConnectionManager != null)
+                {
+                    Assert.False(m_ServerNetworkManager.ConnectionManager.LocalClient.IsClient, $"{m_ServerNetworkManager.name} still has IsClient setting!");
+                    Assert.False(m_ServerNetworkManager.ConnectionManager.LocalClient.IsConnected, $"{m_ServerNetworkManager.name} still has IsConnected setting!");
+                    Assert.False(m_ServerNetworkManager.ConnectionManager.LocalClient.ClientId != 0, $"{m_ServerNetworkManager.name} still has ClientId ({m_ServerNetworkManager.ConnectionManager.LocalClient.ClientId}) setting!");
+                    Assert.False(m_ServerNetworkManager.ConnectionManager.LocalClient.IsApproved, $"{m_ServerNetworkManager.name} still has IsApproved setting!");
+                    Assert.IsNull(m_ServerNetworkManager.ConnectionManager.LocalClient.PlayerObject, $"{m_ServerNetworkManager.name} still has Player assigned!");
+                }
+            }
+            m_DisconnectedEvent.Clear();
+            m_ClientDisconnected = false;
+        }
+
+        private IEnumerator DisconnectClient(NetworkManager clientNetworkManager, ClientDisconnectType clientDisconnectType)
+        {
+            m_ClientId = clientNetworkManager.LocalClientId;
+            var context = $"[{clientDisconnectType}][Client-{m_ClientId}]";
+
+            var serverSideClientPlayer = m_ServerNetworkManager.ConnectionManager.ConnectedClients[m_ClientId].PlayerObject;
+
+            bool connectionExists;
+            (m_TransportClientId, connectionExists) = m_ServerNetworkManager.ConnectionManager.ClientIdToTransportId(m_ClientId);
+            Assert.IsTrue(connectionExists, $"{context} No transport connection found for the client!");
+
+            if (clientDisconnectType == ClientDisconnectType.ServerDisconnectsClient)
+            {
+                clientNetworkManager.OnClientDisconnectCallback += OnClientDisconnectCallback;
+                clientNetworkManager.OnConnectionEvent += OnConnectionEvent;
+                m_ServerNetworkManager.OnConnectionEvent += OnConnectionEvent;
+                m_ServerNetworkManager.DisconnectClient(m_ClientId);
+                Assert.True(!string.IsNullOrEmpty(m_ServerNetworkManager.DisconnectReason), $"{context} Server-side disconnect notification should have been generated but was not!");
+                var splitByDisconnectEvent = m_ServerNetworkManager.DisconnectReason.Split("[Disconnect Event]");
+                Assert.IsTrue(splitByDisconnectEvent.Length <= 2, $"{context} Multiple disconnect events found in the server-side disconnect reason:\n {m_ServerNetworkManager.DisconnectReason}");
+            }
+            else
+            {
+                m_ServerNetworkManager.OnClientDisconnectCallback += OnClientDisconnectCallback;
+                m_ServerNetworkManager.OnConnectionEvent += OnConnectionEvent;
+                clientNetworkManager.OnConnectionEvent += OnConnectionEvent;
+
+                yield return StopOneClient(clientNetworkManager);
+            }
+
+            yield return WaitForConditionOrTimeOut(() => m_ClientDisconnected);
+            AssertOnTimeout($"{context} Timed out waiting for client to disconnect!");
+
+            Assert.IsTrue(m_DisconnectedEvent.ContainsKey(m_ServerNetworkManager), $"{context} Could not find the server {nameof(NetworkManager)} disconnect event entry!");
+            Assert.IsTrue(m_DisconnectedEvent[m_ServerNetworkManager].ClientId == m_ClientId, $"{context} Expected ClientID {m_ClientId} but found ClientID {m_DisconnectedEvent[m_ServerNetworkManager].ClientId} for the server {nameof(NetworkManager)} disconnect event entry!");
+            Assert.IsTrue(m_DisconnectedEvent.ContainsKey(clientNetworkManager), $"{context} Could not find the client {nameof(NetworkManager)} disconnect event entry!");
+            Assert.IsTrue(m_DisconnectedEvent[clientNetworkManager].ClientId == m_ClientId, $"{context} Expected ClientID {m_ClientId} but found ClientID {m_DisconnectedEvent[clientNetworkManager].ClientId} for the client {nameof(NetworkManager)} disconnect event entry!");
+            if (clientDisconnectType == ClientDisconnectType.ServerDisconnectsClient)
+            {
+                // Unregister for this event otherwise it will be invoked during teardown
+                m_ServerNetworkManager.OnConnectionEvent -= OnConnectionEvent;
+            }
+            else
+            {
+                m_ExpectedConnectedClientCount -= 1;
+                Assert.IsTrue(m_ServerNetworkManager.ConnectedClientsIds.Count == m_ExpectedConnectedClientCount, $"{context} Expected connected client identifiers count to be {m_ExpectedConnectedClientCount} but it was {m_ServerNetworkManager.ConnectedClientsIds.Count}!");
+                Assert.IsTrue(m_ServerNetworkManager.ConnectedClients.Count == m_ExpectedConnectedClientCount, $"{context} Expected connected clients count to be {m_ExpectedConnectedClientCount} but it was {m_ServerNetworkManager.ConnectedClients.Count}!");
+                Assert.IsTrue(m_ServerNetworkManager.ConnectedClientsList.Count == m_ExpectedConnectedClientCount, $"{context} Expected connected clients list count to be {m_ExpectedConnectedClientCount} but it was {m_ServerNetworkManager.ConnectedClientsList.Count}!");
+            }
+
+            yield return WaitForConditionOrTimeOut(TransportIdCleanedUp);
+            AssertOnTimeout($"{context} Timed out waiting for transport and client id mappings to be cleaned up!");
+
+            if (clientNetworkManager.ConnectionManager != null)
+            {
+                Assert.False(clientNetworkManager.ConnectionManager.LocalClient.IsClient, $"{context} {clientNetworkManager.name} still has IsClient setting!");
+                Assert.False(clientNetworkManager.ConnectionManager.LocalClient.IsConnected, $"{context} {clientNetworkManager.name} still has IsConnected setting!");
+                Assert.False(clientNetworkManager.ConnectionManager.LocalClient.ClientId != 0, $"{context} {clientNetworkManager.name} still has ClientId ({clientNetworkManager.ConnectionManager.LocalClient.ClientId}) setting!");
+                Assert.False(clientNetworkManager.ConnectionManager.LocalClient.IsApproved, $"{context} {clientNetworkManager.name} still has IsApproved setting!");
+                Assert.IsNull(clientNetworkManager.ConnectionManager.LocalClient.PlayerObject, $"{context} {clientNetworkManager.name} still has Player assigned!");
+            }
+            m_DisconnectedEvent.Clear();
+            m_ClientDisconnected = false;
+        }
+    }
+}

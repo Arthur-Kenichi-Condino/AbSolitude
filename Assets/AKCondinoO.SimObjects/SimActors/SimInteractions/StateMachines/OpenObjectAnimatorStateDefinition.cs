@@ -13,7 +13,7 @@ namespace AKCondinoO.SimObjects.StateMachines{
     internal class OpenObjectAnimatorStateDefinition:StateDefinition,IStateEvaluator{
      [SerializeField]internal string closedMotion;
      [SerializeField]internal string openMotion;
-     internal override(Type type,string definitionId)poolId=>(typeof(OpenObjectAnimatorState),$"{GetInstanceID()}_{closedMotion}_{openMotion}");
+     internal override(Type type,string definitionId)poolId=>(typeof(OpenObjectAnimatorState),$"{GetEntityId()}_{closedMotion}_{openMotion}");
         internal override void RegisterState(){
          Logs.Debug(()=>"register:"+poolId+";closedMotion:"+closedMotion+";openMotion:"+openMotion);
          IState    .Register(poolId,()=>new OpenObjectAnimatorState(this));

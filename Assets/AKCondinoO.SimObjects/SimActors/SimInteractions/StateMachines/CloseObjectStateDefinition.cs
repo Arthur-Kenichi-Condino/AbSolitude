@@ -4,7 +4,7 @@ using System;
 using UnityEngine;
 namespace AKCondinoO.SimObjects.StateMachines{
     internal class CloseObjectStateDefinition:OpenObjectStateDefinition{
-     internal override(Type type,string definitionId)poolId=>(typeof(CloseObjectState),$"{GetInstanceID()}_{closed.GetInstanceID()}_{open.GetInstanceID()}");
+     internal override(Type type,string definitionId)poolId=>(typeof(CloseObjectState),$"{GetEntityId()}_{closed.GetEntityId()}_{open.GetEntityId()}");
         internal override void RegisterState(){
          Logs.Debug(()=>"register:"+poolId+";closed:"+closed+";open:"+open);
          IState    .Register(poolId,()=>new CloseObjectState(this));

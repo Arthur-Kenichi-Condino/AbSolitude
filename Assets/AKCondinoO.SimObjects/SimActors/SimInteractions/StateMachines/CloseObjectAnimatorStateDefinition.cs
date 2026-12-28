@@ -5,7 +5,7 @@ using UnityEngine;
 using static AKCondinoO.SimObjects.SimObjectAnimatorMotionEventDefinition;
 namespace AKCondinoO.SimObjects.StateMachines{
     internal class CloseObjectAnimatorStateDefinition:OpenObjectAnimatorStateDefinition{
-     internal override(Type type,string definitionId)poolId=>(typeof(CloseObjectAnimatorStateDefinition),$"{GetInstanceID()}_{closedMotion}_{openMotion}");
+     internal override(Type type,string definitionId)poolId=>(typeof(CloseObjectAnimatorStateDefinition),$"{GetEntityId()}_{closedMotion}_{openMotion}");
         internal override void RegisterState(){
          Logs.Debug(()=>"register:"+poolId+";closedMotion:"+closedMotion+";openMotion:"+openMotion);
          IState    .Register(poolId,()=>new CloseObjectAnimatorState(this));

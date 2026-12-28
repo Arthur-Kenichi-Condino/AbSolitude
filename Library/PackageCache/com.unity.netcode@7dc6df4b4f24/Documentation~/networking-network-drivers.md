@@ -1,0 +1,112 @@
+# Unity Netcode multi-driver architecture
+
+Unity Netcode has a multi-driver architecture, allowing you to use multiple [`NetworkDriver`s](xref:Unity.Networking.Transport.NetworkDriver), stored in the [`NetworkDriverStore`](xref:Unity.Netcode.NetworkDriverStore), at the same time.
+
+`NetworkDriver` configuration is designed to be customizable and is implemented using a delegate/strategy pattern. Unity Netcode provides a [default strategy implementation](#default-driver-setup) that can be changed by creating your own custom strategy class that implements the [`INetworkStreamDriverConstructor`](xref:Unity.Netcode.INetworkStreamDriverConstructor) interface.
+
+The most common use cases for implementing a custom initialization strategy, or [resetting the `NetworkDriverStore`](#reset-the-networkdriverstore-setup), are usually:
+
+- Using [Unity Relay](networking-using-relay.md) for self-hosting and letting remote players connect to a local machine.
+- Listening to all interfaces on the server-side (to support connecting web and standalone).
+- Configuring the driver to use DTLS, as shown in the [secure connection sample](https://github.com/Unity-Technologies/EntityComponentSystemSamples/tree/master/NetcodeSamples/Assets/Samples/HelloNetcode/2_Intermediate/08_SecureConnection).
+
+> [!NOTE]
+> When using web as a platform, Relay must be used to start listening for incoming
+> connections. Relay is not required to connect your game to a deployed server using WebSocket.
+
+## `NetworkDriverStore`
+
+The [`NetworkDriverStore`](xref:Unity.Netcode.NetworkDriverStore) struct stores `NetworkDriver` instances and, by default, is automatically configured by [`NetworkStreamReceiveSystem`](xref:Unity.Netcode.NetworkStreamReceiveSystem) at world creation time.
+
+`NetworkDriverStore` allows up to three drivers to be used, each using a different [`INetworkInterface`](xref:Unity.Networking.Transport.INetworkInterface). While it's possible to listen or connect to different addresses at the same time, the `NetworkDriverStore` interface limits the options to the most common use cases that Unity Netcode is designed for:
+
+- The server can listen from multiple `NetworkDriver`s, commonly listening to the same server port.
+- The client is primarily designed to use only a single `NetworkDriver` and connection.
+
+## Default driver setup
+
+Unity Netcode provides a default `NetworkDriver` setup, implemented by the [`IPCAndSocketDriverConstructor`](xref:Unity.Netcode.IPCAndSocketDriverConstructor). The driver setup is different for each world type and depends on the [PlayMode Tool](testing/playmode-tool.md) settings.
+
+### Default server configuration
+
+For the server world, the `NetworkDriverStore` contains multiple drivers to listen for incoming connections:
+
+| Slot   | Interface                                                            | Description                                                                      |
+|--------|----------------------------------------------------------------------|----------------------------------------------------------------------------------|
+| Slot 1 | [`IPCNetworkInterface`](xref:Unity.Networking.Transport.IPCNetworkInterface)                                                  | Used to connect local client instances directly to the server for self-hosting.   |
+| Slot 2 | [`UDPNetworkInterface`](xref:Unity.Networking.Transport.UDPNetworkInterface) (standalone)<br/>[`WebsocketNetworkInterface`](xref:Unity.Networking.Transport.WebSocketNetworkInterface) (web) | For accepting external connections.                                               |
+
+### Default client configuration
+
+For the client world, the `NetworkDriverStore` always uses a single `NetworkDriver`, but the interface used depends on the [PlayMode Tool](testing/playmode-tool.md) settings.
+
+| Mode          | Network Emulator |                                                                        |
+|---------------|------------------|------------------------------------------------------------------------|
+| Client        | On/Off           | [`UDPNetworkInterface`](xref:Unity.Networking.Transport.UDPNetworkInterface) (standalone)<br/>[`WebsocketNetworkInterface`](xref:Unity.Networking.Transport.WebSocketNetworkInterface) (web)   |
+| Client/Server | Off              | [`IPCNetworkInterface`](xref:Unity.Networking.Transport.IPCNetworkInterface)                                                    |
+| Client/Server | On               | [`UDPNetworkInterface`](xref:Unity.Networking.Transport.UDPNetworkInterface) (standalone)<br/>[`WebsocketNetworkInterface`](xref:Unity.Networking.Transport.WebSocketNetworkInterface) (web)   |                                                   |
+
+When a game runs in Client/Server mode, the client can connect to the local server in two different ways, depending on whether the Network Emulator is turned on or off.
+
+#### Self-hosting scenario
+
+When the Network Emulator is turned off, Unity Netcode assumes a self-hosting scenario and the `IPCNetworkInteface` is used
+to connect to the server. When using this interface, the client optimizes its prediction loop to ensure that:
+
+- At most one prediction tick is done every frame.
+- Packet loss, jitter, and round trip time (RTT) are assumed to be 0 (for time synchronization purposes).
+
+#### Client connection emulation
+
+When the Network Emulator is turned on, Unity Netcode sets up the client driver to use the `WebsocketNetworkInterface`, to simulate a client
+connecting to a remote server (even though the server is locally located on the same machine). This modality is used mostly for testing
+network conditions.
+
+## Customize network driver creation
+
+You can customize how the `NetworkDriverStore` is set up at world creation by creating a class implementing the `INetworkStreamDriverConstructor`.
+
+The `DefaultDriverBuilder` class provides a set of utility methods that can be used to help create and initialize the drivers required by Unity Netcode.
+
+[!code-cs[blobs](../Tests/Editor/DocCodeSamples/networking-network-drivers.cs#CustomerDriverConstructor)]
+
+To use a custom strategy, you need to assign a new instance of your class to the `NetworkStreamReceiveSystem.DriverConstructor` static property before the worlds are created.
+
+[!code-cs[blobs](../Tests/Editor/DocCodeSamples/networking-network-drivers.cs#CustomStrategy)]
+
+
+> [!NOTE]
+> The `DefaultDriverConstructor.RegisterServerDriver` and `DefaultDriverConstructor.RegisterClientDriver` methods implement
+> the default strategy for both server and client. For the latter in particular, the Network Emulator used has can connect
+> via IPC or Socket. When creating a custom driver constructor, it's recommended to always use the interface-specific builder methods (i.e. `RegisterServerUdpDriver`)
+> to control exactly the interfaces you want.
+
+## Reset the `NetworkDriverStore` setup
+
+You can change the current `NetworkDriverStore` drivers setup after world creation using the `NetworkStreamDriver.ResetDriverStore` method.
+
+A new `NetworkDriverStore` instance must be created, manually configured, and passed as an argument to the reset method.
+
+> [!NOTE]
+> Resetting can't be done if there are live connections. Drivers can be reset only when no `NetworkStreamConnection` exists in the world.
+
+Resetting the `NetworkDriverStore` instead of using a custom driver constructor can be useful or preferred in some cases. One
+of the most common use cases is when connecting or listening requires an asynchronous setup, such as when [using relay](networking-using-relay.md).
+
+Another common scenario is when using [thin clients](testing/thin-clients.md), if asynchronous connection logic is required and thus not supported natively by the Play Mode Tool (because it requires a synchronous connection setup).
+
+### Reset the driver store
+
+There are multiple ways to reset the driver store:
+
+- You can use an `INetworkDriverConstructor` instance to delegate the creation of the drivers.
+
+[!code-cs[blobs](../Tests/Editor/DocCodeSamples/networking-network-drivers.cs#DelegateCreation)]
+
+- You can manually populate them directly.
+
+[!code-cs[blobs](../Tests/Editor/DocCodeSamples/networking-network-drivers.cs#ManuallyPopulate)]
+
+## Additional resources
+
+* [Connect using a relay server](networking-using-relay.md)

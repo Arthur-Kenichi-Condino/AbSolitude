@@ -35,7 +35,7 @@ namespace AKCondinoO.Voxels.Water{
          filter=GetComponent<MeshFilter>();
          filter.mesh=mesh;
          bakeJob=new BakeJob(){
-          meshId=mesh.GetInstanceID(),
+          meshId=0,
          };
          meshCollider=GetComponent<MeshCollider>();
          marchingCubesWaterBG.TempVer=new NativeList<Vertex>(Allocator.Persistent);
@@ -198,7 +198,7 @@ namespace AKCondinoO.Voxels.Water{
      BakeJob bakeJob;struct BakeJob:IJob{
           public int meshId;
              public void Execute(){
-              Physics.BakeMesh(meshId,false);
+              //Physics.BakeMesh(meshId,false);
              }
      }
       JobHandle bakeJobHandle;
