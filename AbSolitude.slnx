@@ -119,6 +119,7 @@
   <Project Path="Unity.AI.Navigation.Editor.ConversionSystem.csproj" />
   <Project Path="Unity.ProBuilder.AssetIdRemapUtility.csproj" />
   <Project Path="com.unity.multiplayer.tools.window.csproj" />
+  <Project Path="ParrelSync.csproj" />
   <Project Path="UMA.Dismemberment.Runtime.csproj" />
   <Project Path="Unity.Profiling.Core.csproj" />
   <Project Path="Unity.Multiplayer.Tools.DependencyInjection.csproj" />
