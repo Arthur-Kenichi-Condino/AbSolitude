@@ -1,4 +1,5 @@
 using AKCondinoO.Utilities;
+using System.Threading;
 using UnityEngine;
 namespace AKCondinoO.Bootstrap{
     ///<summary>
@@ -13,6 +14,8 @@ namespace AKCondinoO.Bootstrap{
     ///</summary>
     [DefaultExecutionOrder(-100000)]
     internal class Main:MonoSingleton<Main>{
+     private static int mainThreadId=0;
+     internal static bool isMainThread=>mainThreadId!=0&&Thread.CurrentThread.ManagedThreadId==mainThreadId;
      [SerializeField]private int workerCount=8;
      [SerializeField]ActiveZone activeZonePrefab;
      [SerializeField]private bool debugFlushLogsDebugMessages=false;
@@ -23,13 +26,14 @@ namespace AKCondinoO.Bootstrap{
      [SerializeField]private ulong debugCreateActiveZoneClientId=1u;
      [SerializeField]private Vector3 debugCreateActiveZonePos=new(16,128,16);
         protected override void Awake(){
+         mainThreadId=Thread.CurrentThread.ManagedThreadId;
+         Logs.isPlaying=Application.isPlaying;
          base.Awake();
          if(singleton==this){
          }
         }
         void Start(){
          if(singleton==this){
-          Logs.isPlaying=true;
           Logs.Debug(()=>"...hello, World! I'm alive! :D");
           Pool.MultithreadedReturnDispatcher.Initialize();
           ThreadDispatcher.Initialize(workerCount<=0?null:workerCount);

@@ -116,9 +116,11 @@ namespace AKCondinoO.Bootstrap{
           member=member
          };
          logMessages.Enqueue(logMessage);
-         if(autoFlush){
-          if(logMessages.Count>=1024){
-           Flush();
+         if(Main.isMainThread){
+          if(autoFlush){
+           if(logMessages.Count>=1024){
+            Flush();
+           }
           }
          }
         }

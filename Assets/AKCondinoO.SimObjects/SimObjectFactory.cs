@@ -75,7 +75,7 @@ namespace AKCondinoO.SimObjects{
             }
             prefabAnimatorController=prefabMeshObject.GetComponentInChildren<SimObjectAnimatorController>();
            }
-           TryGetSkinnedMesh(prefabSkinnedMeshRenderer,prefabAnimator,prefabAnimatorController,out skinnedMeshCollider);
+           TryGetSkinnedMesh(prefabMeshObject,prefabSkinnedMeshRenderer,prefabAnimator,prefabAnimatorController,out skinnedMeshCollider);
           }
           prefabCollisionController=prefabMeshObject.GetComponentInChildren<SimObjectCollisionController>();
           if(prefabCollisionController!=null){
@@ -125,6 +125,7 @@ namespace AKCondinoO.SimObjects{
          return MeshHelper.BuildColliderMeshFromSubMeshes(mesh,subMeshes,out tightBounds);
         }
         private static bool TryGetSkinnedMesh(
+         GameObject prefabRoot,
          SkinnedMeshRenderer renderer,
          Animator animator,
          SimObjectAnimatorController controller,
@@ -132,25 +133,28 @@ namespace AKCondinoO.SimObjects{
         ){
          mesh=null;
          if(renderer==null||animator==null||controller==null)return false;
-         int layerIndex=animator.GetLayerIndex(controller.motionsConfigurationScriptableObject.defaultAnimatorLayer);
+         GameObject instance=null;
+         instance=GameObject.Instantiate(prefabRoot);
+         instance.name=prefabRoot.name+".PhysicsBake";
+         instance.SetActive(true);
+         var instanceRenderer=instance.GetComponentInChildren<SkinnedMeshRenderer>();
+         var instanceAnimator=instance.GetComponent<Animator>();
+         instanceAnimator.enabled=true;
+         instanceAnimator.cullingMode=AnimatorCullingMode.AlwaysAnimate;
+         instanceAnimator.Rebind();
          int defaultStateHash=Animator.StringToHash(
           controller.motionsConfigurationScriptableObject.defaultAnimatorLayer+
           "."+
           controller.motionsConfigurationScriptableObject.defaultAnimatorStateOrBlendTree
          );
-         bool wasEnabled=animator.enabled;
-         var previousCullingMode=animator.cullingMode;
-         animator.enabled=true;
-         animator.cullingMode=AnimatorCullingMode.AlwaysAnimate;
-         animator.Rebind();
-         animator.Play(defaultStateHash,layerIndex,controller.motionsConfigurationScriptableObject.defaultSimMotionTime);
-         animator.Update(0f);
+         int layerIndex=instanceAnimator.GetLayerIndex(controller.motionsConfigurationScriptableObject.defaultAnimatorLayer);
+         instanceAnimator.Play(defaultStateHash,layerIndex,controller.motionsConfigurationScriptableObject.defaultSimMotionTime);
+         instanceAnimator.Update(0f);
          mesh=new Mesh{
-          name=renderer.sharedMesh.name+"PhysicsCollider"
+          name=instanceRenderer.sharedMesh.name+".PhysicsCollider"
          };
-         renderer.BakeMesh(mesh);
-         animator.cullingMode=previousCullingMode;
-         animator.enabled=wasEnabled;
+         instanceRenderer.BakeMesh(mesh);
+         GameObject.Destroy(instance);
          return true;
         }
         internal void Destroy(bool destroy=false){

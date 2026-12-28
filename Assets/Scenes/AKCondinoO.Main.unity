@@ -1187,6 +1187,9 @@ MonoBehaviour:
   blendDistance: 1
   weight: 1
   sharedProfile: {fileID: 0}
+  m_SceneObjectReference:
+    m_OverrideState: 0
+    m_Value: {fileID: 0}
 --- !u!65 &234686019
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -2230,6 +2233,9 @@ MonoBehaviour:
   blendDistance: 1
   weight: 1
   sharedProfile: {fileID: 0}
+  m_SceneObjectReference:
+    m_OverrideState: 0
+    m_Value: {fileID: 0}
 --- !u!65 &459386857
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -3646,6 +3652,9 @@ MonoBehaviour:
   blendDistance: 1
   weight: 1
   sharedProfile: {fileID: 0}
+  m_SceneObjectReference:
+    m_OverrideState: 0
+    m_Value: {fileID: 0}
 --- !u!65 &1647157475
 BoxCollider:
   m_ObjectHideFlags: 0
