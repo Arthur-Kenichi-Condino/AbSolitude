@@ -2,7 +2,7 @@
 	path = Assets/AKCondinoO.ExternalCode/ricardojmendez/LibNoise.Unity
 	url = https://github.com/Arthur-Kenichi-Condino/LibNoise.Unity
 [submodule "Assets/AKCondinoO.ExternalCode/umasteeringgroup/UMA"]
-	path = Assets/AKCondinoO.ExternalCode/umasteeringgroup/UMA
+	path = AKCondinoO.ExternalDependencies/umasteeringgroup/UMA
 	url = https://github.com/Arthur-Kenichi-Condino/UMA
 [submodule "Assets/Resources/AKCondinoO.ExternalResources/Neves482.AbSolitude.ProprietaryAssets"]
 	path = Assets/Resources/AKCondinoO.ExternalResources/Neves482.AbSolitude.ProprietaryAssets
