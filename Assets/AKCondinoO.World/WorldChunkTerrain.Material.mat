@@ -165,7 +165,7 @@ Material:
     - _fogIntensity: 1
     - _fogStartDis: 88
     - _height: 0.02
-    - _heightDistortion: -0.05
+    - _heightDistortion: 0.05
     - _rows: 3
     - _scale: 0.32
     - _sharpness: 1.25
