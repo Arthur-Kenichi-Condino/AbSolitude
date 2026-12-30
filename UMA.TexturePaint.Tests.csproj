@@ -53,36 +53,36 @@
     <Analyzer Include="C:\Unity\Hub\Editor\6000.7.1f1\Editor\Data\BCLExtensions\TargetingPacks\netstandard2.1\analyzers\dotnet\roslyn4.4\cs\System.Text.Json.SourceGeneration.dll" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\OverlayPainterTests\Runtime\ExportModelTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\OverlayPainterTests\Runtime\MaterialPresetModelTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\OverlayPainterTests\Runtime\MakeupCoatingTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\OverlayPainterTests\Runtime\LayerOrderingTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\OverlayPainterTests\Runtime\PluginQuiltPuffTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\OverlayPainterTests\Runtime\MaskAndMeshMapTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\OverlayPainterTests\Runtime\PluginApiV2Tests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\OverlayPainterTests\Runtime\SurfaceDetailHostTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\OverlayPainterTests\Runtime\SlotTargetTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\OverlayPainterTests\Runtime\ReleaseQualityMatrixTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\OverlayPainterTests\Runtime\SplineTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\OverlayPainterTests\Runtime\PluginQuiltSpriteSetTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\OverlayPainterTests\Runtime\NormalTouchupTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\OverlayPainterTests\Runtime\StubbleWorldDirectionTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\OverlayPainterTests\Runtime\StrokeSamplingTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\OverlayPainterTests\Runtime\DocumentModelTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\OverlayPainterTests\Runtime\PluginProjectionTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\OverlayPainterTests\Runtime\StrokeHistoryTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\OverlayPainterTests\Runtime\PluginSpriteReferenceTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\OverlayPainterTests\Runtime\PluginParameterMigrationTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\OverlayPainterTests\Runtime\PerformancePrecisionTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\OverlayPainterTests\Runtime\PluginClothColorTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\OverlayPainterTests\Runtime\PluginGarmentMaterialTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\OverlayPainterTests\Runtime\FabricFuzzGeneratorTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\OverlayPainterTests\Runtime\CoordinateMappingTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\OverlayPainterTests\Runtime\PluginMeshMapContractTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\OverlayPainterTests\Runtime\ArtistGeneratorHostTests.cs" />
+    <Compile Include="Assets\UMA\OverlayPainterTests\Runtime\StrokeHistoryTests.cs" />
+    <Compile Include="Assets\UMA\OverlayPainterTests\Runtime\ArtistGeneratorHostTests.cs" />
+    <Compile Include="Assets\UMA\OverlayPainterTests\Runtime\ReleaseQualityMatrixTests.cs" />
+    <Compile Include="Assets\UMA\OverlayPainterTests\Runtime\PluginParameterMigrationTests.cs" />
+    <Compile Include="Assets\UMA\OverlayPainterTests\Runtime\PluginQuiltSpriteSetTests.cs" />
+    <Compile Include="Assets\UMA\OverlayPainterTests\Runtime\PluginQuiltPuffTests.cs" />
+    <Compile Include="Assets\UMA\OverlayPainterTests\Runtime\StrokeSamplingTests.cs" />
+    <Compile Include="Assets\UMA\OverlayPainterTests\Runtime\PluginApiV2Tests.cs" />
+    <Compile Include="Assets\UMA\OverlayPainterTests\Runtime\MaskAndMeshMapTests.cs" />
+    <Compile Include="Assets\UMA\OverlayPainterTests\Runtime\SplineTests.cs" />
+    <Compile Include="Assets\UMA\OverlayPainterTests\Runtime\SlotTargetTests.cs" />
+    <Compile Include="Assets\UMA\OverlayPainterTests\Runtime\ExportModelTests.cs" />
+    <Compile Include="Assets\UMA\OverlayPainterTests\Runtime\PluginProjectionTests.cs" />
+    <Compile Include="Assets\UMA\OverlayPainterTests\Runtime\SurfaceDetailHostTests.cs" />
+    <Compile Include="Assets\UMA\OverlayPainterTests\Runtime\LayerOrderingTests.cs" />
+    <Compile Include="Assets\UMA\OverlayPainterTests\Runtime\NormalTouchupTests.cs" />
+    <Compile Include="Assets\UMA\OverlayPainterTests\Runtime\MaterialPresetModelTests.cs" />
+    <Compile Include="Assets\UMA\OverlayPainterTests\Runtime\StubbleWorldDirectionTests.cs" />
+    <Compile Include="Assets\UMA\OverlayPainterTests\Runtime\PluginClothColorTests.cs" />
+    <Compile Include="Assets\UMA\OverlayPainterTests\Runtime\PluginGarmentMaterialTests.cs" />
+    <Compile Include="Assets\UMA\OverlayPainterTests\Runtime\DocumentModelTests.cs" />
+    <Compile Include="Assets\UMA\OverlayPainterTests\Runtime\MakeupCoatingTests.cs" />
+    <Compile Include="Assets\UMA\OverlayPainterTests\Runtime\CoordinateMappingTests.cs" />
+    <Compile Include="Assets\UMA\OverlayPainterTests\Runtime\FabricFuzzGeneratorTests.cs" />
+    <Compile Include="Assets\UMA\OverlayPainterTests\Runtime\PluginSpriteReferenceTests.cs" />
+    <Compile Include="Assets\UMA\OverlayPainterTests\Runtime\PluginMeshMapContractTests.cs" />
+    <Compile Include="Assets\UMA\OverlayPainterTests\Runtime\PerformancePrecisionTests.cs" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\OverlayPainterTests\Runtime\UMA.TexturePaint.Tests.asmdef" />
+    <None Include="Assets\UMA\OverlayPainterTests\Runtime\UMA.TexturePaint.Tests.asmdef" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="UnityEngine">

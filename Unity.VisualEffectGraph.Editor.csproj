@@ -290,8 +290,8 @@
     <Compile Include="Library\PackageCache\com.unity.visualeffectgraph@9ad90ce137f4\Editor\ShaderGraph\VFXSubTarget.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualeffectgraph@9ad90ce137f4\Editor\Expressions\VFXAttributeExpression.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualeffectgraph@9ad90ce137f4\Editor\Types\VFXTypeExtension.cs" />
-    <Compile Include="Library\PackageCache\com.unity.visualeffectgraph@9ad90ce137f4\Editor\Compiler\VFXLegacyCompiler.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualeffectgraph@9ad90ce137f4\Editor\GraphCommon\Task\SubtaskDescription.cs" />
+    <Compile Include="Library\PackageCache\com.unity.visualeffectgraph@9ad90ce137f4\Editor\Compiler\VFXLegacyCompiler.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualeffectgraph@9ad90ce137f4\Editor\Utilities\SDF\BakeTool\SDFBakeTool.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualeffectgraph@9ad90ce137f4\Editor\Models\Operators\Implementations\LogicalNand.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualeffectgraph@9ad90ce137f4\Editor\GraphCommon\Collections\ReadOnlyList.cs" />

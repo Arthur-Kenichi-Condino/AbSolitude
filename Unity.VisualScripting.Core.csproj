@@ -86,8 +86,8 @@
     <Compile Include="Library\PackageCache\com.unity.visualscripting@f7fc8a0b602c\Runtime\VisualScripting.Core\Ensure\EnsureThat.NullableValueTypes.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualscripting@f7fc8a0b602c\Runtime\VisualScripting.Core\Collections\VariantList.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualscripting@f7fc8a0b602c\Runtime\VisualScripting.Core\Reflection\Namespace.cs" />
-    <Compile Include="Library\PackageCache\com.unity.visualscripting@f7fc8a0b602c\Runtime\VisualScripting.Core\Reflection\Operators\BinaryOperator.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualscripting@f7fc8a0b602c\Runtime\VisualScripting.Core\Reflection\IAttributeProvider.cs" />
+    <Compile Include="Library\PackageCache\com.unity.visualscripting@f7fc8a0b602c\Runtime\VisualScripting.Core\Reflection\Operators\BinaryOperator.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualscripting@f7fc8a0b602c\Runtime\VisualScripting.Core\Events\EventBus.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualscripting@f7fc8a0b602c\Runtime\VisualScripting.Core\Reflection\Optimization\StaticFunctionInvoker_4.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualscripting@f7fc8a0b602c\Runtime\VisualScripting.Core\Listeners\UIInterfaces\UnityOnScrollMessageListener.cs" />

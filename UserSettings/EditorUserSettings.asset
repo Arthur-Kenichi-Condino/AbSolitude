@@ -5,8 +5,23 @@ EditorUserSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 5
   m_ConfigSettings:
+    Advanced:
+      value: 183c3e4645171a5302192d260622511313132f253e2422236f735d35e3ec273d8f8d2b
+      flags: 0
+    Baking:
+      value: 184c
+      flags: 0
     GraphicsSettingsInspector_UserSettings:
       value: 18134705175a055722080a3115371d4a0d55006876786860616b0471b8b07a68ffab74f9ee2a3a30300cea1a11320d0beb1a0c25f7060f494b4cdf1b18f3045e38cb5ad8
+      flags: 0
+    Hierarchy Window:
+      value: 183c3e4645171a530219242b14275a1e33190c23382123236f735d35e3ec273dae8a5ca9a77828332b0eeb1a0d32153ae048534ba7666016
+      flags: 0
+    Inspector:
+      value: 183c3e4645170d521e1e00230900501d0618162f223c12293d2c5f69a2e63534f1e25b83fa
+      flags: 0
+    Journaling:
+      value: 184c
       flags: 0
     QuickInstaller_com.unity.purchasing_installRecorded:
       value: 2550581500
@@ -46,6 +61,9 @@ EditorUserSettings:
       flags: 0
     RecentlyUsedSceneGuid-9:
       value: 0107515356000f0c095e5f734420074417164b2c79717e66287f1f35e1b6356f
+      flags: 0
+    Systems Window:
+      value: 183c3e4645170a540308052505315e041f18166876683d5d47695d73a2a22730edf066face341a322d0bfb2527311431e62b070fc202070e3201f11b1cf1524951c319c909cd5371a1595c8e8d5fc2ebdac1f9e5caeed7cadbdca9e1fdffe0defae397eea4a6f5cead9bf7bcaa809d84c7cbbbd7c98aa4adfa929193fcc0dadccee689d7c082caf7d682b0cff8d0a1a59fb2a1daf8cfd9ebdddedea168bcb8416a6b5fb5aeb4b293ffe32d85737c978d3e1aec3937cacfce9a9a709bb08b858e4b96af92438cd8c1218a5f8b64030d0921152815284b67634c5c625749740f722823376a2978721b373c244749533c120555275e3f5526107a22236b22
       flags: 0
     lightmappingBakingProfile:
       value: 51

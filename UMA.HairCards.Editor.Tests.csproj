@@ -53,41 +53,41 @@
     <Analyzer Include="C:\Unity\Hub\Editor\6000.7.1f1\Editor\Data\BCLExtensions\TargetingPacks\netstandard2.1\analyzers\dotnet\roslyn4.4\cs\System.Text.Json.SourceGeneration.dll" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\HairCardsTests\HairSceneToolbarTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\HairCardsTests\HairCardEditTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\HairCardsTests\HairNaturalStrandTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\HairCardsTests\HairBrushMirrorTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\HairCardsTests\HairSculptEditingTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\HairCardsTests\HairCardClearanceTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\HairCardsTests\HairRingletTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\HairCardsTests\HairGatherTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\HairCardsTests\HairTriangleOrderTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\HairCardsTests\HairTextureMapTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\HairCardsTests\HairCoreTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\HairCardsTests\HairRegularHaircutTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\HairCardsTests\HairGrowthDensityTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\HairCardsTests\HairProfileOpacityTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\HairCardsTests\HairSplineFlowTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\HairCardsTests\HairPaintLifecycleTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\HairCardsTests\HairBraidSplineTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\HairCardsTests\HairStrandTextureBakerTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\HairCardsTests\HairLookPreviewTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\HairCardsTests\HairModifierCoordinateTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\HairCardsTests\HairNodeTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\HairCardsTests\HairRibbonReductionTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\HairCardsTests\HairCardLayerTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\HairCardsTests\HairEraseTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\HairCardsTests\HairOutlinerTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\HairCardsTests\HairCharacterBindingTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\HairCardsTests\HairCoverageTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\HairCardsTests\HairBakeReferenceTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\HairCardsTests\HairPopulationTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\HairCardsTests\HairSimpleModeTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\HairCardsTests\HairFormTests.cs" />
+    <Compile Include="Assets\UMA\HairCardsTests\HairProfileOpacityTests.cs" />
+    <Compile Include="Assets\UMA\HairCardsTests\HairRegularHaircutTests.cs" />
+    <Compile Include="Assets\UMA\HairCardsTests\HairCardClearanceTests.cs" />
+    <Compile Include="Assets\UMA\HairCardsTests\HairGatherTests.cs" />
+    <Compile Include="Assets\UMA\HairCardsTests\HairGrowthDensityTests.cs" />
+    <Compile Include="Assets\UMA\HairCardsTests\HairPopulationTests.cs" />
+    <Compile Include="Assets\UMA\HairCardsTests\HairCardLayerTests.cs" />
+    <Compile Include="Assets\UMA\HairCardsTests\HairCoverageTests.cs" />
+    <Compile Include="Assets\UMA\HairCardsTests\HairNodeTests.cs" />
+    <Compile Include="Assets\UMA\HairCardsTests\HairBakeReferenceTests.cs" />
+    <Compile Include="Assets\UMA\HairCardsTests\HairBraidSplineTests.cs" />
+    <Compile Include="Assets\UMA\HairCardsTests\HairTextureMapTests.cs" />
+    <Compile Include="Assets\UMA\HairCardsTests\HairRingletTests.cs" />
+    <Compile Include="Assets\UMA\HairCardsTests\HairSculptEditingTests.cs" />
+    <Compile Include="Assets\UMA\HairCardsTests\HairModifierCoordinateTests.cs" />
+    <Compile Include="Assets\UMA\HairCardsTests\HairTriangleOrderTests.cs" />
+    <Compile Include="Assets\UMA\HairCardsTests\HairStrandTextureBakerTests.cs" />
+    <Compile Include="Assets\UMA\HairCardsTests\HairSimpleModeTests.cs" />
+    <Compile Include="Assets\UMA\HairCardsTests\HairBrushMirrorTests.cs" />
+    <Compile Include="Assets\UMA\HairCardsTests\HairCardEditTests.cs" />
+    <Compile Include="Assets\UMA\HairCardsTests\HairSplineFlowTests.cs" />
+    <Compile Include="Assets\UMA\HairCardsTests\HairCharacterBindingTests.cs" />
+    <Compile Include="Assets\UMA\HairCardsTests\HairPaintLifecycleTests.cs" />
+    <Compile Include="Assets\UMA\HairCardsTests\HairEraseTests.cs" />
+    <Compile Include="Assets\UMA\HairCardsTests\HairOutlinerTests.cs" />
+    <Compile Include="Assets\UMA\HairCardsTests\HairLookPreviewTests.cs" />
+    <Compile Include="Assets\UMA\HairCardsTests\HairFormTests.cs" />
+    <Compile Include="Assets\UMA\HairCardsTests\HairCoreTests.cs" />
+    <Compile Include="Assets\UMA\HairCardsTests\HairSceneToolbarTests.cs" />
+    <Compile Include="Assets\UMA\HairCardsTests\HairRibbonReductionTests.cs" />
+    <Compile Include="Assets\UMA\HairCardsTests\HairNaturalStrandTests.cs" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\HairCardsTests\HairAtlasAlphaTest.shader" />
-    <None Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\HairCardsTests\UMA.HairCards.Editor.Tests.asmdef" />
+    <None Include="Assets\UMA\HairCardsTests\HairAtlasAlphaTest.shader" />
+    <None Include="Assets\UMA\HairCardsTests\UMA.HairCards.Editor.Tests.asmdef" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="UnityEngine">

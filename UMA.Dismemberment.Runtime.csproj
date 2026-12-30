@@ -53,29 +53,29 @@
     <Analyzer Include="C:\Unity\Hub\Editor\6000.7.1f1\Editor\Data\BCLExtensions\TargetingPacks\netstandard2.1\analyzers\dotnet\roslyn4.4\cs\System.Text.Json.SourceGeneration.dll" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\UMADismemberment\Runtime\UMARuntimeSurfaceDecalController.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\UMADismemberment\Runtime\DismembermentCutSurface.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\UMADismemberment\Runtime\UmaDismemberment.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\UMADismemberment\Runtime\DismembermentAssemblyInfo.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\UMADismemberment\Runtime\UMASurfaceCutSystem.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\UMADismemberment\Runtime\DismemberedRagdollBuilder.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\UMADismemberment\Runtime\UMASurfaceFluidProfile.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\UMADismemberment\Runtime\UMASurfaceFluidFallbackTrail.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\UMADismemberment\Runtime\DismembermentMeshBuilder.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\UMADismemberment\Runtime\DismemberedPieceMaterialOwner.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\UMADismemberment\Runtime\UMASurfaceCutProfile.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\UMADismemberment\Runtime\DismemberedPiece.cs" />
+    <Compile Include="Assets\UMA\UMADismemberment\Runtime\DismemberedPieceMaterialOwner.cs" />
+    <Compile Include="Assets\UMA\UMADismemberment\Runtime\DismembermentCutSurface.cs" />
+    <Compile Include="Assets\UMA\UMADismemberment\Runtime\UMASurfaceFluidProfile.cs" />
+    <Compile Include="Assets\UMA\UMADismemberment\Runtime\UMARuntimeSurfaceDecalController.cs" />
+    <Compile Include="Assets\UMA\UMADismemberment\Runtime\DismembermentMeshBuilder.cs" />
+    <Compile Include="Assets\UMA\UMADismemberment\Runtime\UMASurfaceCutSystem.cs" />
+    <Compile Include="Assets\UMA\UMADismemberment\Runtime\DismemberedPiece.cs" />
+    <Compile Include="Assets\UMA\UMADismemberment\Runtime\UMASurfaceCutProfile.cs" />
+    <Compile Include="Assets\UMA\UMADismemberment\Runtime\DismemberedRagdollBuilder.cs" />
+    <Compile Include="Assets\UMA\UMADismemberment\Runtime\UmaDismemberment.cs" />
+    <Compile Include="Assets\UMA\UMADismemberment\Runtime\UMASurfaceFluidFallbackTrail.cs" />
+    <Compile Include="Assets\UMA\UMADismemberment\Runtime\DismembermentAssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\UMADismemberment\Runtime\Resources\UMA\Dismemberment\SourceMask.shader" />
-    <None Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\UMADismemberment\Runtime\Resources\UMA\Dismemberment\SurfaceField.shader" />
-    <None Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\UMADismemberment\Runtime\UMA.Dismemberment.Runtime.asmdef" />
-    <None Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\UMADismemberment\Runtime\Resources\UMA\Dismemberment\FallbackTrail.shader" />
-    <None Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\UMADismemberment\Runtime\Resources\UMA\Dismemberment\DismembermentCap.shader" />
-    <None Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\UMADismemberment\Runtime\Resources\UMA\Dismemberment\RuntimeDecalComposite.shader" />
-    <None Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\UMADismemberment\Runtime\Resources\UMA\Dismemberment\SurfaceCutComposite.shader" />
-    <None Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\UMADismemberment\Runtime\Resources\UMA\Dismemberment\SurfaceCutPreview.shader" />
-    <None Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\UMADismemberment\Runtime\Resources\UMA\Dismemberment\SurfaceFluid.compute" />
+    <None Include="Assets\UMA\UMADismemberment\Runtime\Resources\UMA\Dismemberment\SourceMask.shader" />
+    <None Include="Assets\UMA\UMADismemberment\Runtime\Resources\UMA\Dismemberment\SurfaceField.shader" />
+    <None Include="Assets\UMA\UMADismemberment\Runtime\UMA.Dismemberment.Runtime.asmdef" />
+    <None Include="Assets\UMA\UMADismemberment\Runtime\Resources\UMA\Dismemberment\FallbackTrail.shader" />
+    <None Include="Assets\UMA\UMADismemberment\Runtime\Resources\UMA\Dismemberment\DismembermentCap.shader" />
+    <None Include="Assets\UMA\UMADismemberment\Runtime\Resources\UMA\Dismemberment\RuntimeDecalComposite.shader" />
+    <None Include="Assets\UMA\UMADismemberment\Runtime\Resources\UMA\Dismemberment\SurfaceCutComposite.shader" />
+    <None Include="Assets\UMA\UMADismemberment\Runtime\Resources\UMA\Dismemberment\SurfaceCutPreview.shader" />
+    <None Include="Assets\UMA\UMADismemberment\Runtime\Resources\UMA\Dismemberment\SurfaceFluid.compute" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="UnityEngine">

@@ -264,8 +264,8 @@
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@cbe6b0973542\Editor\VFXGraph\VFXHDRPSubOutput.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@cbe6b0973542\Editor\Tools\LookDev\CameraController.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@cbe6b0973542\Editor\RenderPipeline\VolumeComponentWithQualityEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@cbe6b0973542\Editor\Material\Unlit\ShaderGraph\HDUnlitDistortionPropertyBlock.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@cbe6b0973542\Editor\RenderPipeline\ScalableSettingLevelParameterEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@cbe6b0973542\Editor\Material\Unlit\ShaderGraph\HDUnlitDistortionPropertyBlock.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@cbe6b0973542\Editor\Material\ShaderGraph\Views\DiffusionProfileSlotControlView.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@cbe6b0973542\Editor\Sky\VisualEnvironmentEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@cbe6b0973542\Editor\RenderPipeline\Camera\HDCameraEditor.cs" />
@@ -399,8 +399,8 @@
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@cbe6b0973542\Editor\HlslDerivatives\HlslProcessor.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@cbe6b0973542\Editor\Material\UIBlocks\RefractionUIBlock.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@cbe6b0973542\Editor\Material\UIBlocks\AdvancedOptionsUIBlock.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@cbe6b0973542\Editor\Lighting\VolumetricClouds\VolumetricCloudsResourcesStripper.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@cbe6b0973542\Editor\BuildProcessors\HDRPProcessScene.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@cbe6b0973542\Editor\Lighting\VolumetricClouds\VolumetricCloudsResourcesStripper.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@cbe6b0973542\Editor\Material\ShaderGraph\HDShaderPasses.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@cbe6b0973542\Editor\Material\Water\ShaderGraph\WaterDecalSubTarget.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@cbe6b0973542\Editor\Tools\ColorChecker\ColorCheckerToolEditor.cs" />

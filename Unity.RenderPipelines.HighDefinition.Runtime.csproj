@@ -253,8 +253,8 @@
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@cbe6b0973542\Runtime\Utilities\CopyFilter.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@cbe6b0973542\Runtime\Compositor\CompositionProfile.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@cbe6b0973542\Runtime\Material\LTCAreaLight\Generated\LtcData.BRDF_Ward.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@cbe6b0973542\Runtime\Water\WaterDecal\Legacy\WaterFoamGenerator.Migration.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@cbe6b0973542\Runtime\Lighting\Reflection\Volume\InfluenceVolume.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@cbe6b0973542\Runtime\Water\WaterDecal\Legacy\WaterFoamGenerator.Migration.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@cbe6b0973542\Runtime\Debug\NVIDIADebugView.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@cbe6b0973542\Runtime\RenderPipeline\Camera\HDAdditionalCameraData.Migration.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@cbe6b0973542\Runtime\Utilities\VolumeUtils.cs" />

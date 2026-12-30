@@ -1,0 +1,16 @@
+{
+    "name": "ExternalJunctions",
+    "rootNamespace": "AKCondinoO.EditorTools.ExternalJunctions",
+    "references": [],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

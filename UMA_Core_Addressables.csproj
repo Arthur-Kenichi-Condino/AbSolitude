@@ -53,10 +53,10 @@
     <Analyzer Include="C:\Unity\Hub\Editor\6000.7.1f1\Editor\Data\BCLExtensions\TargetingPacks\netstandard2.1\analyzers\dotnet\roslyn4.4\cs\System.Text.Json.SourceGeneration.dll" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\Core\Addressables\UMAAddressablesRuntimeProvider.cs" />
+    <Compile Include="Assets\UMA\Core\Addressables\UMAAddressablesRuntimeProvider.cs" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\Core\Addressables\UMA_Core_Addressables.asmdef" />
+    <None Include="Assets\UMA\Core\Addressables\UMA_Core_Addressables.asmdef" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="UnityEngine">

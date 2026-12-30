@@ -538,8 +538,8 @@
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\Diff\Asset\Diff\UnityObject\NameMatchedDiffs.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\CodeEditor\Search\RegexSearchStrategy.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\Views\PendingChanges\PendingChangesViewPendingChangeMenu.cs" />
-    <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\MetaPath.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\UVCSToolbar\PopupWindow\PopupProgressBar.cs" />
+    <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\MetaPath.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\Views\Merge\Gluon\IncomingChangesSelection.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\CodeEditor\Document\DocumentLine.LineNode.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\Diff\Asset\Common\PropertyRow.cs" />
@@ -822,8 +822,8 @@
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\Views\Changesets\Dialogs\LabelChangesetDialog.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\CloudDrive\Workspaces\DirectoryContent\DirectoryContentPanelMenu.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\UI\UIElements\Table\TableOperations.cs" />
-    <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\AssetMenu\AssetMenuOperations.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\Views\BranchExplorer\Menu\BranchExplorerViewMenu.cs" />
+    <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\AssetMenu\AssetMenuOperations.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\Diff\Asset\Content\Filtering\ObjectContentFilters.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\IGetUVCSWindow.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\UI\UIElements\Tree\TreeCheckedStatesSessionState.cs" />

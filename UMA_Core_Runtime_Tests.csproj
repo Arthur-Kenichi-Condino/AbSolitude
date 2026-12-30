@@ -53,20 +53,20 @@
     <Analyzer Include="C:\Unity\Hub\Editor\6000.7.1f1\Editor\Data\BCLExtensions\TargetingPacks\netstandard2.1\analyzers\dotnet\roslyn4.4\cs\System.Text.Json.SourceGeneration.dll" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\Core\Tests\Runtime\AssetLogicalNameRuntimeTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\Core\Tests\Runtime\UMAAvatarReuseRuntimeTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\Core\Tests\Runtime\DynamicExpressionPlayerRuntimeTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\Core\Tests\Runtime\DynamicCharacterAvatarRaceWardrobeTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\Core\Tests\Runtime\UMAAnimatorRebuildTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\Core\Tests\Runtime\UMASlotRigConverterTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\Core\Tests\Runtime\UMAPhysicsAvatarRestTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\Core\Tests\Runtime\UMAResourceUsageMonitorRuntimeTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\Core\Tests\Runtime\DynamicCharacterAvatarRendererCleanupRuntimeTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\Core\Tests\Runtime\UMARigEffectorTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\Core\Tests\Runtime\UMAResourceReuseRuntimeTests.cs" />
+    <Compile Include="Assets\UMA\Core\Tests\Runtime\UMAPhysicsAvatarRestTests.cs" />
+    <Compile Include="Assets\UMA\Core\Tests\Runtime\UMASlotRigConverterTests.cs" />
+    <Compile Include="Assets\UMA\Core\Tests\Runtime\UMAAvatarReuseRuntimeTests.cs" />
+    <Compile Include="Assets\UMA\Core\Tests\Runtime\UMAResourceReuseRuntimeTests.cs" />
+    <Compile Include="Assets\UMA\Core\Tests\Runtime\UMARigEffectorTests.cs" />
+    <Compile Include="Assets\UMA\Core\Tests\Runtime\AssetLogicalNameRuntimeTests.cs" />
+    <Compile Include="Assets\UMA\Core\Tests\Runtime\UMAResourceUsageMonitorRuntimeTests.cs" />
+    <Compile Include="Assets\UMA\Core\Tests\Runtime\DynamicCharacterAvatarRendererCleanupRuntimeTests.cs" />
+    <Compile Include="Assets\UMA\Core\Tests\Runtime\DynamicCharacterAvatarRaceWardrobeTests.cs" />
+    <Compile Include="Assets\UMA\Core\Tests\Runtime\UMAAnimatorRebuildTests.cs" />
+    <Compile Include="Assets\UMA\Core\Tests\Runtime\DynamicExpressionPlayerRuntimeTests.cs" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\Core\Tests\Runtime\UMA_Core_Runtime_Tests.asmdef" />
+    <None Include="Assets\UMA\Core\Tests\Runtime\UMA_Core_Runtime_Tests.asmdef" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="UnityEngine">

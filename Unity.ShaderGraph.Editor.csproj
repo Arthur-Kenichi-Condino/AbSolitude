@@ -665,8 +665,8 @@
     <Compile Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\Util\ValueUtilities.cs" />
     <Compile Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\Data\Nodes\Input\Texture\SampleCubemapNode.cs" />
     <Compile Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\Data\Nodes\Input\Lighting\AmbientNode.cs" />
-    <Compile Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\Drawing\Views\Slots\UVSlotControlView.cs" />
     <Compile Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\Data\Nodes\Input\Geometry\NormalVectorNode.cs" />
+    <Compile Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\Drawing\Views\Slots\UVSlotControlView.cs" />
     <Compile Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\Data\Nodes\Utility\Logic\AnyNode.cs" />
     <Compile Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\Data\Graphs\SerializableCubemap.cs" />
     <Compile Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\Util\FileUtilities.cs" />
@@ -772,8 +772,8 @@
     <Compile Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\Data\Interfaces\Graph\IEdge.cs" />
     <Compile Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\Data\Nodes\Artistic\Adjustment\ChannelMixerNode.cs" />
     <Compile Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\Data\Util\SlotValueTypeUtil.cs" />
-    <Compile Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\Drawing\MaterialGraphEditWindow.cs" />
     <Compile Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\Drawing\Colors\HeatmapColors.cs" />
+    <Compile Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\Drawing\MaterialGraphEditWindow.cs" />
     <Compile Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\Drawing\Inspector\PropertyDrawers\AbstractMaterialNodePropertyDrawer.cs" />
     <Compile Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\Data\Graphs\Vector3ShaderProperty.cs" />
     <Compile Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\Drawing\Views\Slots\ColorSlotControlView.cs" />
@@ -789,8 +789,8 @@
     <Compile Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\Importers\ShaderSubGraphMetadata.cs" />
     <Compile Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\Data\Nodes\Math\Trigonometry\CosineNode.cs" />
     <Compile Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\Data\Nodes\Math\Basic\SquareRootNode.cs" />
-    <Compile Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\Generation\Attributes\GenerateBlocksAttribute.cs" />
     <Compile Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\Drawing\Controls\IControlAttribute.cs" />
+    <Compile Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\Generation\Attributes\GenerateBlocksAttribute.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\Resources\Styles\SGBlackboard.uss" />

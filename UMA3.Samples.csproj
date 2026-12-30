@@ -53,35 +53,35 @@
     <Analyzer Include="C:\Unity\Hub\Editor\6000.7.1f1\Editor\Data\BCLExtensions\TargetingPacks\netstandard2.1\analyzers\dotnet\roslyn4.4\cs\System.Text.Json.SourceGeneration.dll" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\UMA3\Scenes\Scripts\SaveAndLoadSample.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\UMA3\Scenes\Scripts\StatDisplayer.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\UMA3\Scenes\Scripts\Rotator.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\UMA3\Scenes\Scripts\HUDFPS.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\UMA3\Scenes\Scripts\UMAMountObject.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\UMA3\Scenes\Scripts\UMAOffHandGrip.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\UMA3\Scenes\Scripts\DNAEffector.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\UMA3\Scenes\Scripts\LODDisplay.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\UMA3\Scenes\Scripts\UMAPlayOnAwake.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\UMA3\Scenes\Scripts\SceneWalker.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\UMA3\Scenes\Scripts\IColorSelector.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\UMA3\Scenes\Scripts\ColorEffector.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\UMA3\Scenes\Scripts\SRPAdjuster.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\UMA3\Scenes\Scripts\ItemEffector.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\UMA3\Scenes\Scripts\ConstructDCAFromAPrefab.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\UMA3\Scenes\Scripts\RandomCharacterWalker.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\UMA3\Scenes\Scripts\UMAMouseOrbitImproved.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\UMA3\Scenes\Scripts\SceneLoader.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\UMA3\Scenes\Scripts\SliderController.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\UMA3\Scenes\Scripts\ConstructDCAFromScratch.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\UMA3\Scenes\Scripts\NewUMAGUI.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\UMA3\Scenes\Scripts\UMAMountedItemSample.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\UMA3\Scenes\Scripts\IItemSelector.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\UMA3\Scenes\Scripts\IDNASelector.cs" />
+    <Compile Include="Assets\UMA\UMA3\Scenes\Scripts\SliderController.cs" />
+    <Compile Include="Assets\UMA\UMA3\Scenes\Scripts\UMAPlayOnAwake.cs" />
+    <Compile Include="Assets\UMA\UMA3\Scenes\Scripts\UMAMouseOrbitImproved.cs" />
+    <Compile Include="Assets\UMA\UMA3\Scenes\Scripts\IDNASelector.cs" />
+    <Compile Include="Assets\UMA\UMA3\Scenes\Scripts\SceneLoader.cs" />
+    <Compile Include="Assets\UMA\UMA3\Scenes\Scripts\IColorSelector.cs" />
+    <Compile Include="Assets\UMA\UMA3\Scenes\Scripts\ConstructDCAFromScratch.cs" />
+    <Compile Include="Assets\UMA\UMA3\Scenes\Scripts\IItemSelector.cs" />
+    <Compile Include="Assets\UMA\UMA3\Scenes\Scripts\SaveAndLoadSample.cs" />
+    <Compile Include="Assets\UMA\UMA3\Scenes\Scripts\UMAMountedItemSample.cs" />
+    <Compile Include="Assets\UMA\UMA3\Scenes\Scripts\StatDisplayer.cs" />
+    <Compile Include="Assets\UMA\UMA3\Scenes\Scripts\RandomCharacterWalker.cs" />
+    <Compile Include="Assets\UMA\UMA3\Scenes\Scripts\UMAOffHandGrip.cs" />
+    <Compile Include="Assets\UMA\UMA3\Scenes\Scripts\DNAEffector.cs" />
+    <Compile Include="Assets\UMA\UMA3\Scenes\Scripts\UMAMountObject.cs" />
+    <Compile Include="Assets\UMA\UMA3\Scenes\Scripts\HUDFPS.cs" />
+    <Compile Include="Assets\UMA\UMA3\Scenes\Scripts\ConstructDCAFromAPrefab.cs" />
+    <Compile Include="Assets\UMA\UMA3\Scenes\Scripts\NewUMAGUI.cs" />
+    <Compile Include="Assets\UMA\UMA3\Scenes\Scripts\Rotator.cs" />
+    <Compile Include="Assets\UMA\UMA3\Scenes\Scripts\SceneWalker.cs" />
+    <Compile Include="Assets\UMA\UMA3\Scenes\Scripts\ColorEffector.cs" />
+    <Compile Include="Assets\UMA\UMA3\Scenes\Scripts\ItemEffector.cs" />
+    <Compile Include="Assets\UMA\UMA3\Scenes\Scripts\SRPAdjuster.cs" />
+    <Compile Include="Assets\UMA\UMA3\Scenes\Scripts\LODDisplay.cs" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\UMA3\Scenes\Prefabs\Sounds\Space-atmospheric-readme.txt" />
-    <None Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\UMA3\Textures\AlternateFaces\_ReadMe.txt" />
-    <None Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\UMA3\UMA3.Samples.asmdef" />
+    <None Include="Assets\UMA\UMA3\Scenes\Prefabs\Sounds\Space-atmospheric-readme.txt" />
+    <None Include="Assets\UMA\UMA3\Textures\AlternateFaces\_ReadMe.txt" />
+    <None Include="Assets\UMA\UMA3\UMA3.Samples.asmdef" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="UnityEngine">

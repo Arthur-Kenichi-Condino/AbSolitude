@@ -53,32 +53,32 @@
     <Analyzer Include="C:\Unity\Hub\Editor\6000.7.1f1\Editor\Data\BCLExtensions\TargetingPacks\netstandard2.1\analyzers\dotnet\roslyn4.4\cs\System.Text.Json.SourceGeneration.dll" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\OverlayPainter\Plugins\SubdermalVeinField.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\OverlayPainter\Plugins\DrippingCorrosionGeneratorPlugin.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\OverlayPainter\Plugins\ExampleBrushPlugin.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\OverlayPainter\Plugins\WeatheringGeneratorPlugins.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\OverlayPainter\Plugins\StubbleMakerWorldDirection.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\OverlayPainter\Plugins\EyeIrisGeneratorPlugin.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\OverlayPainter\Plugins\NoiseGeneratorPlugin.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\OverlayPainter\Plugins\ClothingFinishGeneratorPlugins.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\OverlayPainter\Plugins\ClothTextureGeneratorPlugin.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\OverlayPainter\Plugins\ProductionFilterPlugins.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\OverlayPainter\Plugins\StylizationFilterPlugin.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\OverlayPainter\Plugins\SurfaceNormalDetail.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\OverlayPainter\Plugins\TextGeneratorPlugin.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\OverlayPainter\Plugins\AdvancedEmbroidery.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\OverlayPainter\Plugins\AgifyGeneratorPlugin.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\OverlayPainter\Plugins\AAAOrganicGeneratorPlugins.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\OverlayPainter\Plugins\StubbleMakerGeneratorPlugin.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\OverlayPainter\Plugins\TextileSurfaceGeneratorPlugin.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\OverlayPainter\Plugins\MakeupFacePaintGeneratorPlugin.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\OverlayPainter\Plugins\ExampleModelPlugin.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\OverlayPainter\Plugins\SurfaceDepositionGeneratorPlugins.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\OverlayPainter\Plugins\StubbleMakerNaturalField.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\OverlayPainter\Plugins\CoatingDamageField.cs" />
+    <Compile Include="Assets\UMA\OverlayPainter\Plugins\ExampleBrushPlugin.cs" />
+    <Compile Include="Assets\UMA\OverlayPainter\Plugins\SurfaceNormalDetail.cs" />
+    <Compile Include="Assets\UMA\OverlayPainter\Plugins\ProductionFilterPlugins.cs" />
+    <Compile Include="Assets\UMA\OverlayPainter\Plugins\ClothTextureGeneratorPlugin.cs" />
+    <Compile Include="Assets\UMA\OverlayPainter\Plugins\StubbleMakerWorldDirection.cs" />
+    <Compile Include="Assets\UMA\OverlayPainter\Plugins\NoiseGeneratorPlugin.cs" />
+    <Compile Include="Assets\UMA\OverlayPainter\Plugins\CoatingDamageField.cs" />
+    <Compile Include="Assets\UMA\OverlayPainter\Plugins\AgifyGeneratorPlugin.cs" />
+    <Compile Include="Assets\UMA\OverlayPainter\Plugins\AAAOrganicGeneratorPlugins.cs" />
+    <Compile Include="Assets\UMA\OverlayPainter\Plugins\EyeIrisGeneratorPlugin.cs" />
+    <Compile Include="Assets\UMA\OverlayPainter\Plugins\ClothingFinishGeneratorPlugins.cs" />
+    <Compile Include="Assets\UMA\OverlayPainter\Plugins\AdvancedEmbroidery.cs" />
+    <Compile Include="Assets\UMA\OverlayPainter\Plugins\StubbleMakerNaturalField.cs" />
+    <Compile Include="Assets\UMA\OverlayPainter\Plugins\ExampleModelPlugin.cs" />
+    <Compile Include="Assets\UMA\OverlayPainter\Plugins\MakeupFacePaintGeneratorPlugin.cs" />
+    <Compile Include="Assets\UMA\OverlayPainter\Plugins\StubbleMakerGeneratorPlugin.cs" />
+    <Compile Include="Assets\UMA\OverlayPainter\Plugins\TextileSurfaceGeneratorPlugin.cs" />
+    <Compile Include="Assets\UMA\OverlayPainter\Plugins\SurfaceDepositionGeneratorPlugins.cs" />
+    <Compile Include="Assets\UMA\OverlayPainter\Plugins\StylizationFilterPlugin.cs" />
+    <Compile Include="Assets\UMA\OverlayPainter\Plugins\WeatheringGeneratorPlugins.cs" />
+    <Compile Include="Assets\UMA\OverlayPainter\Plugins\DrippingCorrosionGeneratorPlugin.cs" />
+    <Compile Include="Assets\UMA\OverlayPainter\Plugins\TextGeneratorPlugin.cs" />
+    <Compile Include="Assets\UMA\OverlayPainter\Plugins\SubdermalVeinField.cs" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\OverlayPainter\Plugins\UMA.TexturePaint.Examples.asmdef" />
+    <None Include="Assets\UMA\OverlayPainter\Plugins\UMA.TexturePaint.Examples.asmdef" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="UnityEngine">

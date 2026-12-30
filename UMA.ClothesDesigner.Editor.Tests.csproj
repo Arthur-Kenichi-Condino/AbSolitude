@@ -53,41 +53,41 @@
     <Analyzer Include="C:\Unity\Hub\Editor\6000.7.1f1\Editor\Data\BCLExtensions\TargetingPacks\netstandard2.1\analyzers\dotnet\roslyn4.4\cs\System.Text.Json.SourceGeneration.dll" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\ClothesDesignerTests\QuadRemeshTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\ClothesDesignerTests\MeshAndUvTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\ClothesDesignerTests\BeltAndLayerTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\ClothesDesignerTests\PatternTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\ClothesDesignerTests\UvPackingTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\ClothesDesignerTests\CanvasEditingTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\ClothesDesignerTests\DartsAndPleatsTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\ClothesDesignerTests\SolverAndBakeTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\ClothesDesignerTests\GarmentWeightsTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\ClothesDesignerTests\ClothRollerTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\ClothesDesignerTests\TryOnPoseTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\ClothesDesignerTests\EditingAndBakeExtrasTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\ClothesDesignerTests\FitPaintTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\ClothesDesignerTests\SleeveLayoutTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\ClothesDesignerTests\SelfCollisionTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\ClothesDesignerTests\GarmentGeneratorTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\ClothesDesignerTests\PatternToolsTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\ClothesDesignerTests\PatternOnBodyTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\ClothesDesignerTests\ClothesDesignerWorkflowTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\ClothesDesignerTests\SamplePatternsTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\ClothesDesignerTests\GarmentTrimsTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\ClothesDesignerTests\DrapeDetailTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\ClothesDesignerTests\FabricAndPlacementTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\ClothesDesignerTests\CapsuleBodyFixture.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\ClothesDesignerTests\ClothMotionTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\ClothesDesignerTests\MeshTopologyTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\ClothesDesignerTests\DesignerV2Tests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\ClothesDesignerTests\PieceSizingTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\ClothesDesignerTests\PatternFeatureTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\ClothesDesignerTests\CollarTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\ClothesDesignerTests\OpeningFacingTests.cs" />
-    <Compile Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\ClothesDesignerTests\PieceLooksTests.cs" />
+    <Compile Include="Assets\UMA\ClothesDesignerTests\BeltAndLayerTests.cs" />
+    <Compile Include="Assets\UMA\ClothesDesignerTests\PatternToolsTests.cs" />
+    <Compile Include="Assets\UMA\ClothesDesignerTests\PatternTests.cs" />
+    <Compile Include="Assets\UMA\ClothesDesignerTests\CapsuleBodyFixture.cs" />
+    <Compile Include="Assets\UMA\ClothesDesignerTests\CanvasEditingTests.cs" />
+    <Compile Include="Assets\UMA\ClothesDesignerTests\PieceSizingTests.cs" />
+    <Compile Include="Assets\UMA\ClothesDesignerTests\ClothMotionTests.cs" />
+    <Compile Include="Assets\UMA\ClothesDesignerTests\PatternFeatureTests.cs" />
+    <Compile Include="Assets\UMA\ClothesDesignerTests\GarmentGeneratorTests.cs" />
+    <Compile Include="Assets\UMA\ClothesDesignerTests\UvPackingTests.cs" />
+    <Compile Include="Assets\UMA\ClothesDesignerTests\FitPaintTests.cs" />
+    <Compile Include="Assets\UMA\ClothesDesignerTests\GarmentWeightsTests.cs" />
+    <Compile Include="Assets\UMA\ClothesDesignerTests\DrapeDetailTests.cs" />
+    <Compile Include="Assets\UMA\ClothesDesignerTests\FabricAndPlacementTests.cs" />
+    <Compile Include="Assets\UMA\ClothesDesignerTests\PieceLooksTests.cs" />
+    <Compile Include="Assets\UMA\ClothesDesignerTests\PatternOnBodyTests.cs" />
+    <Compile Include="Assets\UMA\ClothesDesignerTests\MeshAndUvTests.cs" />
+    <Compile Include="Assets\UMA\ClothesDesignerTests\ClothRollerTests.cs" />
+    <Compile Include="Assets\UMA\ClothesDesignerTests\ClothesDesignerWorkflowTests.cs" />
+    <Compile Include="Assets\UMA\ClothesDesignerTests\SolverAndBakeTests.cs" />
+    <Compile Include="Assets\UMA\ClothesDesignerTests\DartsAndPleatsTests.cs" />
+    <Compile Include="Assets\UMA\ClothesDesignerTests\GarmentTrimsTests.cs" />
+    <Compile Include="Assets\UMA\ClothesDesignerTests\QuadRemeshTests.cs" />
+    <Compile Include="Assets\UMA\ClothesDesignerTests\MeshTopologyTests.cs" />
+    <Compile Include="Assets\UMA\ClothesDesignerTests\CollarTests.cs" />
+    <Compile Include="Assets\UMA\ClothesDesignerTests\DesignerV2Tests.cs" />
+    <Compile Include="Assets\UMA\ClothesDesignerTests\OpeningFacingTests.cs" />
+    <Compile Include="Assets\UMA\ClothesDesignerTests\SelfCollisionTests.cs" />
+    <Compile Include="Assets\UMA\ClothesDesignerTests\EditingAndBakeExtrasTests.cs" />
+    <Compile Include="Assets\UMA\ClothesDesignerTests\TryOnPoseTests.cs" />
+    <Compile Include="Assets\UMA\ClothesDesignerTests\SamplePatternsTests.cs" />
+    <Compile Include="Assets\UMA\ClothesDesignerTests\SleeveLayoutTests.cs" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\ClothesDesignerTests\UMA.ClothesDesigner.Editor.Tests.asmdef" />
+    <None Include="Assets\UMA\ClothesDesignerTests\UMA.ClothesDesigner.Editor.Tests.asmdef" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="UnityEngine">
