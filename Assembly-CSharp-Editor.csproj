@@ -1541,13 +1541,14 @@
     <ProjectReference Include="UMA.HairCards.Core.csproj" />
     <ProjectReference Include="Unity.AI.Navigation.Editor.ConversionSystem.csproj" />
     <ProjectReference Include="UMA.SRP.SkyCar.Samples.csproj" />
-    <ProjectReference Include="Unity.NetCode.Editor.csproj" />
+    <ProjectReference Include="ParrelSync.csproj" />
     <ProjectReference Include="Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.csproj" />
     <ProjectReference Include="Unity.Transforms.Hybrid.csproj" />
     <ProjectReference Include="Unity.VisualScripting.Flow.csproj" />
     <ProjectReference Include="Unity.Netcode.GameObjects.PackageChecker.Editor.csproj" />
     <ProjectReference Include="Unity.TextMeshPro.Editor.csproj" />
     <ProjectReference Include="Unity.Scenes.csproj" />
+    <ProjectReference Include="Unity.NetCode.Editor.csproj" />
     <ProjectReference Include="Unity.VisualStudio.Editor.csproj" />
     <ProjectReference Include="UMA.Dismemberment.Samples.csproj" />
     <ProjectReference Include="Unity.RenderPipelines.GPUDriven.Runtime.csproj" />
@@ -1601,6 +1602,7 @@
     <ProjectReference Include="Unity.Multiplayer.Tools.NetworkProfiler.Runtime.csproj" />
     <ProjectReference Include="Unity.Timeline.csproj" />
     <ProjectReference Include="Unity.PathTracing.Runtime.csproj" />
+    <ProjectReference Include="Unity.Jobs.csproj" />
     <ProjectReference Include="Unity.VisualScripting.Shared.Editor.csproj" />
     <ProjectReference Include="Unity.ScriptableBuildPipeline.Editor.csproj" />
     <ProjectReference Include="UMA.PackageSupport.Editor.csproj" />

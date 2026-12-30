@@ -8,7 +8,6 @@
   <Project Path="Unity.ShaderGraph.Editor.csproj" />
   <Project Path="Unity.ProBuilder.csproj" />
   <Project Path="Unity.ScriptableBuildPipeline.Editor.csproj" />
-  <Project Path="Assembly-CSharp.csproj" />
   <Project Path="UMA_Core_Editor_Tests.csproj" />
   <Project Path="Unity.RenderPipelines.HighDefinition.Editor.csproj" />
   <Project Path="Unity.Addressables.Editor.csproj" />
@@ -27,6 +26,7 @@
   <Project Path="Unity.Networking.Transport.csproj" />
   <Project Path="Unity.VisualStudio.Editor.csproj" />
   <Project Path="UMA.TexturePaint.Runtime.csproj" />
+  <Project Path="Assembly-CSharp.csproj" />
   <Project Path="Unity.Entities.csproj" />
   <Project Path="Unity.Timeline.Editor.csproj" />
   <Project Path="UnityEngine.UI.csproj" />
@@ -150,6 +150,7 @@
   <Project Path="Unity.NetCode.EntitiesInternalAccess.csproj" />
   <Project Path="Unity.Entities.Build.csproj" />
   <Project Path="UMA.TestRunner.Editor.csproj" />
+  <Project Path="Unity.Jobs.CodeGen.csproj" />
   <Project Path="Unity.Multiplayer.Tools.NetVis.Editor.Visualization.csproj" />
   <Project Path="Unity.Multiplayer.Tools.Adapters.Ngo1.csproj" />
   <Project Path="Unity.InternalAPIEditorBridge.ShaderGraph.Editor.csproj" />
@@ -193,6 +194,7 @@
   <Project Path="Unity.Netcode.GameObjects.PackageChecker.Editor.csproj" />
   <Project Path="Unity.MemoryProfiler.csproj" />
   <Project Path="UMA3.Samples.Addressables.csproj" />
+  <Project Path="Unity.Jobs.csproj" />
   <Project Path="SteamNetworkingSockets Transport for Netcode for GameObjects.csproj" />
   <Project Path="Unity.RenderPipelines.HighDefinition.Config.Runtime.csproj" />
 </Solution>
