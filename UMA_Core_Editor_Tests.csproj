@@ -63,8 +63,8 @@
     <Compile Include="Assets\UMA\Core\Editor\Tests\UMABakedCopyReleaseTests.cs" />
     <Compile Include="Assets\UMA\Core\Editor\Tests\WelcomeToUMAStartupTests.cs" />
     <Compile Include="Assets\UMA\Core\Editor\Tests\GeneratorQualityTests.cs" />
-    <Compile Include="Assets\UMA\Core\Editor\Tests\VertexStageSlotTargetsTests.cs" />
     <Compile Include="Assets\UMA\Core\Editor\Tests\MeshHideLODGenerationTests.cs" />
+    <Compile Include="Assets\UMA\Core\Editor\Tests\VertexStageSlotTargetsTests.cs" />
     <Compile Include="Assets\UMA\Core\Editor\Tests\VertexEditorWorkflowTests.cs" />
     <Compile Include="Assets\UMA\Core\Editor\Tests\UMAWrinkleMapTests.cs" />
     <Compile Include="Assets\UMA\Core\Editor\Tests\AvatarDefinitionWardrobeRecipeExtensionsTests.cs" />
@@ -152,8 +152,8 @@
     <Compile Include="Assets\UMA\Core\Editor\Tests\UmaMoveUnusedTexturesTests.cs" />
     <Compile Include="Assets\UMA\Core\Editor\Tests\AvatarDefinitionInspectorTests.cs" />
     <Compile Include="Assets\UMA\Core\Editor\Tests\UMABoneGroupEditorTests.cs" />
-    <Compile Include="Assets\UMA\Core\Editor\Tests\UMAMeshHideMaskCombineTests.cs" />
     <Compile Include="Assets\UMA\Core\Editor\Tests\UMALegacyRecipeRaceMapTests.cs" />
+    <Compile Include="Assets\UMA\Core\Editor\Tests\UMAMeshHideMaskCombineTests.cs" />
     <Compile Include="Assets\UMA\Core\Editor\Tests\UMAAvatarReuseTests.cs" />
     <Compile Include="Assets\UMA\Core\Editor\Tests\UMARigProfileCreateTests.cs" />
     <Compile Include="Assets\UMA\Core\Editor\Tests\UMAResourceReuseFirstStageTests.cs" />

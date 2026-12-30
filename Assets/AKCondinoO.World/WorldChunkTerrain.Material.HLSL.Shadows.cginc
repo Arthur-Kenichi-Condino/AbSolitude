@@ -1,69 +1,32 @@
-﻿#pragma require 2darray
-#include"UnityCG.cginc"
-UNITY_INSTANCING_BUFFER_START(InstanceProperties)
-UNITY_DEFINE_INSTANCED_PROP(float4,_Color)
-UNITY_INSTANCING_BUFFER_END(InstanceProperties)
-float _columns;
-float _rows;
-UNITY_DECLARE_TEX2DARRAY(_albedos);
-UNITY_DECLARE_TEX2DARRAY(_bumps);
-UNITY_DECLARE_TEX2DARRAY(_heights);
-float _heightDistortion;
-float _scale;
-float _sharpness;
-float _fadeStartDis;
-float _fadeEndDis;
-float _Cutoff;
-struct VertexData{
+﻿#include"WorldChunkTerrain.Material.HLSL.Input.cginc"
+#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Shadows.hlsl"
+float3 _LightDirection;
+float3 _LightPosition;
+struct ShadowInterpolators{
  UNITY_VERTEX_INPUT_INSTANCE_ID
- float4 vertex:POSITION;
- float3 normal:NORMAL;
+ float4 pos:SV_POSITION;
+ float3 worldPos:TEXCOORD0;
 };
-struct InterpolatorsVertex{
- UNITY_VERTEX_INPUT_INSTANCE_ID
- float4 position:SV_POSITION;
- #if defined(SHADOWS_CUBE)
-  float3 lightVec:TEXCOORD0;
- #endif
- float4 worldPos:TEXCOORD1;
-};
-struct Interpolators{
- UNITY_VERTEX_INPUT_INSTANCE_ID
- UNITY_VPOS_TYPE vpos:VPOS;
- #if defined(SHADOWS_CUBE)
-  float3 lightVec:TEXCOORD0;
- #endif
- float4 worldPos:TEXCOORD1;
-};
-#define VertexToFragmentProgram ShadowVertexToFragmentProgram
-InterpolatorsVertex ShadowVertexToFragmentProgram(VertexData v){
- InterpolatorsVertex i;
+ShadowInterpolators ShadowVertexToFragmentProgram(VertexData v){
+ ShadowInterpolators i=(ShadowInterpolators)0;
  UNITY_SETUP_INSTANCE_ID(v);
  UNITY_TRANSFER_INSTANCE_ID(v,i);
- #if defined(GetTangentSpaceNormal)
-  i.position=UnityObjectToClipPos(v.vertex);
-  i.lightVec=mul(unity_ObjectToWorld,v.vertex).xyz-_LightPositionRange.xyz;
+ i.worldPos=TransformObjectToWorld(v.vertex.xyz);
+ float3 normalWS=TransformObjectToWorldNormal(v.normal);
+ #if defined(_CASTING_PUNCTUAL_LIGHT_SHADOW)
+  float3 lightDirectionWS=normalize(_LightPosition-i.worldPos);
  #else
-  i.position=UnityClipSpaceShadowCasterPos(v.vertex.xyz,v.normal);
-  i.position=UnityApplyLinearShadowBias(i.position);
+  float3 lightDirectionWS=_LightDirection;
  #endif
- i.worldPos.xyz=mul(unity_ObjectToWorld,v.vertex);
- i.worldPos.w=i.position.z;
+ i.pos=TransformWorldToHClip(ApplyShadowBias(i.worldPos,normalWS,lightDirectionWS));
+ i.pos=ApplyShadowClamping(i.pos);
  return i;
 }
-float4 ShadowFragmentToColorProgram(Interpolators i):SV_TARGET{
+float4 ShadowFragmentToColorProgram(ShadowInterpolators i):SV_Target{
  UNITY_SETUP_INSTANCE_ID(i);
- float viewDistance=distance(_WorldSpaceCameraPos,i.worldPos);
+ float viewDistance=distance(GetCameraPositionWS(),i.worldPos);
  float opacity=(_fadeEndDis-viewDistance)/(_fadeEndDis-_fadeStartDis);
  clip(opacity);
- float alpha=1;
- alpha=alpha*saturate(opacity);
- clip(alpha-_Cutoff);
- #if defined(SHADOWS_CUBE)
-  float depth=length(i.lightVec)+unity_LightShadowBias.x;
-  depth*=_LightPositionRange.w;
-  return UnityEncodeCubeShadowDepth(depth);
- #else
-  return 0;
- #endif
+ clip(saturate(opacity)-_cutoff);
+ return 0;
 }

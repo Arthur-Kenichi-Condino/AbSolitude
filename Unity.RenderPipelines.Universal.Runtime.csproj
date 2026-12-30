@@ -120,8 +120,8 @@
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@247aa70ceb10\Runtime\Decal\Entities\DecalChunk.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@247aa70ceb10\Runtime\RendererFeatures\SurfaceCacheGIRendererFeature\SurfaceCacheEntityChangeBridge.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@247aa70ceb10\Runtime\RendererFeatures\Fog\Passes\ScreenSpaceMultipleScatteringPass.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@247aa70ceb10\Runtime\Passes\DrawSkyboxPass.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@247aa70ceb10\Runtime\FrameData\DefaultGlobalShaderData.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@247aa70ceb10\Runtime\Passes\DrawSkyboxPass.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@247aa70ceb10\Runtime\Passes\PostProcess\StopNanPostProcessPass.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@247aa70ceb10\Runtime\UniversalRendererDebug.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@247aa70ceb10\Runtime\RendererFeatures\SurfaceCacheGIRendererFeature\SurfaceCacheWorldChangeSet.cs" />
@@ -234,8 +234,8 @@
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@247aa70ceb10\Runtime\History\DepthHistory.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@247aa70ceb10\Runtime\VFXGraph\Utility\PropertyBinders\URPCameraBinder.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@247aa70ceb10\Runtime\Decal\Entities\DecalUpdateCachedSystem.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@247aa70ceb10\Runtime\Overrides\Vignette.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@247aa70ceb10\Runtime\History\ColorHistory.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@247aa70ceb10\Runtime\Overrides\Vignette.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@247aa70ceb10\Runtime\Overrides\ExposureVolume.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@247aa70ceb10\Runtime\FrameData\Universal2DResourceData.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@247aa70ceb10\Runtime\RendererFeatures\Fog\Passes\VolumetricLightingPass.cs" />

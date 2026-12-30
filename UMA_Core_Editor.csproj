@@ -122,8 +122,8 @@
     <Compile Include="Assets\UMA\Core\Editor\Scripts\Weighting\UMAWeightGraph.cs" />
     <Compile Include="Assets\UMA\Core\Editor\Scripts\UMADNAToBonePoseWindow.cs" />
     <Compile Include="Assets\UMA\Core\Editor\Scripts\UMAGeneratorEditor.cs" />
-    <Compile Include="Assets\UMA\Core\Editor\StageUtils\VertexEditorStage.Saving.cs" />
     <Compile Include="Assets\UMA\Core\Editor\Scripts\UMAAddressablesBuildWindow.cs" />
+    <Compile Include="Assets\UMA\Core\Editor\StageUtils\VertexEditorStage.Saving.cs" />
     <Compile Include="Assets\UMA\Core\Editor\Extensions\DynamicCharacterSystem\IconCreatorSpriteAtlasUtility.cs" />
     <Compile Include="Assets\UMA\Core\Editor\Scripts\SetMeshReadWriteMenu.cs" />
     <Compile Include="Assets\UMA\Core\Editor\Scripts\RecipeBuilder\UMARecipeBuilderNames.cs" />
@@ -132,8 +132,8 @@
     <Compile Include="Assets\UMA\Core\Editor\Scripts\Testing\UMARaceValidation.cs" />
     <Compile Include="Assets\UMA\Core\Editor\Scripts\SlotBuilderParameters.cs" />
     <Compile Include="Assets\UMA\Core\Editor\Scripts\Wrinkles\UMAWrinkleSurfaceMap.cs" />
-    <Compile Include="Assets\UMA\Core\Editor\Scripts\UMASlotPublisher.cs" />
     <Compile Include="Assets\UMA\Core\Editor\StageUtils\VertexEditorStage.Wireframe.cs" />
+    <Compile Include="Assets\UMA\Core\Editor\Scripts\UMASlotPublisher.cs" />
     <Compile Include="Assets\UMA\Core\Editor\Scripts\DynamicExpressionLegacyAdapterInspector.cs" />
     <Compile Include="Assets\UMA\Core\Editor\Extensions\DynamicCharacterSystem\NativePopupShadow.cs" />
     <Compile Include="Assets\UMA\Core\Editor\Scripts\UMAClothingConformerEditor.cs" />
@@ -190,8 +190,8 @@
     <Compile Include="Assets\UMA\Core\Editor\Scripts\UMAGeneratorBuiltinEditor.cs" />
     <Compile Include="Assets\UMA\Core\Editor\Scripts\UmaRaceUpdaterWindow.cs" />
     <Compile Include="Assets\UMA\Core\Editor\Scripts\AssetIndexUtilities.cs" />
-    <Compile Include="Assets\UMA\Core\Editor\Scripts\UMAEditorUtilities.cs" />
     <Compile Include="Assets\UMA\Core\Editor\Scripts\DNARangeInspector.cs" />
+    <Compile Include="Assets\UMA\Core\Editor\Scripts\UMAEditorUtilities.cs" />
     <Compile Include="Assets\UMA\Core\Editor\Scripts\DNAEditor.cs" />
     <Compile Include="Assets\UMA\Core\Editor\Scripts\UMARecipeSlotAdder.cs" />
     <Compile Include="Assets\UMA\Core\Editor\Scripts\UMABlendShapeTransferRefinement.cs" />
@@ -310,8 +310,8 @@
     <Compile Include="Assets\UMA\Core\Editor\Scripts\ReleaseValidation\UMAReleaseValidationReport.cs" />
     <Compile Include="Assets\UMA\Core\Editor\Scripts\UMABonePoseEditorContext.cs" />
     <Compile Include="Assets\UMA\Core\Editor\StageUtils\VertexEditorStage.TouchupBuddies.cs" />
-    <Compile Include="Assets\UMA\Core\Editor\Scripts\DynamicExpressionPlayerInspector.cs" />
     <Compile Include="Assets\UMA\Core\Editor\Scripts\TextureCombiner.cs" />
+    <Compile Include="Assets\UMA\Core\Editor\Scripts\DynamicExpressionPlayerInspector.cs" />
     <Compile Include="Assets\UMA\Core\Editor\Scripts\ColorSchemeAssetInspector.cs" />
     <Compile Include="Assets\UMA\Core\Editor\SaveCharactersPrefab.cs" />
     <Compile Include="Assets\UMA\Core\Editor\Scripts\DNACollectionInspector.cs" />
@@ -363,9 +363,9 @@
     <Compile Include="Assets\UMA\Core\Editor\Scripts\UMAWelcomeScenesEditor.cs" />
     <Compile Include="Assets\UMA\Core\Editor\Scripts\Wrinkles\UMAWrinkleSourceMaps.cs" />
     <Compile Include="Assets\UMA\Core\Editor\Extensions\DynamicCharacterSystem\DCARendererManagerEditor.cs" />
+    <Compile Include="Assets\UMA\Core\Editor\Scripts\Editors\SlotMasterEditor.cs" />
     <Compile Include="Assets\UMA\Core\Editor\Extensions\DynamicCharacterSystem\pWardrobeRecipeEditor.cs" />
     <Compile Include="Assets\UMA\Core\Editor\Scripts\UMAExpressionSetConverter.cs" />
-    <Compile Include="Assets\UMA\Core\Editor\Scripts\Editors\SlotMasterEditor.cs" />
     <Compile Include="Assets\UMA\Core\Editor\Scripts\Wrinkles\UMAExpressionWrinklesEditor.cs" />
     <Compile Include="Assets\UMA\Core\Editor\Scripts\DNAEvaluationGraphPropertyDrawer.cs" />
     <Compile Include="Assets\UMA\Core\Editor\Scripts\UMAAnimationTargetRenamer.cs" />
@@ -376,8 +376,8 @@
     <Compile Include="Assets\UMA\Core\Editor\Scripts\Editors\DNAMasterEditor.cs" />
     <Compile Include="Assets\UMA\Core\Editor\Scripts\UmaExamineOverlaysWindow.cs" />
     <Compile Include="Assets\UMA\Core\Editor\StageUtils\VertexEditorWorkflow.cs" />
-    <Compile Include="Assets\UMA\Core\Editor\Scripts\UMAShaderPackageWindow.cs" />
     <Compile Include="Assets\UMA\Core\Editor\Scripts\UmaSlotBuilderWindow.cs" />
+    <Compile Include="Assets\UMA\Core\Editor\Scripts\UMAShaderPackageWindow.cs" />
     <Compile Include="Assets\UMA\Core\Editor\Scripts\UMAToolbarOverlay.cs" />
     <Compile Include="Assets\UMA\Core\Editor\Scripts\Weighting\UMAWeightPoses.cs" />
     <Compile Include="Assets\UMA\Core\Editor\Scripts\DynamicDNAPluginMasterWeightDrawer.cs" />
@@ -415,8 +415,8 @@
     <Compile Include="Assets\UMA\Core\Editor\Extensions\DynamicCharacterSystem\SkeletonModifierPropertyDrawer.cs" />
     <Compile Include="Assets\UMA\Core\Editor\Scripts\UmaConsolidateTexturesWindow.cs" />
     <Compile Include="Assets\UMA\Core\Editor\Scripts\UmaAddSlotToRecipesWindow.cs" />
-    <Compile Include="Assets\UMA\Core\Editor\Scripts\UMAInspectorView.cs" />
     <Compile Include="Assets\UMA\Core\Editor\Scripts\PositionedPrefabRootUtility.cs" />
+    <Compile Include="Assets\UMA\Core\Editor\Scripts\UMAInspectorView.cs" />
     <Compile Include="Assets\UMA\Core\Editor\Scripts\RecipeBuilder\UMARecipeBuilderWindow.cs" />
     <Compile Include="Assets\UMA\Core\Editor\StageUtils\VertexEditorLeaveDialog.cs" />
     <Compile Include="Assets\UMA\Core\Editor\Extensions\DynamicCharacterSystem\DynamicCharacterAvatarEditor.WardrobeStandardView.cs" />

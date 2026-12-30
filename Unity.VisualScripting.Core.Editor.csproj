@@ -267,8 +267,8 @@
     <Compile Include="Library\PackageCache\com.unity.visualscripting@f7fc8a0b602c\Editor\VisualScripting.Core\Context\GraphClipboard.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualscripting@f7fc8a0b602c\Editor\VisualScripting.Core\Windows\AboutWindow\AboutPluginsPage.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualscripting@f7fc8a0b602c\Editor\VisualScripting.Core\Utilities\MD4.cs" />
-    <Compile Include="Library\PackageCache\com.unity.visualscripting@f7fc8a0b602c\Editor\VisualScripting.Core\Dependencies\ReorderableList\Internal\SerializedPropertyUtility.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualscripting@f7fc8a0b602c\Editor\VisualScripting.Core\Plugin\Changelogs\LegacyLudiqGraphs\Changelog_1_4_6.cs" />
+    <Compile Include="Library\PackageCache\com.unity.visualscripting@f7fc8a0b602c\Editor\VisualScripting.Core\Dependencies\ReorderableList\Internal\SerializedPropertyUtility.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualscripting@f7fc8a0b602c\Editor\VisualScripting.Core\Reflection\EnumOptionTree.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualscripting@f7fc8a0b602c\Editor\VisualScripting.Core\Windows\BackupWindow\BackupPage.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualscripting@f7fc8a0b602c\Editor\VisualScripting.Core\Platforms\MethodBaseStubWriter.cs" />

@@ -116,8 +116,8 @@
     <Compile Include="Assets\UMA\OverlayPainter\Editor\SpriteMaterialThumbnails.cs" />
     <Compile Include="Assets\UMA\OverlayPainter\Editor\TexturePaintPoseDialog.cs" />
     <Compile Include="Assets\UMA\OverlayPainter\Editor\TexturePaintOriginalOverlayEditing.cs" />
-    <Compile Include="Assets\UMA\OverlayPainter\Editor\TexturePaintSpriteMaterialDrop.cs" />
     <Compile Include="Assets\UMA\OverlayPainter\Editor\TexturePaintLightweightHistory.cs" />
+    <Compile Include="Assets\UMA\OverlayPainter\Editor\TexturePaintSpriteMaterialDrop.cs" />
     <Compile Include="Assets\UMA\OverlayPainter\Editor\MaskEditor.cs" />
     <Compile Include="Assets\UMA\OverlayPainter\Editor\TexturePaintScriptedSessions.cs" />
     <Compile Include="Assets\UMA\OverlayPainter\Editor\SpriteGridOptionsWindow.cs" />

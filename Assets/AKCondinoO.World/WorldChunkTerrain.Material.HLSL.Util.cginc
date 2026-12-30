@@ -1,14 +1,6 @@
 ﻿#include"WorldChunkTerrain.Material.HLSL.Output.cginc"
 float3 DoBinormal(float3 normal,float3 tangent,float binormalSign){
- return cross(normal,tangent.xyz)*(binormalSign*unity_WorldTransformParams.w);
-}
-void ComputeVertexLightColor(inout InterpolatorsVertex i){
- i.vertexLightColor=Shade4PointLights(
-  unity_4LightPosX0,unity_4LightPosY0,unity_4LightPosZ0,
-  unity_LightColor[0].rgb,unity_LightColor[1].rgb,
-  unity_LightColor[2].rgb,unity_LightColor[3].rgb,
-  unity_4LightAtten0,i.worldPos.xyz,i.normal
- );
+ return cross(normal,tangent.xyz)*(binormalSign*GetOddNegativeScale());
 }
 void InitializeFragmentNormal(inout Interpolators i){
  i.normal=normalize(i.normal);
@@ -16,7 +8,7 @@ void InitializeFragmentNormal(inout Interpolators i){
 struct TriplanarUV{
  float2 x,y,z;
 };
-TriplanarUV GetTriplanarUV(SurfaceParameters parameters){
+TriplanarUV GetTriplanarUV(TerrainSurfaceParameters parameters){
  TriplanarUV triUV;
  float3 p=parameters.position*_scale;
  triUV.x=p.zy;
@@ -29,7 +21,7 @@ TriplanarUV GetTriplanarUV(SurfaceParameters parameters){
  triUV.z.x+=0.5;
  return triUV;
 }
-float3 GetTriplanarWeights(SurfaceParameters parameters,float heightX,float heightY,float heightZ){
+float3 GetTriplanarWeights(TerrainSurfaceParameters parameters,float heightX,float heightY,float heightZ){
  float3 triW=abs(parameters.normal);
  triW=saturate(triW-.5);
  triW*=lerp(1,float3(heightX,heightY,heightZ),.5);

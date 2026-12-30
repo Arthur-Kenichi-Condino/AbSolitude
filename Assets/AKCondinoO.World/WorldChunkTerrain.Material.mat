@@ -158,13 +158,14 @@ Material:
     - _UVSec: 0
     - _ZWrite: 1
     - _columns: 3
+    - _cutoff: 0
     - _fadeEndDis: 104
     - _fadeStartDis: 72
     - _fogEndDis: 96
     - _fogIntensity: 1
     - _fogStartDis: 88
     - _height: 0.02
-    - _heightDistortion: 0.03
+    - _heightDistortion: -0.05
     - _rows: 3
     - _scale: 0.32
     - _sharpness: 1.25

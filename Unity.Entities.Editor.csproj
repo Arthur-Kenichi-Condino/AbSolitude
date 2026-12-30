@@ -162,8 +162,8 @@
     <Compile Include="Library\PackageCache\com.unity.entities@86ae6ab35af8\Unity.Entities.Editor\Utilities\WorldDisplayNameCache.cs" />
     <Compile Include="Library\PackageCache\com.unity.entities@86ae6ab35af8\Unity.Entities.Editor\SystemSchedule\PlayerLoop\WorldProxyManager.cs" />
     <Compile Include="Library\PackageCache\com.unity.entities@86ae6ab35af8\Unity.Entities.Editor\Hierarchy\Utility\EntityNameStorageLowerInvariant.cs" />
-    <Compile Include="Library\PackageCache\com.unity.entities@86ae6ab35af8\Unity.Entities.Editor\Baking\EntityBakingData.cs" />
     <Compile Include="Library\PackageCache\com.unity.entities@86ae6ab35af8\Unity.Entities.Editor\Utilities\EditorIcons.cs" />
+    <Compile Include="Library\PackageCache\com.unity.entities@86ae6ab35af8\Unity.Entities.Editor\Baking\EntityBakingData.cs" />
     <Compile Include="Library\PackageCache\com.unity.entities@86ae6ab35af8\Unity.Entities.Editor\SystemSchedule\Utilities\SystemDependencyUtilities.cs" />
     <Compile Include="Library\PackageCache\com.unity.entities@86ae6ab35af8\Unity.Entities.Editor\LiveProperties\BindingRegistryLiveProperties.cs" />
     <Compile Include="Library\PackageCache\com.unity.entities@86ae6ab35af8\Unity.Entities.Editor\Hierarchy\Controls\HierarchyContextMenu.cs" />

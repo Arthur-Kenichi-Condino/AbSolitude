@@ -271,8 +271,8 @@
     <Compile Include="Library\PackageCache\com.unity.inputsystem@4c49d908688c\InputSystem\Editor\UITKAssetEditor\Views\Selectors.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@4c49d908688c\InputSystem\Runtime\Controls\QuaternionControl.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@4c49d908688c\InputSystem\Runtime\Plugins\Steam\SteamSupport.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@4c49d908688c\InputSystem\Runtime\Devices\Commands\EnableDeviceCommand.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@4c49d908688c\InputSystem\Runtime\Devices\Commands\DisableDeviceCommand.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@4c49d908688c\InputSystem\Runtime\Devices\Commands\EnableDeviceCommand.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@4c49d908688c\InputSystem\Runtime\Utilities\Observables\SelectObservable.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@4c49d908688c\InputSystem\Runtime\Utilities\MiscHelpers.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@4c49d908688c\InputSystem\Runtime\Plugins\UI\TrackedDeviceRaycaster.cs" />

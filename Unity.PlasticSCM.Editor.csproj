@@ -222,8 +222,8 @@
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\CodeEditor\Document\IDocument.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\Views\BranchExplorer\BranchExplorerView.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\Settings\ShelveAndSwitchSettings.cs" />
-    <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\Views\Branch\Dialogs\ExistingMergeRequestPanel.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\AssetsUtils\Processor\UVCSAssetModificationProcessor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\Views\Branch\Dialogs\ExistingMergeRequestPanel.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\CodeEditor\Rendering\VisualLineConstructionStartEventArgs.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\UI\UndoRedo\UndoRedoTextField.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\UI\Errors\ErrorListViewItem.cs" />
@@ -506,8 +506,8 @@
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\UI\UnityInternals\UnityEditor\Menu.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\CodeEditor\Document\TextDocumentWeakEventManager.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\Diff\Image\Views\IImageDiffView.cs" />
-    <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\UVCSToolbar\UVCSToolbarButtonData.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\CodeEditor\Rendering\BackgroundGeometryBuilder.cs" />
+    <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\UVCSToolbar\UVCSToolbarButtonData.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\Inspector\Properties\PropertiesViewer.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\AssetOverlays\Cache\LockStatusCache.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\CodeEditor\Rendering\ITextRunConstructionContext.cs" />
@@ -627,8 +627,8 @@
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\AssetMenu\HierarchyViewAssetMenu.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\UI\DialogWithCheckBox_Legacy.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\UVCSNotification.cs" />
-    <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\CodeEditor\Editing\RectangleSelection.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\UI\UIElements\DataGrid\PlasticTableCellBuilder.cs" />
+    <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\CodeEditor\Editing\RectangleSelection.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\AppDomainHandler.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\Settings\PendingChangesSettings.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\Views\BranchExplorer\Drawing\Shapes\Connections\BezierCurveExtensions.cs" />
@@ -702,8 +702,8 @@
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\Diff\Text\ActionBarsHandler.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\UI\EditorVersion.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\UI\UIElements\DataGrid\PlasticTableHeader.cs" />
-    <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\UVCSToolbarButtonIsShownPreference.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\Views\QueryViews\QueryViewTableDefinition.cs" />
+    <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\UVCSToolbarButtonIsShownPreference.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\Views\Merge\Developer\UnityMergeTree.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\CodeEditor\Rendering\VisualLineElement.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\CloudDrive\Workspaces\DirectoryContent\DrawExpandedTreeNode.cs" />
@@ -908,8 +908,8 @@
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\Views\ShelvePendingChangesDialog.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\Views\BranchExplorer\Menu\LinkMenu.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\Views\Attributes\AttributePanel.cs" />
-    <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\LaunchPackageManager.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\UI\ISavePanels.cs" />
+    <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\LaunchPackageManager.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\UI\GetPlasticShortcut.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\Views\Merge\Developer\DirectoryConflicts\MergeViewDirectoryConflictMenu.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\Diff\Text\ContributorsHeaderPanel.cs" />
@@ -985,9 +985,9 @@
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\Views\Properties\CommentTextArea.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\Views\Labels\LabelsTab.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\Diff\Asset\Common\SearchMatcher.cs" />
-    <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\UI\FindEditorWindow.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\Views\BranchExplorer\Menu\BranchExplorerViewBranchMenuOperations.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\Views\Changesets\ChangesetsViewMenu.cs" />
+    <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\UI\FindEditorWindow.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\CodeEditor\Editing\NoReadOnlySections.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\AssetsUtils\RefreshAsset.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Editor\Diff\Asset\Diff\DiffRow.cs" />

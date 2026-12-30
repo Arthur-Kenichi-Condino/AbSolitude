@@ -1,31 +1,29 @@
 ﻿#pragma require 2darray
-#include"UnityPBSLighting.cginc"
-#include"AutoLight.cginc"
-#if defined(FOG_LINEAR)||defined(FOG_EXP)||defined(FOG_EXP2)
- #if!defined(FOG_DISTANCE)
-  #define FOG_DEPTH 1
- #endif
- #define FOG_ON 1
-#endif
+#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+#include "Packages/com.unity.render-pipelines.core/ShaderLibrary/ParallaxMapping.hlsl"
 UNITY_INSTANCING_BUFFER_START(InstanceProperties)
  UNITY_DEFINE_INSTANCED_PROP(float4,_Color)
 UNITY_INSTANCING_BUFFER_END  (InstanceProperties)
 float _columns;
 float _rows;
-UNITY_DECLARE_TEX2DARRAY(_albedos);
-UNITY_DECLARE_TEX2DARRAY(_bumps);
-UNITY_DECLARE_TEX2DARRAY(_heights);
+TEXTURE2D_ARRAY(_albedos);
+SAMPLER(sampler_albedos);
+TEXTURE2D_ARRAY(_bumps);
+SAMPLER(sampler_bumps);
+TEXTURE2D_ARRAY(_heights);
+SAMPLER(sampler_heights);
 float _heightDistortion;
 float _scale;
 float _sharpness;
 float _fadeStartDis;
 float _fadeEndDis;
-float _Cutoff;
+float _cutoff;
 struct VertexData{
  UNITY_VERTEX_INPUT_INSTANCE_ID
  float4 vertex:POSITION;
  float3 normal:NORMAL;
- fixed4 color:COLOR;
+ half4 color:COLOR;
  float4 texCoord0:TEXCOORD0;
  float4 texCoord1:TEXCOORD1;
  float4 texCoord2:TEXCOORD2;
@@ -39,14 +37,15 @@ struct VertexData{
 struct InterpolatorsVertex{
  UNITY_VERTEX_INPUT_INSTANCE_ID
  float4 pos:SV_POSITION;
+ float fogFactor:TEXCOORD20;
  float4 worldPos:TEXCOORD0;
  float3 normal:TEXCOORD1;
  float4 tangent:TEXCOORD2;
  float3 binormal:TEXCOORD3;
- UNITY_SHADOW_COORDS(4)
+ float4 shadowCoord:TEXCOORD4;
  float3 vertexLightColor:TEXCOORD5;
  float3 tangentViewDir:TEXCOORD6;
- fixed4 color:TEXCOORD7;
+ half4 color:TEXCOORD7;
  float4 uv0:TEXCOORD8;
  float4 uv1:TEXCOORD9;
  float4 uv2:TEXCOORD10;
@@ -62,15 +61,16 @@ struct InterpolatorsVertex{
 };
 struct Interpolators{
  UNITY_VERTEX_INPUT_INSTANCE_ID
- UNITY_VPOS_TYPE vpos:VPOS;
+ float4 pos:SV_POSITION;
+ float fogFactor:TEXCOORD20;
  float4 worldPos:TEXCOORD0;
  float3 normal:TEXCOORD1;
  float4 tangent:TEXCOORD2;
  float3 binormal:TEXCOORD3;
- UNITY_SHADOW_COORDS(4)
+ float4 shadowCoord:TEXCOORD4;
  float3 vertexLightColor:TEXCOORD5;
  float3 tangentViewDir:TEXCOORD6;
- fixed4 color:TEXCOORD7;
+ half4 color:TEXCOORD7;
  float4 uv0:TEXCOORD8;
  float4 uv1:TEXCOORD9;
  float4 uv2:TEXCOORD10;

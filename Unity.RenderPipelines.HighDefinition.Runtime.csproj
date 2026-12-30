@@ -267,8 +267,8 @@
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@cbe6b0973542\Runtime\RenderPipeline\HDRenderPipeline.VolumetricCloud.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@cbe6b0973542\Runtime\PostProcessing\Components\WhiteBalance.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@cbe6b0973542\Runtime\RenderPipeline\Settings\FrameSettings.Migration.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@cbe6b0973542\Runtime\Lighting\VolumetricClouds\HDRenderPipeline.VolumetricClouds.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@cbe6b0973542\Runtime\Core\Textures\Texture2DAtlasDynamic.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@cbe6b0973542\Runtime\Lighting\VolumetricClouds\HDRenderPipeline.VolumetricClouds.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@cbe6b0973542\Runtime\Core\Utilities\GeometryUtils.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@cbe6b0973542\Runtime\Lighting\Shadow\HDRenderPipeline.ScreenSpaceShadowsPunctual.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@cbe6b0973542\Runtime\Water\Timeline\WaterSurfaceBehaviour.cs" />
@@ -452,8 +452,8 @@
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@cbe6b0973542\Runtime\RenderPipeline\LineRendering\Core\LineRendering.ShaderIDs.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@cbe6b0973542\Runtime\Debug\LightingDebug.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@cbe6b0973542\Runtime\Water\HDRenderPipeline.WaterSystem.SimulationCPU.Utilities.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@cbe6b0973542\Runtime\Lighting\Reflection\HDProbeSystem.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@cbe6b0973542\Runtime\Material\LTCAreaLight\Generated\LtcData.BRDF_Charlie.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@cbe6b0973542\Runtime\Lighting\Reflection\HDProbeSystem.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@cbe6b0973542\Runtime\RenderPipeline\Raytracing\RecursiveRendering.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@cbe6b0973542\Runtime\Settings\SpecularFadeSettings.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@cbe6b0973542\Runtime\Lighting\VolumetricClouds\HDRenderPipeline.VolumetricCloudsMap.cs" />

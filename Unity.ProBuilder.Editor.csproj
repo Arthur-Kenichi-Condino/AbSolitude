@@ -116,8 +116,8 @@
     <Compile Include="Library\PackageCache\com.unity.probuilder@7ffe746297d0\Editor\MenuActions\Export\ExportStlAscii.cs" />
     <Compile Include="Library\PackageCache\com.unity.probuilder@7ffe746297d0\Editor\EditorCore\FileUtility.cs" />
     <Compile Include="Library\PackageCache\com.unity.probuilder@7ffe746297d0\Editor\MenuActions\Geometry\DeleteFaces.cs" />
-    <Compile Include="Library\PackageCache\com.unity.probuilder@7ffe746297d0\Editor\EditorCore\VertexOnFaceEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.probuilder@7ffe746297d0\Editor\MenuActions\Interaction\ToggleXRay.cs" />
+    <Compile Include="Library\PackageCache\com.unity.probuilder@7ffe746297d0\Editor\EditorCore\VertexOnFaceEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.probuilder@7ffe746297d0\Editor\Overlays\SelectionSettingsButtons.cs" />
     <Compile Include="Library\PackageCache\com.unity.probuilder@7ffe746297d0\Editor\EditorCore\ToolbarGroup.cs" />
     <Compile Include="Library\PackageCache\com.unity.probuilder@7ffe746297d0\Editor\MenuActions\Geometry\SmartConnect.cs" />

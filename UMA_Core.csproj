@@ -145,8 +145,8 @@
     <Compile Include="Assets\UMA\Core\Timeline\UmaRace\UmaRaceClip.cs" />
     <Compile Include="Assets\UMA\Core\StandardAssets\UMA\Scripts\GeneratorQualityCharacterState.cs" />
     <Compile Include="Assets\UMA\Core\Scripts\SceneNote.cs" />
-    <Compile Include="Assets\UMA\Core\StandardAssets\UMA\Scripts\UMAHairControl.cs" />
     <Compile Include="Assets\UMA\Core\Scripts\Physics\SwayBone\SwayRootBone.cs" />
+    <Compile Include="Assets\UMA\Core\StandardAssets\UMA\Scripts\UMAHairControl.cs" />
     <Compile Include="Assets\UMA\Core\StandardAssets\UMA\Scripts\SlotDataAsset.cs" />
     <Compile Include="Assets\UMA\Core\StandardAssets\UMA\Scripts\GeneratorQualityConfiguration.cs" />
     <Compile Include="Assets\UMA\Core\Scripts\UMAImprovedSkeleton.cs" />
@@ -222,9 +222,9 @@
     <Compile Include="Assets\UMA\Core\Scripts\UMATextRecipe.cs" />
     <Compile Include="Assets\UMA\Core\StandardAssets\UMA\Scripts\DestroyDebugger.cs" />
     <Compile Include="Assets\UMA\Core\StandardAssets\UMA\Scripts\UMAResourceReuse.MeshRequests.cs" />
+    <Compile Include="Assets\UMA\Core\Scripts\DynamicExpressions\DynamicExpressionPlayer.Runtime.cs" />
     <Compile Include="Assets\UMA\Core\Timeline\UmaColor\UmaColorTrack.cs" />
     <Compile Include="Assets\UMA\Core\Scripts\UMABoneBakingMeshCombiner.cs" />
-    <Compile Include="Assets\UMA\Core\Scripts\DynamicExpressions\DynamicExpressionPlayer.Runtime.cs" />
     <Compile Include="Assets\UMA\Core\Scripts\NewDNA\DNAReverseInterpolation.cs" />
     <Compile Include="Assets\UMA\Core\StandardAssets\UMA\Scripts\ILODTuning.cs" />
     <Compile Include="Assets\UMA\Core\StandardAssets\UMA\Scripts\UMAAssetFieldVisible.cs" />
@@ -248,8 +248,8 @@
     <Compile Include="Assets\UMA\Core\Scripts\Burst\RecalculateNormalsJobified.cs" />
     <Compile Include="Assets\UMA\Core\StandardAssets\UMA\Scripts\UMADynamicExpressionPlayer.cs" />
     <Compile Include="Assets\UMA\Core\DynamicCharacterSystem\Scripts\UMAPreset.cs" />
-    <Compile Include="Assets\UMA\Core\StandardAssets\UMA\Scripts\UMAMultiStepMeshCombiner.cs" />
     <Compile Include="Assets\UMA\Core\Scripts\FPSCounter.cs" />
+    <Compile Include="Assets\UMA\Core\StandardAssets\UMA\Scripts\UMAMultiStepMeshCombiner.cs" />
     <Compile Include="Assets\UMA\Core\Physics\Editor\Jiggle\JiggleBreastEditor.cs" />
     <Compile Include="Assets\UMA\Core\StandardAssets\Extensions\UMAPhysics\ColliderDefinition.cs" />
     <Compile Include="Assets\UMA\Core\StandardAssets\UMA\Scripts\DnaConverterBehaviour.cs" />
@@ -289,8 +289,8 @@
     <Compile Include="Assets\UMA\Core\Scripts\NewDNA\DNAEffect.cs" />
     <Compile Include="Assets\UMA\Core\StandardAssets\UMA\Scripts\UMAResourceReuse.cs" />
     <Compile Include="Assets\UMA\Core\DynamicCharacterSystem\Scripts\UMADynamicCharacterAvatarRecipe.cs" />
-    <Compile Include="Assets\UMA\Core\Scripts\DNAEvaluationGraphPresetLibrary.cs" />
     <Compile Include="Assets\UMA\Core\Timeline\UmaRace\UmaRaceBehaviour.cs" />
+    <Compile Include="Assets\UMA\Core\Scripts\DNAEvaluationGraphPresetLibrary.cs" />
     <Compile Include="Assets\UMA\Core\StandardAssets\UMA\Scripts\UMAData.cs" />
     <Compile Include="Assets\UMA\Core\Scripts\AssetIndexCleaner.cs" />
     <Compile Include="Assets\UMA\Core\StandardAssets\UMA\Scripts\UMAMetaballMesher.cs" />

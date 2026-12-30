@@ -6,56 +6,52 @@
   _albedos("Albedos",2DArray)="white"{}
   _bumps  ("Bumps"  ,2DArray)="bump" {}
   _heights("Heights",2DArray)="white"{}
-  _heightDistortion("Height map distortion",Range(0,.125))=.05//  "distortion" level
+  _heightDistortion("Height map distortion",Range(-.05,.05))=.05//  "distortion" level
   _scale("Scale",float)=1  
   _sharpness("Triplanar blend sharpness",float)=1
   _fadeStartDis("Fade start distance",float)=32
   _fadeEndDis("Fade end distance",float)=40
-  _Cutoff("Alpha Cutoff",Range(0,1))=0.0
+  _cutoff("Alpha Cutoff",Range(0,1))=0.0
   [HideInInspector]_SrcBlend("_SrcBlend",Float)=1
   [HideInInspector]_DstBlend("_DstBlend",Float)=0
   [HideInInspector]_ZWrite("_ZWrite",Float)=1
  }
- CGINCLUDE
-  #define FOG_DISTANCE
- ENDCG
  SubShader{
+  Tags{"RenderPipeline"="UniversalPipeline" "RenderType"="Opaque"}
   Pass{
-   Tags{"LightMode"="ForwardBase"}
+   Tags{"LightMode"="UniversalForwardOnly"}
    Blend[_SrcBlend][_DstBlend]
    ZWrite[_ZWrite]
-   CGPROGRAM
+   HLSLPROGRAM
     #pragma target 5.0
-    #pragma multi_compile_fwdbase
+    #pragma multi_compile_instancing
     #pragma multi_compile_fog
-    #define FORWARD_BASE_PASS
+    #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
+    #pragma multi_compile_fragment _ _ADDITIONAL_LIGHTS
+    #pragma multi_compile_fragment _ _ADDITIONAL_LIGHT_SHADOWS
+    #pragma multi_compile_fragment _ _CLUSTER_LIGHT_LOOP
+    #pragma multi_compile_fragment _ _SHADOWS_SOFT _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH
+    #pragma multi_compile_fragment _ _REFLECTION_PROBE_BLENDING
+    #pragma multi_compile_fragment _ _REFLECTION_PROBE_BOX_PROJECTION
+    #pragma multi_compile_fragment _ _REFLECTION_PROBE_ATLAS
     #pragma vertex VertexToFragmentProgram
     #pragma fragment FragmentToColorProgram
     #include"WorldChunkTerrain.Material.HLSL.Lighting.cginc"
-   ENDCG
-  }
-  Pass{
-   Tags{"LightMode"="ForwardAdd"}
-   Blend[_SrcBlend]One
-   ZWrite Off
-   CGPROGRAM
-    #pragma target 5.0
-    #pragma multi_compile_fwdadd_fullshadows
-    #pragma multi_compile_fog
-    #pragma vertex VertexToFragmentProgram
-    #pragma fragment FragmentToColorProgram
-    #include"WorldChunkTerrain.Material.HLSL.Lighting.cginc"
-   ENDCG
+   ENDHLSL
   }
   Pass{
    Tags{"LightMode"="ShadowCaster"}
-   CGPROGRAM
+   ZWrite On
+   ZTest LEqual
+   ColorMask 0
+   HLSLPROGRAM
     #pragma target 5.0
-    #pragma multi_compile_shadowcaster
+    #pragma multi_compile_instancing
+    #pragma multi_compile_vertex _ _CASTING_PUNCTUAL_LIGHT_SHADOW
     #pragma vertex ShadowVertexToFragmentProgram
     #pragma fragment ShadowFragmentToColorProgram
     #include"WorldChunkTerrain.Material.HLSL.Shadows.cginc"
-   ENDCG
+   ENDHLSL
   }
  }
  CustomEditor"WorldChunkTerrainShaderGUI"

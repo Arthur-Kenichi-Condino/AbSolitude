@@ -432,8 +432,8 @@
     <Compile Include="Library\PackageCache\com.unity.visualeffectgraph@9ad90ce137f4\Editor\Models\Blocks\Implementations\Spawn\VFXSpawnerSetAttribute.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualeffectgraph@9ad90ce137f4\Editor\Models\Contexts\VFXAbstractParticleOutput.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualeffectgraph@9ad90ce137f4\Editor\Models\Operators\Implementations\Multiply.cs" />
-    <Compile Include="Library\PackageCache\com.unity.visualeffectgraph@9ad90ce137f4\Editor\Models\Blocks\Implementations\Forces\ForceHelper.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualeffectgraph@9ad90ce137f4\Editor\Models\Operators\Implementations\RGBtoHSV.cs" />
+    <Compile Include="Library\PackageCache\com.unity.visualeffectgraph@9ad90ce137f4\Editor\Models\Blocks\Implementations\Forces\ForceHelper.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualeffectgraph@9ad90ce137f4\Editor\Models\Blocks\Implementations\Update\BackupOldPosition.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualeffectgraph@9ad90ce137f4\Editor\Types\VFXPropertyAttribute.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualeffectgraph@9ad90ce137f4\Editor\GraphView\Elements\Controllers\VFXBlockController.cs" />

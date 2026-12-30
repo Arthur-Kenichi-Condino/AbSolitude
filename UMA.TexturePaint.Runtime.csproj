@@ -77,8 +77,8 @@
     <Compile Include="Assets\UMA\OverlayPainter\Runtime\TexturePaintPathGenerators.cs" />
     <Compile Include="Assets\UMA\OverlayPainter\Runtime\TexturePaintVDMBrush.cs" />
     <Compile Include="Assets\UMA\OverlayPainter\Runtime\TexturePaintProjectionRenderer.cs" />
-    <Compile Include="Assets\UMA\OverlayPainter\Runtime\TexturePaintRegionProfile.cs" />
     <Compile Include="Assets\UMA\OverlayPainter\Runtime\TexturePaintPathTextMask.cs" />
+    <Compile Include="Assets\UMA\OverlayPainter\Runtime\TexturePaintRegionProfile.cs" />
     <Compile Include="Assets\UMA\OverlayPainter\Runtime\TexturePaintStageController.cs" />
     <Compile Include="Assets\UMA\OverlayPainter\Runtime\TexturePaintMaskCompositor.cs" />
     <Compile Include="Assets\UMA\OverlayPainter\Runtime\TexturePaintPathGeneratorContext.cs" />

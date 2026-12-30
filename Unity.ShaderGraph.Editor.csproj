@@ -98,8 +98,8 @@
     <Compile Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\ShaderGraphDataExtension.cs" />
     <Compile Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\ProviderSystem\Model\Header\HeaderUtils.cs" />
     <Compile Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\Data\Nodes\CodeFunctionNode.cs" />
-    <Compile Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\Drawing\Controls\ObjectControl.cs" />
     <Compile Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\Data\Interfaces\Graph\SlotReference.cs" />
+    <Compile Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\Drawing\Controls\ObjectControl.cs" />
     <Compile Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\Data\Nodes\Input\UI\ElementTintNode.cs" />
     <Compile Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\Generation\Processors\ShaderGeneratorNames.cs" />
     <Compile Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\Drawing\Views\FloatField.cs" />
@@ -345,8 +345,8 @@
     <Compile Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\Drawing\Views\MaterialGraphView.cs" />
     <Compile Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\Data\Nodes\Input\Lighting\BakedGINode.cs" />
     <Compile Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\Generation\Processors\Generator.cs" />
-    <Compile Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\Data\Nodes\Input\Texture\SampleRawCubemapNode.cs" />
     <Compile Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\Drawing\Controls\ToggleControl.cs" />
+    <Compile Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\Data\Nodes\Input\Texture\SampleRawCubemapNode.cs" />
     <Compile Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\Data\Nodes\Artistic\Normal\NormalFromHeightNode.cs" />
     <Compile Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\Data\Graphs\GraphData.cs" />
     <Compile Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\Data\Nodes\Input\Basic\Vector1Node.cs" />
@@ -399,8 +399,8 @@
     <Compile Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\Data\Nodes\Input\Texture\SampleTexture2DArrayNode.cs" />
     <Compile Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\Drawing\Inspector\PropertyDrawers\IShaderPropertyDrawer.cs" />
     <Compile Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\Data\Nodes\Artistic\Utility\ColorspaceConversion.cs" />
-    <Compile Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\Data\Nodes\TitleAttribute.cs" />
     <Compile Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\Drawing\Inspector\PropertyDrawers\TriplanarNodePropertyDrawer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\Data\Nodes\TitleAttribute.cs" />
     <Compile Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\Data\Nodes\Math\Vector\FresnelEffectNode.cs" />
     <Compile Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\Drawing\Interfaces\IRectInterface.cs" />
     <Compile Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\Data\Interfaces\IMayRequireTangent.cs" />
@@ -589,8 +589,8 @@
     <Compile Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\Drawing\Colors\UserColors.cs" />
     <Compile Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\Generation\Targets\Fullscreen\FullscreenData.cs" />
     <Compile Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\Generation\Targets\Canvas\Templates\CanvasShaderGUI.cs" />
-    <Compile Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\Drawing\MaterialGraphPreviewGenerator.cs" />
     <Compile Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\Data\Graphs\SpaceMaterialSlot.cs" />
+    <Compile Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\Drawing\MaterialGraphPreviewGenerator.cs" />
     <Compile Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\Drawing\Views\ContextView.cs" />
     <Compile Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\Drawing\Inspector\PropertyDrawers\MatrixPropertyDrawer.cs" />
     <Compile Include="Library\PackageCache\com.unity.shadergraph@1d84b66c6adc\Editor\Data\Graphs\Vector4MaterialSlot.cs" />

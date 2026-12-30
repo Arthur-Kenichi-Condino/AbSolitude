@@ -60,8 +60,8 @@
     <Compile Include="Assets\UMA\Editor\PackageSupport\UMAPluginPackageFiles.cs" />
     <Compile Include="Assets\UMA\Editor\PackageSupport\UMAContentPackageInstaller.cs" />
     <Compile Include="Assets\UMA\Editor\PackageSupport\UMAPluginPackageRemoval.cs" />
-    <Compile Include="Assets\UMA\Editor\PackageSupport\UMAPluginPackageDownload.cs" />
     <Compile Include="Assets\UMA\Editor\PackageSupport\UMAEditorKeepTicking.cs" />
+    <Compile Include="Assets\UMA\Editor\PackageSupport\UMAPluginPackageDownload.cs" />
     <Compile Include="Assets\UMA\Editor\PackageSupport\UMASrpPackageSource.cs" />
     <Compile Include="Assets\UMA\Editor\PackageSupport\UMAContentPackageArchiveValidator.cs" />
     <Compile Include="Assets\UMA\Editor\PackageSupport\UMASrpPackageBuilder.cs" />

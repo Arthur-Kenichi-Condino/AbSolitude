@@ -1,17 +1,17 @@
 ﻿#include"WorldChunkTerrain.Material.HLSL.Util.cginc"
 InterpolatorsVertex VertexToFragmentProgram(VertexData v){
- InterpolatorsVertex i;
- UNITY_INITIALIZE_OUTPUT(InterpolatorsVertex,i);
+ InterpolatorsVertex i=(InterpolatorsVertex)0;
  UNITY_SETUP_INSTANCE_ID(v);
  UNITY_TRANSFER_INSTANCE_ID(v,i);
- i.pos=UnityObjectToClipPos(v.vertex);
- i.worldPos.xyz=mul(unity_ObjectToWorld,v.vertex);
+ VertexPositionInputs positionInputs=GetVertexPositionInputs(v.vertex.xyz);
+ i.pos=positionInputs.positionCS;
+ i.fogFactor=ComputeFogFactor(i.pos.z);
+ i.shadowCoord=GetShadowCoord(positionInputs,false);
+ i.worldPos.xyz=mul(unity_ObjectToWorld,v.vertex).xyz;
  i.worldPos.w=i.pos.z;
- i.normal=UnityObjectToWorldNormal(v.normal);
- i.tangent=float4(UnityObjectToWorldDir(v.tangent.xyz),v.tangent.w);
+ i.normal=TransformObjectToWorldNormal(v.normal);
+ i.tangent=float4(TransformObjectToWorldDir(v.tangent.xyz),v.tangent.w);
  i.binormal=DoBinormal(i.normal,i.tangent.xyz,v.tangent.w);
- UNITY_TRANSFER_SHADOW(i,float2(0,0));
- ComputeVertexLightColor(i);
  i.color=v.color;
  i.uv0=v.texCoord0;
  i.uv1=v.texCoord1;
@@ -25,127 +25,7 @@ InterpolatorsVertex VertexToFragmentProgram(VertexData v){
  i.tSpace0=float4(i.tangent.x,i.binormal.x,i.normal.x,i.worldPos.x);
  i.tSpace1=float4(i.tangent.y,i.binormal.y,i.normal.y,i.worldPos.y);
  i.tSpace2=float4(i.tangent.z,i.binormal.z,i.normal.z,i.worldPos.z);
- float3x3 objectToTangent=float3x3(
-  v.tangent.xyz,
-  cross(v.normal,v.tangent.xyz)*v.tangent.w,
-  v.normal
- );
- i.tangentViewDir=mul(objectToTangent,ObjSpaceViewDir(v.vertex));
  return i;
-}
-float FadeShadows(Interpolators i,float attenuation){
- return attenuation;
-}
-UnityLight CreateLight(Interpolators i){
- UnityLight light;
- #if defined(POINT)||defined(POINT_COOKIE)||defined(SPOT)
-  light.dir=normalize(_WorldSpaceLightPos0.xyz-i.worldPos.xyz);
- #else
-  light.dir=_WorldSpaceLightPos0.xyz;
- #endif
- UNITY_LIGHT_ATTENUATION(attenuation,i,i.worldPos.xyz);
- attenuation=FadeShadows(i,attenuation);
- light.color=_LightColor0.rgb*attenuation;
- return light;
-}
-float3 BoxProjection(
- float3 direction,
- float3 position,
- float4 cubemapPosition,
- float3 boxMin,
- float3 boxMax
-){
- #if UNITY_SPECCUBE_BOX_PROJECTION
-  UNITY_BRANCH
-  if(cubemapPosition.w>0){
-   float3 factors=((direction>0?boxMax:boxMin)-position)/direction;
-   float scalar=min(min(factors.x,factors.y),factors.z);
-   direction=direction*scalar+(position-cubemapPosition);
-  }
- #endif
- return direction;
-}
-UnityIndirect CreateIndirectLight(Interpolators i,float3 viewDir,SurfaceData surface){
- UnityIndirect indirectLight;
- indirectLight.diffuse=0;
- indirectLight.specular=0;
- #if defined(VERTEXLIGHT_ON)
-  indirectLight.diffuse=i.vertexLightColor;
- #endif
- #if defined(FORWARD_BASE_PASS)
-  #if UNITY_LIGHT_PROBE_PROXY_VOLUME
-   if(unity_ProbeVolumeParams.x==1){
-    indirectLight.diffuse=SHEvalLinearL0L1_SampleProbeVolume(
-     float4(i.normal,1),i.worldPos
-    );
-    indirectLight.diffuse=max(0,indirectLight.diffuse);
-    #if defined(UNITY_COLORSPACE_GAMMA)
-     indirectLight.diffuse=LinearToGammaSpace(indirectLight.diffuse);
-    #endif
-   }else{
-    indirectLight.diffuse+=max(0,ShadeSH9(float4(i.normal,1)));
-   }
-  #else
-   indirectLight.diffuse+=max(0,ShadeSH9(float4(i.normal,1)));
-  #endif
-  float3 reflectionDir=reflect(-viewDir,i.normal);
-  Unity_GlossyEnvironmentData envData;
-  envData.roughness=1-surface.smoothness;
-  envData.reflUVW=BoxProjection(
-   reflectionDir,
-   i.worldPos.xyz,
-   unity_SpecCube0_ProbePosition,
-   unity_SpecCube0_BoxMin,
-   unity_SpecCube0_BoxMax
-  );
-  float3 probe0=Unity_GlossyEnvironment(
-   UNITY_PASS_TEXCUBE(unity_SpecCube0),
-   unity_SpecCube0_HDR,
-   envData
-  );
-  envData.reflUVW=BoxProjection(
-   reflectionDir,
-   i.worldPos.xyz,
-   unity_SpecCube1_ProbePosition,
-   unity_SpecCube1_BoxMin,
-   unity_SpecCube1_BoxMax
-  );
-  #if UNITY_SPECCUBE_BLENDING
-   float interpolator=unity_SpecCube0_BoxMin.w;
-   UNITY_BRANCH
-   if(interpolator<0.99999){
-    float3 probe1=Unity_GlossyEnvironment(
-     UNITY_PASS_TEXCUBE_SAMPLER(unity_SpecCube1,unity_SpecCube0),
-     unity_SpecCube0_HDR,
-     envData
-    );
-    indirectLight.specular=lerp(probe1,probe0,interpolator);
-   }else{
-    indirectLight.specular=probe0;
-   }
-  #else
-   indirectLight.specular=probe0;
-  #endif
-  float occlusion=surface.occlusion;
-  indirectLight.diffuse*=occlusion;
-  indirectLight.specular*=occlusion;
- #endif
- return indirectLight;
-}
-float4 ApplyFog(float4 color,Interpolators i){
- //#if FOG_ON
-  float viewDistance=length(_WorldSpaceCameraPos-i.worldPos.xyz);
-  //#if FOG_DEPTH
-   viewDistance=UNITY_Z_0_FAR_FROM_CLIPSPACE(i.worldPos.w);
-  //#endif
-  UNITY_CALC_FOG_FACTOR_RAW(viewDistance);
-  float3 fogColor=0;
-  #if defined(FORWARD_BASE_PASS)
-   fogColor=unity_FogColor.rgb;
-  #endif
-  color.rgb=lerp(fogColor,color.rgb,saturate(unityFogFactor));
- //#endif
- return color;
 }
 void AddSample(float x,float y,float strenght,TriplanarUV triUV,float3 triW,float3 tViewDir,
  inout float3 albedoX,
@@ -156,26 +36,25 @@ void AddSample(float x,float y,float strenght,TriplanarUV triUV,float3 triW,floa
  inout float4 bumpZ
 ){
  float textureIndex=x+_columns*y;
- fixed4 heightX=strenght*UNITY_SAMPLE_TEX2DARRAY(_heights,float3(frac(triUV.x),textureIndex));
- fixed4 heightY=strenght*UNITY_SAMPLE_TEX2DARRAY(_heights,float3(frac(triUV.y),textureIndex));
- fixed4 heightZ=strenght*UNITY_SAMPLE_TEX2DARRAY(_heights,float3(frac(triUV.z),textureIndex));
- fixed4 h=heightX*triW.x+
+ half4 heightX=strenght*SAMPLE_TEXTURE2D_ARRAY(_heights,sampler_heights,frac(triUV.x),textureIndex);
+ half4 heightY=strenght*SAMPLE_TEXTURE2D_ARRAY(_heights,sampler_heights,frac(triUV.y),textureIndex);
+ half4 heightZ=strenght*SAMPLE_TEXTURE2D_ARRAY(_heights,sampler_heights,frac(triUV.z),textureIndex);
+ half4 h=heightX*triW.x+
           heightY*triW.y+
           heightZ*triW.z;
- float2 texOffset=ParallaxOffset(h.r,_heightDistortion,tViewDir);
- albedoX+=strenght*UNITY_SAMPLE_TEX2DARRAY(_albedos,float3(frac(triUV.x)+texOffset,textureIndex)).rgb;
- albedoY+=strenght*UNITY_SAMPLE_TEX2DARRAY(_albedos,float3(frac(triUV.y)+texOffset,textureIndex)).rgb;
- albedoZ+=strenght*UNITY_SAMPLE_TEX2DARRAY(_albedos,float3(frac(triUV.z)+texOffset,textureIndex)).rgb;
- bumpX  +=strenght*UNITY_SAMPLE_TEX2DARRAY(_bumps  ,float3(frac(triUV.x)+texOffset,textureIndex));
- bumpY  +=strenght*UNITY_SAMPLE_TEX2DARRAY(_bumps  ,float3(frac(triUV.y)+texOffset,textureIndex));
- bumpZ  +=strenght*UNITY_SAMPLE_TEX2DARRAY(_bumps  ,float3(frac(triUV.z)+texOffset,textureIndex));
+ float2 texOffset=ParallaxOffset1Step(h.r,_heightDistortion,tViewDir);
+ albedoX+=strenght*SAMPLE_TEXTURE2D_ARRAY(_albedos,sampler_albedos,frac(triUV.x)+texOffset,textureIndex).rgb;
+ albedoY+=strenght*SAMPLE_TEXTURE2D_ARRAY(_albedos,sampler_albedos,frac(triUV.y)+texOffset,textureIndex).rgb;
+ albedoZ+=strenght*SAMPLE_TEXTURE2D_ARRAY(_albedos,sampler_albedos,frac(triUV.z)+texOffset,textureIndex).rgb;
+ bumpX  +=strenght*SAMPLE_TEXTURE2D_ARRAY(_bumps,sampler_bumps,frac(triUV.x)+texOffset,textureIndex);
+ bumpY  +=strenght*SAMPLE_TEXTURE2D_ARRAY(_bumps,sampler_bumps,frac(triUV.y)+texOffset,textureIndex);
+ bumpZ  +=strenght*SAMPLE_TEXTURE2D_ARRAY(_bumps,sampler_bumps,frac(triUV.z)+texOffset,textureIndex);
 }
 float4 FragmentToColorProgram(Interpolators i):SV_Target{
  UNITY_SETUP_INSTANCE_ID(i);
- UNITY_EXTRACT_TBN(i);
  InitializeFragmentNormal(i);
- float3 viewDir=normalize(_WorldSpaceCameraPos-i.worldPos.xyz);
- SurfaceData surface;
+ float3 viewDir=normalize(GetWorldSpaceViewDir(i.worldPos.xyz));
+ TerrainSurfaceData surface;
  surface.normal=i.normal;
  surface.albedo=1;
  surface.alpha=1;
@@ -183,7 +62,7 @@ float4 FragmentToColorProgram(Interpolators i):SV_Target{
  surface.metallic=0;
  surface.occlusion=1;
  surface.smoothness=0.5;
- SurfaceParameters parameters;
+ TerrainSurfaceParameters parameters;
  parameters.normal=i.normal;
  parameters.position=i.worldPos.xyz;
  TriplanarUV triUV=GetTriplanarUV(parameters);
@@ -192,10 +71,10 @@ float4 FragmentToColorProgram(Interpolators i):SV_Target{
  float4 mohsZ=0;
  float3 triW=GetTriplanarWeights(parameters,mohsX.z,mohsY.z,mohsZ.z);
  float3 tWorldPos=float3(i.tSpace0.w,i.tSpace1.w,i.tSpace2.w);
- float3 tWorldViewDir=normalize(UnityWorldSpaceViewDir(tWorldPos));
- float3 tViewDir;
- tViewDir.x=1.0;
- tViewDir=_unity_tbn_0*tWorldViewDir.x+_unity_tbn_1*tWorldViewDir.y+_unity_tbn_2*tWorldViewDir.z;
+ float3 tWorldViewDir=normalize(GetWorldSpaceViewDir(tWorldPos));
+ float3 tViewDir=i.tSpace0.xyz*tWorldViewDir.x+
+                 i.tSpace1.xyz*tWorldViewDir.y+
+                 i.tSpace2.xyz*tWorldViewDir.z;
  float3 albedoX=0;
  float3 albedoY=0;
  float3 albedoZ=0;
@@ -229,34 +108,46 @@ float4 FragmentToColorProgram(Interpolators i):SV_Target{
   worldNormalZ*triW.z
  );
  i.normal=surface.normal;
- float viewDistance=distance(_WorldSpaceCameraPos,i.worldPos);
+ float viewDistance=distance(GetCameraPositionWS(),i.worldPos.xyz);
  float opacity=(_fadeEndDis-viewDistance)/(_fadeEndDis-_fadeStartDis);
  clip(opacity);
- float alpha=surface.alpha;
- alpha=alpha*saturate(opacity);
- clip(alpha-_Cutoff);
- float3 specularTint;
- float oneMinusReflectivity;
- float3 albedo=DiffuseAndSpecularFromMetallic(
-  surface.albedo,
-  surface.metallic,
-  specularTint,
-  oneMinusReflectivity
+ float alpha=surface.alpha*saturate(opacity);
+ clip(alpha-_cutoff);
+ BRDFData brdfData=InitializeBRDFData(
+  surface.albedo,surface.metallic,0,surface.smoothness,alpha,false,false
  );
- albedo*=alpha;
+ float oneMinusReflectivity=OneMinusReflectivityMetallic(surface.metallic);
  alpha=1-oneMinusReflectivity+alpha*oneMinusReflectivity;
- float4 color=UNITY_BRDF_PBS(
-  albedo,
-  specularTint,
-  oneMinusReflectivity,
-  surface.smoothness,
-  i.normal,
-  viewDir,
-  CreateLight(i),
-  CreateIndirectLight(i,viewDir,surface)
+ brdfData.diffuse*=alpha;
+ float4 shadowCoord=ShadowCoordInterpolatorAvailable()
+  ?i.shadowCoord:TransformWorldToShadowCoord(i.worldPos.xyz,false);
+ Light mainLight=GetMainLight(shadowCoord,i.worldPos.xyz,half4(1,1,1,1),true,false);
+ float3 colorRGB=LightingPhysicallyBased(brdfData,mainLight,i.normal,viewDir,true,false);
+ InputData inputData=(InputData)0;
+ inputData.positionWS=i.worldPos.xyz;
+ inputData.normalWS=i.normal;
+ inputData.viewDirectionWS=viewDir;
+ inputData.normalizedScreenSpaceUV=GetNormalizedScreenSpaceUV(i.pos);
+ #if defined(_ADDITIONAL_LIGHTS)
+  #if USE_CLUSTER_LIGHT_LOOP
+   [loop]for(uint lightIndex=0;lightIndex<min(URP_FP_DIRECTIONAL_LIGHTS_COUNT,MAX_VISIBLE_LIGHTS);lightIndex++){
+    CLUSTER_LIGHT_LOOP_SUBTRACTIVE_LIGHT_CHECK
+    Light light=GetAdditionalLight(lightIndex,inputData.positionWS,half4(1,1,1,1),true);
+    colorRGB+=LightingPhysicallyBased(brdfData,light,i.normal,viewDir,true,false);
+   }
+  #endif
+  uint lightCount=GetAdditionalLightsCount();
+  LIGHT_LOOP_BEGIN(lightCount)
+   Light light=GetAdditionalLight(lightIndex,inputData.positionWS,half4(1,1,1,1),true);
+   colorRGB+=LightingPhysicallyBased(brdfData,light,i.normal,viewDir,true,false);
+  LIGHT_LOOP_END
+ #endif
+ colorRGB+=GlobalIllumination(
+  brdfData,(BRDFData)0,0,SampleSH(i.normal),surface.occlusion,
+  i.worldPos.xyz,i.normal,viewDir,GetNormalizedScreenSpaceUV(i.pos),false,true
  );
- color.rgb+=surface.emission;
- color.a=alpha;
- color=ApplyFog(color,i);
+ colorRGB+=surface.emission;
+ float4 color=float4(colorRGB,alpha);
+ color.rgb=MixFog(color.rgb,i.fogFactor);
  return color;
 }

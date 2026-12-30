@@ -109,8 +109,8 @@
     <Compile Include="Library\PackageCache\com.unity.timeline@535494c73ba3\Runtime\Activation\ActivationMixerPlayable.cs" />
     <Compile Include="Library\PackageCache\com.unity.timeline@535494c73ba3\Runtime\Events\INotificationOptionProvider.cs" />
     <Compile Include="Library\PackageCache\com.unity.timeline@535494c73ba3\Runtime\Playables\ActivationControlPlayable.cs" />
-    <Compile Include="Library\PackageCache\com.unity.timeline@535494c73ba3\Runtime\Utilities\WeightUtility.cs" />
     <Compile Include="Library\PackageCache\com.unity.timeline@535494c73ba3\Runtime\AssetUpgrade\ClipUpgrade.cs" />
+    <Compile Include="Library\PackageCache\com.unity.timeline@535494c73ba3\Runtime\Utilities\WeightUtility.cs" />
     <Compile Include="Library\PackageCache\com.unity.timeline@535494c73ba3\Runtime\Audio\AudioTrack.cs" />
     <Compile Include="Library\PackageCache\com.unity.timeline@535494c73ba3\Runtime\Extensions\TrackExtensions.cs" />
     <Compile Include="Library\PackageCache\com.unity.timeline@535494c73ba3\Runtime\Evaluation\ScheduleRuntimeClip.cs" />
