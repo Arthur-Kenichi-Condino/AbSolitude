@@ -1,17 +1,17 @@
 ﻿Shader"AKCondinoO/World/WorldChunkTerrain/CatlikeCoding"{
  Properties{
-  [HideInInspector]_Color("Tint",Color)=(1,1,1,1)
-  _columns("Atlas columns",float)=3
-  _rows   ("Atlas rows"   ,float)=3
-  _albedos("Albedos",2DArray)="white"{}
-  _bumps  ("Bumps"  ,2DArray)="bump" {}
-  _heights("Heights",2DArray)="white"{}
-  _heightDistortion("Height map distortion",Range(-.05,.05))=.05//  "distortion" level
-  _scale("Scale",float)=1  
-  _sharpness("Triplanar blend sharpness",float)=1
-  _fadeStartDis("Fade start distance",float)=32
-  _fadeEndDis("Fade end distance",float)=40
-  _cutoff("Alpha Cutoff",Range(0,1))=0.0
+  [HideInInspector]_Color("tint",Color)=(1,1,1,1)
+  _columns("atlas columns",float)=3
+  _rows   ("atlas rows"   ,float)=3
+  _albedos("albedos",2DArray)="white"{}
+  _bumps  ("bumps"  ,2DArray)="bump" {}
+  _heights("heights",2DArray)="white"{}
+  _heightDistortion("height map distortion",Range(0,.08))=.05//  "distortion" level
+  _scale("scale",float)=1  
+  _sharpness("triplanar blend sharpness",float)=1
+  _fadeStartDis("fade start distance",float)=32
+  _fadeEndDis("fade end distance",float)=40
+  _cutoff("alpha cutoff",Range(0,1))=0.0
   [HideInInspector]_SrcBlend("_SrcBlend",Float)=1
   [HideInInspector]_DstBlend("_DstBlend",Float)=0
   [HideInInspector]_ZWrite("_ZWrite",Float)=1
@@ -34,8 +34,8 @@
     #pragma multi_compile_fragment _ _REFLECTION_PROBE_BLENDING
     #pragma multi_compile_fragment _ _REFLECTION_PROBE_BOX_PROJECTION
     #pragma multi_compile_fragment _ _REFLECTION_PROBE_ATLAS
-    #pragma vertex VertexToFragmentProgram
-    #pragma fragment FragmentToColorProgram
+    #pragma vertex TerrainVertexShader
+    #pragma fragment TerrainFragmentShader
     #include"WorldChunkTerrain.Material.HLSL.Lighting.cginc"
    ENDHLSL
   }
@@ -48,8 +48,8 @@
     #pragma target 5.0
     #pragma multi_compile_instancing
     #pragma multi_compile_vertex _ _CASTING_PUNCTUAL_LIGHT_SHADOW
-    #pragma vertex ShadowVertexToFragmentProgram
-    #pragma fragment ShadowFragmentToColorProgram
+    #pragma vertex TerrainShadowVertexShader
+    #pragma fragment TerrainShadowFragmentShader
     #include"WorldChunkTerrain.Material.HLSL.Shadows.cginc"
    ENDHLSL
   }

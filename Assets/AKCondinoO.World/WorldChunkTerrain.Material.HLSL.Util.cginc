@@ -1,34 +1,31 @@
 ﻿#include"WorldChunkTerrain.Material.HLSL.Output.cginc"
-float3 DoBinormal(float3 normal,float3 tangent,float binormalSign){
- return cross(normal,tangent.xyz)*(binormalSign*GetOddNegativeScale());
+float3 CalculateWorldBitangent(float3 normalWS,float3 tangentWS,float tangentSign){
+ return cross(normalWS,tangentWS)*(tangentSign*GetOddNegativeScale());
 }
-void InitializeFragmentNormal(inout Interpolators i){
- i.normal=normalize(i.normal);
-}
-struct TriplanarUV{
+struct TriplanarUVs{
  float2 x,y,z;
 };
-TriplanarUV GetTriplanarUV(TerrainSurfaceParameters parameters){
- TriplanarUV triUV;
- float3 p=parameters.position*_scale;
- triUV.x=p.zy;
- triUV.y=p.xz;
- triUV.z=p.xy;
- if(parameters.normal.x<0 ){triUV.x.x=-triUV.x.x;}
- if(parameters.normal.y<0 ){triUV.y.x=-triUV.y.x;}
- if(parameters.normal.z>=0){triUV.z.x=-triUV.z.x;}
- triUV.x.y+=0.5;
- triUV.z.x+=0.5;
- return triUV;
+TriplanarUVs GetTriplanarUVs(TerrainSurfaceParameters surfaceParameters){
+ TriplanarUVs triplanarUVs;
+ float3 scaledPosition=surfaceParameters.position*_scale;
+ triplanarUVs.x=scaledPosition.zy;
+ triplanarUVs.y=scaledPosition.xz;
+ triplanarUVs.z=scaledPosition.xy;
+ if(surfaceParameters.normal.x<0 ){triplanarUVs.x.x=-triplanarUVs.x.x;}
+ if(surfaceParameters.normal.y<0 ){triplanarUVs.y.x=-triplanarUVs.y.x;}
+ if(surfaceParameters.normal.z>=0){triplanarUVs.z.x=-triplanarUVs.z.x;}
+ triplanarUVs.x.y+=0.5;
+ triplanarUVs.z.x+=0.5;
+ return triplanarUVs;
 }
-float3 GetTriplanarWeights(TerrainSurfaceParameters parameters,float heightX,float heightY,float heightZ){
- float3 triW=abs(parameters.normal);
- triW=saturate(triW-.5);
- triW*=lerp(1,float3(heightX,heightY,heightZ),.5);
- triW=pow(triW,8);
- return triW/(triW.x+triW.y+triW.z);
+float3 GetTriplanarWeights(TerrainSurfaceParameters surfaceParameters,float heightX,float heightY,float heightZ){
+ float3 projectionWeights=abs(surfaceParameters.normal);
+ projectionWeights=saturate(projectionWeights-.5);
+ projectionWeights*=lerp(1,float3(heightX,heightY,heightZ),.5);
+ projectionWeights=pow(projectionWeights,8);
+ return projectionWeights/(projectionWeights.x+projectionWeights.y+projectionWeights.z);
 }
-float3 BlendTriplanarNormal(float3 mappedNormal,float3 surfaceNormal){
+float3 BlendProjectedNormal(float3 mappedNormal,float3 surfaceNormal){
  float3 n;
  n.xy=mappedNormal.xy+surfaceNormal.xy;
  n.z=mappedNormal.z*surfaceNormal.z;

@@ -1,12 +1,11 @@
 ﻿#pragma require 2darray
-#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
-#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
-#include "Packages/com.unity.render-pipelines.core/ShaderLibrary/ParallaxMapping.hlsl"
+#include"Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+#include"Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+#include"Packages/com.unity.render-pipelines.core/ShaderLibrary/ParallaxMapping.hlsl"
 UNITY_INSTANCING_BUFFER_START(InstanceProperties)
  UNITY_DEFINE_INSTANCED_PROP(float4,_Color)
 UNITY_INSTANCING_BUFFER_END  (InstanceProperties)
 float _columns;
-float _rows;
 TEXTURE2D_ARRAY(_albedos);
 SAMPLER(sampler_albedos);
 TEXTURE2D_ARRAY(_bumps);
@@ -15,78 +14,58 @@ TEXTURE2D_ARRAY(_heights);
 SAMPLER(sampler_heights);
 float _heightDistortion;
 float _scale;
-float _sharpness;
 float _fadeStartDis;
 float _fadeEndDis;
 float _cutoff;
-struct VertexData{
+struct TerrainVertexInput{
  UNITY_VERTEX_INPUT_INSTANCE_ID
- float4 vertex:POSITION;
- float3 normal:NORMAL;
- half4 color:COLOR;
- float4 texCoord0:TEXCOORD0;
- float4 texCoord1:TEXCOORD1;
- float4 texCoord2:TEXCOORD2;
- float4 texCoord3:TEXCOORD3;
- float4 texCoord4:TEXCOORD4;
- float4 texCoord5:TEXCOORD5;
- float4 texCoord6:TEXCOORD6;
- float4 texCoord7:TEXCOORD7;
- float4 tangent:TANGENT;
+ float4 positionOS:POSITION;
+ float3 normalOS:NORMAL;
+ float4 materialTileCoords01:TEXCOORD0;
+ float4 materialTileCoords23:TEXCOORD1;
+ float4 materialTileCoords45:TEXCOORD2;
+ float4 materialTileCoords67:TEXCOORD3;
+ float4 materialWeights0123:TEXCOORD6;
+ float4 materialWeights4567:TEXCOORD7;
+ float4 tangentOS:TANGENT;
 };
-struct InterpolatorsVertex{
+struct TerrainVertexOutput{
  UNITY_VERTEX_INPUT_INSTANCE_ID
- float4 pos:SV_POSITION;
+ float4 positionCS:SV_POSITION;
  float fogFactor:TEXCOORD20;
- float4 worldPos:TEXCOORD0;
- float3 normal:TEXCOORD1;
- float4 tangent:TEXCOORD2;
- float3 binormal:TEXCOORD3;
- float4 shadowCoord:TEXCOORD4;
- float3 vertexLightColor:TEXCOORD5;
- float3 tangentViewDir:TEXCOORD6;
- half4 color:TEXCOORD7;
- float4 uv0:TEXCOORD8;
- float4 uv1:TEXCOORD9;
- float4 uv2:TEXCOORD10;
- float4 uv3:TEXCOORD11;
- float4 uv4:TEXCOORD12;
- float4 uv5:TEXCOORD13;
- float4 uv6:TEXCOORD14;
- float4 uv7:TEXCOORD15;
- float3 vNormal:TEXCOORD16;
- float4 tSpace0:TEXCOORD17;
- float4 tSpace1:TEXCOORD18;
- float4 tSpace2:TEXCOORD19;
+ float4 worldPositionAndClipDepth:TEXCOORD0;
+ float3 normalWS:TEXCOORD1;
+ float4 tangentWS:TEXCOORD2;
+ float3 bitangentWS:TEXCOORD3;
+ float4 mainLightShadowCoord:TEXCOORD4;
+ float4 materialTileCoords01:TEXCOORD8;
+ float4 materialTileCoords23:TEXCOORD9;
+ float4 materialTileCoords45:TEXCOORD10;
+ float4 materialTileCoords67:TEXCOORD11;
+ float4 materialWeights0123:TEXCOORD14;
+ float4 materialWeights4567:TEXCOORD15;
+ //  XYZ stores a tangent frame row. W stores the corresponding world position component.
+ float4 tangentFrameRowX:TEXCOORD17;
+ float4 tangentFrameRowY:TEXCOORD18;
+ float4 tangentFrameRowZ:TEXCOORD19;
 };
-struct Interpolators{
+struct TerrainFragmentInput{
  UNITY_VERTEX_INPUT_INSTANCE_ID
- float4 pos:SV_POSITION;
+ float4 positionCS:SV_POSITION;
  float fogFactor:TEXCOORD20;
- float4 worldPos:TEXCOORD0;
- float3 normal:TEXCOORD1;
- float4 tangent:TEXCOORD2;
- float3 binormal:TEXCOORD3;
- float4 shadowCoord:TEXCOORD4;
- float3 vertexLightColor:TEXCOORD5;
- float3 tangentViewDir:TEXCOORD6;
- half4 color:TEXCOORD7;
- float4 uv0:TEXCOORD8;
- float4 uv1:TEXCOORD9;
- float4 uv2:TEXCOORD10;
- float4 uv3:TEXCOORD11;
- float4 uv4:TEXCOORD12;
- float4 uv5:TEXCOORD13;
- float4 uv6:TEXCOORD14;
- float4 uv7:TEXCOORD15;
- float3 vNormal:TEXCOORD16;
- float4 tSpace0:TEXCOORD17;
- float4 tSpace1:TEXCOORD18;
- float4 tSpace2:TEXCOORD19;
+ float4 worldPositionAndClipDepth:TEXCOORD0;
+ float3 normalWS:TEXCOORD1;
+ float4 tangentWS:TEXCOORD2;
+ float3 bitangentWS:TEXCOORD3;
+ float4 mainLightShadowCoord:TEXCOORD4;
+ float4 materialTileCoords01:TEXCOORD8;
+ float4 materialTileCoords23:TEXCOORD9;
+ float4 materialTileCoords45:TEXCOORD10;
+ float4 materialTileCoords67:TEXCOORD11;
+ float4 materialWeights0123:TEXCOORD14;
+ float4 materialWeights4567:TEXCOORD15;
+ // XYZ stores a tangent frame row. W stores the corresponding world position component.
+ float4 tangentFrameRowX:TEXCOORD17;
+ float4 tangentFrameRowY:TEXCOORD18;
+ float4 tangentFrameRowZ:TEXCOORD19;
 };
-float4 GetDefaultUV(Interpolators i){
- return float4(0,0,0,0);
-}
-#if!defined(UV_FUNCTION)
- #define UV_FUNCTION GetDefaultUV
-#endif
