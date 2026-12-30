@@ -9,11 +9,14 @@
   <Project Path="Unity.ProBuilder.csproj" />
   <Project Path="UMA_Core.csproj" />
   <Project Path="Unity.ScriptableBuildPipeline.Editor.csproj" />
+  <Project Path="Unity.RenderPipelines.Universal.Runtime.csproj" />
   <Project Path="Unity.RenderPipelines.HighDefinition.Editor.csproj" />
+  <Project Path="Unity.RenderPipelines.Universal.2D.Runtime.csproj" />
   <Project Path="Unity.Addressables.Editor.csproj" />
   <Project Path="Unity.MemoryProfiler.Editor.csproj" />
   <Project Path="Unity.Multiplayer.Tools.NetStatsMonitor.Editor.csproj" />
   <Project Path="Unity.VisualScripting.Core.Editor.csproj" />
+  <Project Path="Unity.RenderPipelines.Universal.Editor.csproj" />
   <Project Path="Unity.PerformanceTesting.Editor.csproj" />
   <Project Path="Unity.NetCode.csproj" />
   <Project Path="Unity.RenderPipelines.HighDefinition.Runtime.csproj" />
@@ -68,6 +71,7 @@
   <Project Path="Unity.VisualScripting.State.Editor.csproj" />
   <Project Path="UMA3.Samples.Editor.Tests.csproj" />
   <Project Path="Unity.TextMeshPro.Editor.csproj" />
+  <Project Path="Unity.RenderPipelines.Universal.2D.Editor.Overrides.csproj" />
   <Project Path="Unity.Postprocessing.Runtime.csproj" />
   <Project Path="Unity.VisualScripting.State.csproj" />
   <Project Path="Unity.NetCode.Hybrid.csproj" />
@@ -189,13 +193,16 @@
   <Project Path="Unity.Entities.Hybrid.HybridComponents.csproj" />
   <Project Path="Unity.ShaderGraph.Utilities.csproj" />
   <Project Path="Unity.InputSystem.ForUI.Editor.csproj" />
+  <Project Path="Unity.RenderPipeline.Universal.ShaderLibrary.csproj" />
   <Project Path="UMA.Eyebrow.Examples.Editor.csproj" />
   <Project Path="Addressable_Editor.csproj" />
   <Project Path="Unity.Netcode.GameObjects.PackageChecker.Editor.csproj" />
   <Project Path="UMA_Core_Addressables.csproj" />
+  <Project Path="Unity.RenderPipelines.Universal.Shaders.csproj" />
   <Project Path="Unity.MemoryProfiler.csproj" />
   <Project Path="Unity.Jobs.csproj" />
   <Project Path="SteamNetworkingSockets Transport for Netcode for GameObjects.csproj" />
   <Project Path="Unity.RenderPipelines.HighDefinition.Config.Runtime.csproj" />
   <Project Path="UMA3.Samples.Addressables.csproj" />
+  <Project Path="Unity.RenderPipelines.Universal.Config.Runtime.csproj" />
 </Solution>

@@ -199,6 +199,8 @@ MonoBehaviour:
       - rid: 9107784360227766310
       - rid: 9107784360227766311
       - rid: 9107784360227766312
+      - rid: 9107784373915615502
+      - rid: 9107784373915615503
     m_RuntimeSettings:
       m_List: []
   renderingLayerNames:
@@ -920,3 +922,20 @@ MonoBehaviour:
       data:
         m_Version: 0
         m_reactiveMaskPS: {fileID: 4800000, guid: a32e79e9a0e86a14894684c864a169a3, type: 3}
+    - rid: 9107784373915615502
+      type: {class: SurfaceCacheRenderPipelineResourceSet, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.Runtime}
+      data:
+        m_Version: 7
+        m_FallbackMaterial: {fileID: 2100000, guid: 8a239b3da89050c4e89ac06b168fc684, type: 2}
+        m_AllocationShader: {fileID: 7200000, guid: 3d9fc4c0ae8e22f49a8ebefad82718d9, type: 3}
+        m_ScreenResolveLookupShader: {fileID: 7200000, guid: 4d271c06564c6784392d81f949558e5c, type: 3}
+        m_ScreenResolveUpsamplingShader: {fileID: 7200000, guid: 7c302ee1d7410a6458981a5f329520b4, type: 3}
+        m_DebugShader: {fileID: 7200000, guid: 4d40202dfa5473d44bcdc97e00d74703, type: 3}
+        m_FlatNormalResolutionShader: {fileID: 7200000, guid: 134e9451a58aaba43ba713adbd103d92, type: 3}
+        m_ScreenResolveDenoisingShader: {fileID: 7200000, guid: 9aaca22ca1855764983a8f22970677a9, type: 3}
+    - rid: 9107784373915615503
+      type: {class: MipGenRenderPipelineRuntimeResources, ns: UnityEngine.Rendering, asm: Unity.RenderPipelines.Universal.Runtime}
+      data:
+        m_ColorPyramidPS: {fileID: 4800000, guid: 63b92baba208e314c8fdebe52ca0cc34, type: 3}
+        m_ColorPyramidCS: {fileID: 7200000, guid: 28969cfddd9ef3f4e94b971690146a4f, type: 3}
+        m_DepthPyramidCS: {fileID: 7200000, guid: 90a204702cd44e54cac7ed4fc6e5d86b, type: 3}

@@ -2008,6 +2008,7 @@
     <ProjectReference Include="Unity.InternalAPIEngineBridge.RenderPipelines.Core.Editor.csproj" />
     <ProjectReference Include="UMA.TexturePaint.Examples.csproj" />
     <ProjectReference Include="UMA.HDRPSetup.csproj" />
+    <ProjectReference Include="Unity.RenderPipelines.Universal.2D.Runtime.csproj" />
     <ProjectReference Include="Unity.Multiplayer.Tools.NetStatsMonitor.Configuration.csproj" />
     <ProjectReference Include="Unity.UnifiedRayTracing.Runtime.csproj" />
     <ProjectReference Include="Unity.Entities.Editor.csproj" />
@@ -2028,6 +2029,7 @@
     <ProjectReference Include="Unity.RenderPipelines.HighDefinition.Runtime.csproj" />
     <ProjectReference Include="Unity.VisualScripting.State.Editor.csproj" />
     <ProjectReference Include="UMA.TexturePaint.Runtime.csproj" />
+    <ProjectReference Include="Unity.RenderPipelines.Universal.Shaders.csproj" />
     <ProjectReference Include="Unity.InputSystem.ForUI.csproj" />
     <ProjectReference Include="UnityEngine.UI.csproj" />
     <ProjectReference Include="UMA_Core_Addressables.csproj" />
@@ -2039,8 +2041,10 @@
     <ProjectReference Include="UMA3.Samples.Addressables.csproj" />
     <ProjectReference Include="Unity.Entities.Build.csproj" />
     <ProjectReference Include="Unity.ProBuilder.AssetIdRemapUtility.csproj" />
+    <ProjectReference Include="Unity.RenderPipelines.Universal.Runtime.csproj" />
     <ProjectReference Include="Unity.MemoryProfiler.Editor.MemoryProfilerModule.csproj" />
     <ProjectReference Include="Unity.ProBuilder.csproj" />
+    <ProjectReference Include="Unity.RenderPipelines.Universal.Config.Runtime.csproj" />
     <ProjectReference Include="Unity.Multiplayer.Tools.Common.csproj" />
     <ProjectReference Include="Unity.Networking.Transport.NetcodeInterop.csproj" />
     <ProjectReference Include="Unity.NetCode.Hybrid.csproj" />
@@ -2070,10 +2074,12 @@
     <ProjectReference Include="Unity.Scenes.Editor.csproj" />
     <ProjectReference Include="Unity.Multiplayer.Tools.DependencyInjection.csproj" />
     <ProjectReference Include="Unity.MemoryProfiler.Editor.csproj" />
+    <ProjectReference Include="Unity.RenderPipelines.Universal.2D.Editor.Overrides.csproj" />
     <ProjectReference Include="Unity.Multiplayer.Tools.NetworkProfiler.Runtime.csproj" />
     <ProjectReference Include="Unity.Timeline.csproj" />
     <ProjectReference Include="Unity.PathTracing.Runtime.csproj" />
     <ProjectReference Include="UMA.HairCards.Editor.csproj" />
+    <ProjectReference Include="Unity.RenderPipelines.Universal.Editor.csproj" />
     <ProjectReference Include="UMA_Core.csproj" />
     <ProjectReference Include="Unity.Jobs.csproj" />
     <ProjectReference Include="Unity.VisualScripting.Shared.Editor.csproj" />
@@ -2126,6 +2132,7 @@
     <ProjectReference Include="Unity.Postprocessing.Editor.csproj" />
     <ProjectReference Include="Unity.VisualScripting.State.csproj" />
     <ProjectReference Include="SteamNetworkingSockets Transport for Netcode for GameObjects.csproj" />
+    <ProjectReference Include="Unity.RenderPipeline.Universal.ShaderLibrary.csproj" />
     <ProjectReference Include="Unity.Deformations.csproj" />
     <ProjectReference Include="Unity.ShaderGraph.Editor.csproj" />
     <ProjectReference Include="Unity.Multiplayer.Tools.NetStatsMonitor.Implementation.csproj" />
