@@ -737,7 +737,7 @@
     <None Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\OverlayPainter\Shaders\MaskEffects.hlsl" />
     <None Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\SRP\Shaders\Skin\UMA3SkinRealisticSSSWrinkles.shader" />
     <None Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\OverlayPainter\Shaders\PluginGenerators.compute" />
-    <None Include="Assets\AKCondinoO.SimObjects\_SimActors\Vanilmirth_Arquimedes\Vanilmirth_Arquimedes.Original.Readme.txt" />
+    <None Include="Assets\AKCondinoO.SimObjects\_SimActors\Vanilmirth_Arquimedes\_3D\Vanilmirth_Arquimedes.Original.Readme.txt" />
     <None Include="Assets\AKCondinoO.ExternalCode\umasteeringgroup\UMA\UMAProject\Assets\UMA\SRP\ShaderGraphs\Toon\UMA3_ToonOutline.hlsl" />
     <None Include="Assets\AKCondinoO\UI\Fixed\Crosshairs\Textures\Readme.txt" />
     <None Include="Assets\AKCondinoO.World\WorldChunkTerrain.Material.HLSL.shader" />
