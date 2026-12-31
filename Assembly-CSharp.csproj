@@ -645,7 +645,9 @@
     <None Include="Assets\UMA\OverlayPainter\Shaders\VDMHeight.shader" />
     <None Include="Assets\UMA\OverlayPainterExamples\Eyebrows\Validation\Performance.txt" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile Overlay.shader" />
+    <None Include="Assets\AKCondinoO.ExternalCode\TreeCreator\TreeCreatorBarkOptimizedForwardPass.hlsl" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile-2-Pass.shader" />
+    <None Include="Assets\AKCondinoO.ExternalCode\TreeCreator\TreeCreatorShadowCasterPass.hlsl" />
     <None Include="Assets\UMA\OverlayPainter\Shaders\HemSeam.hlsl" />
     <None Include="Assets\AKCondinoO.Ambience\SkySphere.Material.HLSL.shader" />
     <None Include="Assets\UMA\OverlayPainter\Shaders\SourceExtract.shader" />
@@ -679,12 +681,14 @@
     <None Include="Assets\AKCondinoO.ExternalCode\ricardojmendez\LibNoise.Unity\COPYING.LESSER.txt" />
     <None Include="Assets\Resources\AKCondinoO\Prefabs\Skills\SkillVisualEffects\Tarot\MajorArcana\15TheDevil\references_and_interpretations\_READ_ME.txt" />
     <None Include="Assets\UMA\OverlayPainterExamples\Surface Details\Validation\Regression.txt" />
+    <None Include="Assets\AKCondinoO.ExternalCode\TreeCreator\TreeCreatorLeavesOptimized.shader" />
     <None Include="Assets\AKCondinoO\Sims\Actors\Homunculi\Eleanor\_3D\Original\FBX\Readme.txt" />
     <None Include="Assets\UMA\SRP\Shaders\HairCards\UMASweptHairHDRP.hlsl" />
     <None Include="Assets\TextMesh Pro\Shaders\SDFFunctions.hlsl" />
     <None Include="Assets\UMA\OverlayPainter\Shaders\ChannelPack.compute" />
     <None Include="Assets\UMA\SRP\Shaders\Skin\UMA3SkinRealistic.shader" />
     <None Include="Assets\UMA\InternalDataStore\InGame\Resources\Shader\DQSkin.compute" />
+    <None Include="Assets\AKCondinoO.ExternalCode\TreeCreator\TreeCreatorLeavesOptimizedForwardPass.hlsl" />
     <None Include="Assets\UMA\SRP\Shaders\Skin\UMA3SkinInput.hlsl" />
     <None Include="Assets\UMA\SRP\Shaders\Skin\UMA3SkinMetaHDRP.hlsl" />
     <None Include="Assets\UMA\OverlayPainterExamples\Tileable Materials\Source Validation.txt" />
@@ -697,6 +701,7 @@
     <None Include="Assets\TextMesh Pro\Sprites\EmojiOne Attribution.txt" />
     <None Include="Assets\UMA\OverlayPainter\Shaders\LayerReference.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_Bitmap-Custom-Atlas.shader" />
+    <None Include="Assets\AKCondinoO.ExternalCode\TreeCreator\TreeCreatorLeavesOptimizedInput.hlsl" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF.shader" />
     <None Include="Assets\UMA\OverlayPainter\Shaders\StrokeRasterize.compute" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile SSD.shader" />
@@ -715,6 +720,7 @@
     <None Include="Assets\UMA\OverlayPainterExamples\Tileable Materials\Authoring\ImportSpriteSets.cs.txt" />
     <None Include="Assets\TextMesh Pro\Shaders\TMPro_Surface.cginc" />
     <None Include="Assets\UMA\OverlayPainter\Shaders\FillLayer.shader" />
+    <None Include="Assets\AKCondinoO.ExternalCode\TreeCreator\TerrainEngine.hlsl" />
     <None Include="Assets\UMA\OverlayPainterExamples\Stubble\Salt-and-Pepper-2048.txt" />
     <None Include="Assets\UMA\OverlayPainterExamples\Tileable Materials\Mail Unity Validation.txt" />
     <None Include="Assets\AKCondinoO\Sims\Actors\Humanoid\Human\_3D\_UMA\HairFadeCutout2.shader" />
@@ -729,9 +735,11 @@
     <None Include="Assets\UMA\InternalDataStore\InGame\Resources\Shader\Combiner.compute" />
     <None Include="Assets\UMA\OverlayPainter\Shaders\Stencil.shader" />
     <None Include="Assets\UMA\SRP\Shaders\Eyes\UMA3EyeMeta.hlsl" />
+    <None Include="Assets\AKCondinoO.ExternalCode\TreeCreator\TreeCreatorBarkOptimizedInput.hlsl" />
     <None Include="Assets\UMA\SRP\Shaders\Skin\UMA3SkinSSSInput.hlsl" />
     <None Include="Assets\UMA\SRP\Shaders\Eyes\UMA3EyeLighting.hlsl" />
     <None Include="Assets\UMA\OverlayPainter\Shaders\MaskEffects.hlsl" />
+    <None Include="Assets\AKCondinoO.ExternalCode\TreeCreator\TreeCreatorBarkOptimized.shader" />
     <None Include="Assets\UMA\SRP\Shaders\Skin\UMA3SkinRealisticSSSWrinkles.shader" />
     <None Include="Assets\UMA\OverlayPainter\Shaders\PluginGenerators.compute" />
     <None Include="Assets\AKCondinoO.SimObjects\_SimActors\Vanilmirth_Arquimedes\_3D\Vanilmirth_Arquimedes.Original.Readme.txt" />

@@ -115,6 +115,7 @@
     <Compile Include="Assets\AKCondinoO.SimObjects\Editor\SimObjectAnimatorPreviewerEditor.cs" />
     <Compile Include="Assets\AKCondinoO.Bootstrap\Editor\BaseShaderGUI.cs" />
     <Compile Include="Assets\Editor\AnimTools\BlendTreeCopyPaste.cs" />
+    <Compile Include="Assets\AKCondinoO.ExternalCode\TreeCreator\Editor\TreeCreatorLeaf.cs" />
     <Compile Include="Assets\AKCondinoO.World\Editor\WorldChunkTerrainShaderGUI.cs" />
   </ItemGroup>
   <ItemGroup>
