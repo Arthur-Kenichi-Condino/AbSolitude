@@ -1,6 +1,6 @@
 Shader"AKCondinoO.ExternalCode/Universal Render Pipeline/Tree Creator Leaves Optimized"{
  Properties{
-  _TranslucencyColor ("Translucency Color", Color) = (0.73,0.85,0.41,1) // (187,219,106,255)
+  _TranslucencyColor("Translucency Color",Color)=(0.73,0.85,0.41,1)//  (187,219,106,255)
   _Cutoff ("Alpha Clipping", Range(0,1)) = 0.3
   _TranslucencyViewDependency ("View dependency", Range(0,1)) = 0.7
   _ShadowStrength("Shadow Strength", Range(0,1)) = 0.8
