@@ -11,189 +11,5284 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
   m_Name: UMA_SharedItems
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
   m_GroupName: UMA_SharedItems
-  m_GUID: bda47f2ab33dc8b4f985588f40b6641b
+  m_GUID: 9d5e596dcfea9c2438f2e1b174dfe20f
   m_SerializeEntries:
-  - m_GUID: 006cf9231c755ae459be6fec82003f6e
-    m_Address: UMA/SlotDataAsset-G8mbaseeyesmap02d_1007
+  - m_GUID: 003cb0a4c438a284a8b2cfede83a305d
+    m_Address: UMA/OverlayDataAsset-M_Eyebrow
     m_ReadOnly: 0
     m_SerializedLabels:
-    - MorphableHumanMaleUMATextRecipe
+    - MaleBrowHR
     - UMA_Base
     - UMA_Default
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 1642919f8f7c6ab409683025df299722
-    m_Address: UMA/OverlayDataAsset-Brain_Overlay
+    m_FolderGuid: 
+  - m_GUID: 0114100ee6ff65d4fb5921ecb4eb2fa5
+    m_Address: UMA/SlotDataAsset-F_Base2_Mouth
     m_ReadOnly: 0
     m_SerializedLabels:
-    - UMA_Base
-    - UMA_Default
-    - VanilmirthUMATextRecipe
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 2abc5dfae0b5f3b4fb3a78258d3b09f9
-    m_Address: UMA/SlotDataAsset-DisfiguringHomunculus_Body
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - DisfiguringHomunculusUMATextRecipe
+    - Athletic Human Female 2 BaseRecipe SSS
     - UMA_Base
     - UMA_Default
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 304929d298c52f74da0c0b0ba5436d42
-    m_Address: UMA/SlotDataAsset-Eyes
+    m_FolderGuid: 
+  - m_GUID: 0297241878a46a44d908d4c2a40e3806
+    m_Address: UMA/SlotDataAsset-F_ChallengerBoots_slot
     m_ReadOnly: 0
     m_SerializedLabels:
+    - F_ChallengerBoots_Recipe
     - UMA_Base
     - UMA_Default
-    - VanilmirthUMATextRecipe
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 3501130cb13f1d94782e85eed26877e4
-    m_Address: UMA/OverlayDataAsset-Body_Overlay
+    m_FolderGuid: 
+  - m_GUID: 02c81f3d23311654ca66422607bdd6cc
+    m_Address: UMA/SlotDataAsset-underwear_greenPalettes_slot
     m_ReadOnly: 0
     m_SerializedLabels:
     - UMA_Base
     - UMA_Default
-    - VanilmirthUMATextRecipe
+    - underwear_greenPalettes_Recipe
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 5ac501deb9da69243966c7cdf83ab7b8
-    m_Address: UMA/SlotDataAsset-G8mbaselegsmapd_1003
+    m_FolderGuid: 
+  - m_GUID: 03e5bfa4f7f2fd445974ed61bdf5d9cf
+    m_Address: UMA/OverlayDataAsset-M_Bod Overlay 1
     m_ReadOnly: 0
     m_SerializedLabels:
-    - MorphableHumanMaleUMATextRecipe
+    - BasicHuman Base Recipe
+    - ElfMale Base Recipe
+    - HumanMale Base Recipe
+    - HumanMale Base Recipe_Save
+    - HumanMaleHighPoly
+    - MaleHandsMid
+    - UMA2 Male Example
     - UMA_Base
     - UMA_Default
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 6049048ab587ace488163bbf473f247e
-    m_Address: UMA/SlotDataAsset-G8mbasefacemapd01_1001
+    m_FolderGuid: 
+  - m_GUID: 03ed9072ab268314ebbb57c197520d97
+    m_Address: UMA/OverlayDataAsset-ChallengerShoulderPads
     m_ReadOnly: 0
     m_SerializedLabels:
-    - MorphableHumanMaleUMATextRecipe
+    - F_ChallengerShouderPads_Recipe
+    - M_ChallengerShouderPads_Recipe
     - UMA_Base
     - UMA_Default
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 63c53978740d78d4ca464b44d20a2d07
-    m_Address: UMA/OverlayDataAsset-RaceHumanMaleMorphable_Arms_Overlay
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - MorphableHumanMaleUMATextRecipe
-    - UMA_Base
-    - UMA_Default
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 70f853c2e2c4bef49ad2f11e33ec0d04
-    m_Address: UMA/OverlayDataAsset-Eyes_Overlay
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - UMA_Base
-    - UMA_Default
-    - VanilmirthUMATextRecipe
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 744b567807b2d8b4ab23ece149d1e80c
-    m_Address: UMA/OverlayDataAsset-RaceHumanMaleMorphable_Eyes_Overlay
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - MorphableHumanMaleUMATextRecipe
-    - UMA_Base
-    - UMA_Default
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 823abf9c6123e4d47985592ad67dde13
-    m_Address: UMA/OverlayDataAsset-RaceHumanMaleMorphable_Mouth_Overlay
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - MorphableHumanMaleUMATextRecipe
-    - UMA_Base
-    - UMA_Default
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 952687e8aafca4749b13c282e36e61c3
-    m_Address: UMA/SlotDataAsset-Cards
+    m_FolderGuid: 
+  - m_GUID: 041e8f445b55cf44a9b08bfaa7b13528
+    m_Address: UMA/SlotDataAsset-male_tanktop_yellow_slot
     m_ReadOnly: 0
     m_SerializedLabels:
     - UMA_Base
     - UMA_Default
-    - VanilmirthUMATextRecipe
+    - male_tanktop_yellow_Recipe
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 97fffd6a3f6442a4ba80a4074727b8bc
-    m_Address: UMA/OverlayDataAsset-RaceHumanMaleMorphable_Torso_Overlay
+    m_FolderGuid: 
+  - m_GUID: 04b6ac003a093624cb78462b7da9018c
+    m_Address: UMA/SharedDependency/04b6ac003a093624cb78462b7da9018c
     m_ReadOnly: 0
-    m_SerializedLabels:
-    - MorphableHumanMaleUMATextRecipe
-    - UMA_Base
-    - UMA_Default
+    m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: bc82d6bc5d90cbe4397deb88ec3e16ab
-    m_Address: UMA/OverlayDataAsset-RaceHumanMaleMorphable_Legs_Overlay
+    m_FolderGuid: 
+  - m_GUID: 04c319227d59d73439289200f697f339
+    m_Address: UMA/SharedDependency/04c319227d59d73439289200f697f339
     m_ReadOnly: 0
-    m_SerializedLabels:
-    - MorphableHumanMaleUMATextRecipe
-    - UMA_Base
-    - UMA_Default
+    m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: c022d66bc182fb74fae7a2a376ad2de6
-    m_Address: UMA/SlotDataAsset-Body
+    m_FolderGuid: 
+  - m_GUID: 05136801dc0c8774a8f1018d22561967
+    m_Address: UMA/SlotDataAsset-male_underwear_hive_slot
     m_ReadOnly: 0
     m_SerializedLabels:
     - UMA_Base
     - UMA_Default
-    - VanilmirthUMATextRecipe
+    - male_underwear_hive_Recipe
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: c0d0b5e34a7f37c48aa80f619a2c909e
-    m_Address: UMA/OverlayDataAsset-DisfiguringHomunculus_Body_Overlay
+    m_FolderGuid: 
+  - m_GUID: 05493b4e844e01748b95b29f781aa680
+    m_Address: UMA/SlotDataAsset-F_Base2_Eyebrows
     m_ReadOnly: 0
     m_SerializedLabels:
-    - DisfiguringHomunculusUMATextRecipe
+    - Athletic Human Female 2 BaseRecipe SSS
     - UMA_Base
     - UMA_Default
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: c276deea2834bfd4c99611063846736e
-    m_Address: UMA/SlotDataAsset-G8mbasemouthmapd_1005
+    m_FolderGuid: 
+  - m_GUID: 060710660a79b9549b07a47ba0c1fbe2
+    m_Address: UMA/OverlayDataAsset-Body Hair
     m_ReadOnly: 0
     m_SerializedLabels:
-    - MorphableHumanMaleUMATextRecipe
+    - FemaleTallShoes_Black
     - UMA_Base
     - UMA_Default
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: cd56361a0055b3443a6a121d818041b0
-    m_Address: UMA/OverlayDataAsset-RaceHumanMaleMorphable_Face_Overlay
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - MorphableHumanMaleUMATextRecipe
-    - UMA_Base
-    - UMA_Default
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: d01791214901d7341b52409cd66cc65e
-    m_Address: UMA/SlotDataAsset-G8mbasetorsomapd_1002
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - MorphableHumanMaleUMATextRecipe
-    - UMA_Base
-    - UMA_Default
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: da7fb169c1774d7409f4ea63061e5ee6
-    m_Address: UMA/SlotDataAsset-Brain
+    m_FolderGuid: 
+  - m_GUID: 0715790734ea2d24890a35a835c26aa0
+    m_Address: UMA/SlotDataAsset-male_hoodie_grey_slot
     m_ReadOnly: 0
     m_SerializedLabels:
     - UMA_Base
     - UMA_Default
-    - VanilmirthUMATextRecipe
+    - male_hoodie_grey_Recipe
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: eeba85f40e968164eb651cc615a63c8c
-    m_Address: UMA/OverlayDataAsset-Cards_Overlay
+    m_FolderGuid: 
+  - m_GUID: 07c5b7ad57e80824fb444f6307fde13e
+    m_Address: UMA/SlotDataAsset-Hair_VeryShort_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Hair_VeryShort_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 07f85236bd1c7cf7bc5104a3e0af275d
+    m_Address: UMA/OverlayDataAsset-SkyCarWindowsOverlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - SkyCarBaseRecipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 0828bbad30802004c8a2aa9e200376dd
+    m_Address: UMA/SlotDataAsset-tshirt_turquoise_slot
     m_ReadOnly: 0
     m_SerializedLabels:
     - UMA_Base
     - UMA_Default
-    - VanilmirthUMATextRecipe
+    - tshirt_turquoise_Recipe
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: fca386a016aed0646a65c33ef2449ef1
-    m_Address: UMA/SlotDataAsset-G8mbasearmsmapd_1004
+    m_FolderGuid: 
+  - m_GUID: 089dc1bff156f864c934e44162d203dd
+    m_Address: UMA/SlotDataAsset-male_sportpants_grey_slot
     m_ReadOnly: 0
     m_SerializedLabels:
-    - MorphableHumanMaleUMATextRecipe
+    - UMA_Base
+    - UMA_Default
+    - male_sportpants_grey_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 09f943bb908184548aa76d2358e6e789
+    m_Address: UMA/SlotDataAsset-male_sportpants_blueWhite_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - male_sportpants_blueWhite_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 0a353beffdd450849951657458d28375
+    m_Address: UMA/SlotDataAsset-Hair_UpwardBun_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Hair_UpwardBun_Recipe
     - UMA_Base
     - UMA_Default
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 0b7c8b270c6e0d8429d7a875a19b95d8
+    m_Address: UMA/OverlayDataAsset-shoes_tall_turquoise.001_bb_female_shoes_tall_mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - shoes_tall_turquoise.001_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 0b95b13a9bc4cac4ea40f440c7aeb9aa
+    m_Address: UMA/SlotDataAsset-Beard_Neckbeard
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Beard_Neckbeard
+    - Beard_Neckbeard_Bushy
+    - Beard_Neckbeard_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 0bfd4db5ca8f3f44e912a809539ed57c
+    m_Address: UMA/SlotDataAsset-FemaleEyelashfix
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Elf Female Base Race Recipe
+    - HumanFemale Base Recipe
+    - HumanFemaleHighPoly
+    - HumanGirl Base Recipe
+    - UMA2 Female Example
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 0c49ebdd154238b45bb1a3338a613193
+    m_Address: UMA/OverlayDataAsset-MaleBeard01
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - MaleBeard1
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 0ca499fdcc574464393205a13ca79a7e
+    m_Address: UMA/SharedDependency/0ca499fdcc574464393205a13ca79a7e
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 0cdd3d4c98417854d9f44a05d9e0aeaa
+    m_Address: UMA/OverlayDataAsset-underwear_white_granit_top_bb_underwear_white_granit_mat.001
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - underwear_white_granit_top_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 0ce0bca48c4f51e41b86fb1c87ef5a02
+    m_Address: UMA/OverlayDataAsset-sportwear_pants_granit_bb_sportswear_pants_granit_mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - sportwear_pants_granit_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 0d9f124fca28f8349b8db35fa0b0ef45
+    m_Address: UMA/OverlayDataAsset-tanktop_whiteBlackStraps_bb_tanktop_whiteBlackStraps_mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - tanktop_whiteBlackStraps_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 0df316ed522b0c84cae298370653403a
+    m_Address: UMA/SlotDataAsset-male_underwear_tighty_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - male_underwear_tighty_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 0dfbf95a2c3548040a6cc23330e64d76
+    m_Address: UMA/SlotDataAsset-FemaleLongHair01
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - FemaleHair1
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 0e4438586ea9aa34cae9f5914f3d6964
+    m_Address: UMA/OverlayDataAsset-jacket_hive.001_bb_jacket_hive_mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - jacket_hive.001_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 0e94f2127ddf21c46b1f16a9b9f0616a
+    m_Address: UMA/OverlayDataAsset-sportswear_top_bb_sportswear_top_mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - sportswear_top_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 0ed541141c190004689330cfc528c890
+    m_Address: UMA/SharedDependency/0ed541141c190004689330cfc528c890
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 0f03c00db79a9164ab6b5dc2ee5c4528
+    m_Address: UMA/SlotDataAsset-underwear_bra_yellow_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - underwear_bra_yellow_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 0f49bf2014c269340819503b1bece42b
+    m_Address: UMA/SlotDataAsset-F_ChallengerTorsoArmor_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - F_ChallengerTorsoArmor_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 0f78229f3dbb8e34f904840f3db74e72
+    m_Address: UMA/OverlayDataAsset-MaleBeard03
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - MaleBeard3
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 0fa75f7277916664e92b40c7d2dabac7
+    m_Address: UMA/OverlayDataAsset-male_tshirt_white_bb_tshirt_white_mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - male_tshirt_white_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 0fbc0a0bbfb29084bbeafb0876b6e28b
+    m_Address: UMA/SlotDataAsset-Locomotion
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - LocomotionRecipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 0fe8f60ecf882fd43984d36812d0a63f
+    m_Address: UMA/SlotDataAsset-Mustache_ShortHorseshoe
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Mustache_ShortHorseshoe
+    - Mustache_ShortHorseshoe_Bushy
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 10329f729c6ed4b4795e6c1986c8a496
+    m_Address: UMA/OverlayDataAsset-MaleHair01
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - MaleHair3
+    - MaleRobe Hood
+    - RobeCollection
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 106f080ab573748739995b5bcb337cf4
+    m_Address: UMA/SharedDependency/106f080ab573748739995b5bcb337cf4
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 10d1e2ac030a2d54e8dffe526204097f
+    m_Address: UMA/OverlayDataAsset-Eye_Large_Adjust
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - MaleEye5
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 11030acd31246bb47bdb6280bc1e8e4d
+    m_Address: UMA/SharedDependency/11030acd31246bb47bdb6280bc1e8e4d
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1123860c528e5cf429c5b8cbad5bdf92
+    m_Address: UMA/SharedDependency/1123860c528e5cf429c5b8cbad5bdf92
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1211ca9d1246d6e4fb78a295479d6ef2
+    m_Address: UMA/SlotDataAsset-tights_purple_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - tights_purple_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1230573bff5087944ad7f54ac9cb9e50
+    m_Address: UMA/SlotDataAsset-MaleHead_Head
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ElfMale Base Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 13ec784be1fc2b24080a24f6dde66f6e
+    m_Address: UMA/SlotDataAsset-woman-haircard_4_tie
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - woman-haircard 4_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 147929e9f09ee04438213eb0ee989dd8
+    m_Address: UMA/SlotDataAsset-F_Base 2.0_Athletic Eye inner
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Athletic Human Female 2 BaseRecipe SSS
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 14a815c7716781843bb171b88a227cf4
+    m_Address: UMA/SharedDependency/14a815c7716781843bb171b88a227cf4
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 14b95a97d992339419108e1bfb596c42
+    m_Address: UMA/SlotDataAsset-JiggleBelly
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - JiggleBellyRecipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 154cbd05543904240b01beebb8fc5223
+    m_Address: UMA/SlotDataAsset-M_F_ChallengerGloves_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - M_F_ChallengerGloves_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 154ff0e7c71c63b4eb8177816bb777d5
+    m_Address: UMA/OverlayDataAsset-male_underwear_hive_bb_male_underwear_hive_mat.001
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - male_underwear_hive_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 157a4bd45f8a79447b6d4e320310ded5
+    m_Address: UMA/OverlayDataAsset-MaleShortHair_Overlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - MaleShortHair_Recipe
+    - MilCut
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 15d69f398adb87f4eb4a43dff40f20d8
+    m_Address: UMA/SharedDependency/15d69f398adb87f4eb4a43dff40f20d8
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 16c2c8e5305fb47d7bfb5beaed24f6ea
+    m_Address: UMA/SharedDependency/16c2c8e5305fb47d7bfb5beaed24f6ea
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 16fc8b8159ff691448cd25f3efd0bb91
+    m_Address: UMA/SlotDataAsset-underwear_white_granit_top_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - underwear_white_granit_top_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 18c5922fb2bcf334fb36963c4168859e
+    m_Address: UMA/SlotDataAsset-FR_High_FemaleInnerMouth
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - HumanFemaleHighPoly
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 19656603ac354ad4aa0dee0018f7f6d5
+    m_Address: UMA/OverlayDataAsset-F_H_Bod
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Elf Female Base Race Recipe
+    - FemaleHandsMid
+    - HumanFemale Base Recipe
+    - HumanFemaleHighPoly
+    - HumanGirl Base Recipe
+    - UMA2 Female Example
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 197339210dda065458995739107edcb2
+    m_Address: UMA/OverlayDataAsset-shoe_low_white_bb_male_shoe_low_white_mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - shoe_low_white_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 19ca51fa9b344074ebeaad4c873fd125
+    m_Address: UMA/OverlayDataAsset-M_Face
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - BasicHuman Base Recipe
+    - ElfMale Base Recipe
+    - HumanBoy Base Recipe
+    - HumanMale Base Recipe
+    - HumanMale Base Recipe_Save
+    - HumanMaleHighPoly
+    - UMA2 Male Example
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1a1666e8c1b2ab448a5d22117f1a3dfc
+    m_Address: UMA/OverlayDataAsset-CardWhiskersBushy
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Beard_Beatnik_Bushy
+    - Beard_Circle_Bushy
+    - Beard_Curtain_Bushy
+    - Beard_Goatee_Bushy
+    - Beard_Gunslinger_Bushy
+    - Beard_Neckbeard_Bushy
+    - Beard_SoulPatch_Bushy
+    - Beard_Trimmed_Bushy
+    - Eyebrows_Arched_Bushy
+    - Eyebrows_Average_Bushy
+    - Eyebrows_Bushy_Bushy
+    - Eyebrows_EndArch_Bushy
+    - Eyebrows_Thin_Bushy
+    - Eyebrows_Unibrow_Bushy
+    - Hair_VeryShort_Recipe
+    - Mustache_Chevron_Bushy
+    - Mustache_Full_Bushy
+    - Mustache_Horseshoe_Bushy
+    - Mustache_Painter_Bushy
+    - Mustache_Shaped_Bushy
+    - Mustache_ShortHorseshoe_Bushy
+    - Mustache_SideStache_Bushy
+    - Mustache_Small_Bushy
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1aadd11c8710fd842821fa962b7d66c4
+    m_Address: UMA/SlotDataAsset-FemaleLongHair
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - FemaleLongHair_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1aecfca7f741eb948a8e5973ce0c0fac
+    m_Address: UMA/SlotDataAsset-MaleHead_ElvenEars
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ElfMale Base Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1b55f19265325e26fe08f44e7f245f32
+    m_Address: UMA/OverlayDataAsset-SkyCarStripesOverlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - StripesRecipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1b63b5127a1f6794eb102e4a891b1acc
+    m_Address: UMA/SlotDataAsset-male_tshirt_white_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - male_tshirt_white_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1b6ada5c5a1cbdd41bb96770d71b16c1
+    m_Address: UMA/OverlayDataAsset-Cap_Rash_Overlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - MilCut
+    - ShavedHead
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1b6c11beccfcaa94fa90322a162fa961
+    m_Address: UMA/OverlayDataAsset-male_tanktop_yellow_bb_male_tanktop_yellow_mat.001
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - male_tanktop_yellow_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1b711888cb312a640a8ebc6633af9f13
+    m_Address: UMA/SlotDataAsset-Mustache_Chevron
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Mustache_Chevron
+    - Mustache_Chevron_Bushy
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1b8db8f5fe0d2844d923c6eac38aee8c
+    m_Address: UMA/SlotDataAsset-U3PhysicsStandardSlot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - U3PhysicsStandardRecipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1c33ce91908f4934097277f58a58997b
+    m_Address: UMA/OverlayDataAsset-bb_female_hair_bb_female_hair_mat_000
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - bb_female_hair_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1cbe1893a8cab2f48a860436f5ac383d
+    m_Address: UMA/SlotDataAsset-Beard_Trimmed
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Beard_Trimmed
+    - Beard_Trimmed_Bushy
+    - Beard_Trimmed_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1cc8858db5c0c9a48a27dc5797bb3a37
+    m_Address: UMA/SlotDataAsset-FemaleSportPants
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - FemaleSportPants_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1ce0f12b23c3c9941a8f257ae9ddd78f
+    m_Address: UMA/SlotDataAsset-FemaleInnerMouth
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Elf Female Base Race Recipe
+    - FemaleSwappedFace
+    - HumanFemale Base Recipe
+    - HumanGirl Base Recipe
+    - UMA2 Female Example
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1ce53163c2957f1498d71db7cc7d6c64
+    m_Address: UMA/OverlayDataAsset-CardWhiskers
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Beard_Beatnik
+    - Beard_Circle
+    - Beard_Curtain
+    - Beard_Drifter
+    - Beard_Goatee
+    - Beard_Goatee_Recipe
+    - Beard_Gunslinger
+    - Beard_Neckbeard
+    - Beard_Neckbeard_Recipe
+    - Beard_SoulPatch
+    - Beard_Trimmed
+    - Beard_Trimmed_Recipe
+    - Eyebrows_Arched_Average
+    - Eyebrows_Average_Average
+    - Eyebrows_Bushy_Average
+    - Eyebrows_EndArch_Average
+    - Eyebrows_Thin_Average
+    - Eyebrows_Unibrow_Average
+    - Hair_VeryShort_Recipe
+    - Mustache_Chevron
+    - Mustache_Full
+    - Mustache_Horseshoe
+    - Mustache_Painter
+    - Mustache_Shaped
+    - Mustache_ShortHorseshoe
+    - Mustache_SideStache
+    - Mustache_Small
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1ce8062c580edd24dbe2ce49d12229cb
+    m_Address: UMA/OverlayDataAsset-dress_tennis_granit_bb_dress_tennis_granit_mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - dress_tennis_granit_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1df440fe456cc6c4b939b55c03720f8c
+    m_Address: UMA/SharedDependency/1df440fe456cc6c4b939b55c03720f8c
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1e1b55cbbcc61dd4bbdcb318022edd7b
+    m_Address: UMA/SharedDependency/1e1b55cbbcc61dd4bbdcb318022edd7b
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1e7ddc02cd51b41488288a4982ca4274
+    m_Address: UMA/SlotDataAsset-FemaleEyes
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Elf Female Base Race Recipe
+    - HumanFemale Base Recipe
+    - HumanGirl Base Recipe
+    - UMA2 Female Example
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1f04f379245acc643bcf23465b8d8b37
+    m_Address: UMA/SlotDataAsset-male_underpants_granit_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - male_underpants_granit_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1f1dcad09715f4c269eeb34c63889148
+    m_Address: UMA/SharedDependency/1f1dcad09715f4c269eeb34c63889148
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1f4e9d142f272e143927dde245796a53
+    m_Address: UMA/SharedDependency/1f4e9d142f272e143927dde245796a53
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1f951d479297c493296d0a40c193760e
+    m_Address: UMA/SharedDependency/1f951d479297c493296d0a40c193760e
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 203787a1f586b6047b72802c60670d58
+    m_Address: UMA/SlotDataAsset-UMA30_Eyelashes
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - BaseRaceRecipe_Anime Elf Female 3.0_Recipe
+    - BaseRaceRecipe_HalfOrcFemale30
+    - BaseRaceRecipe_HalfOrcMale30
+    - BaseRaceRecipe_HumanFemale30 SSS
+    - BaseRaceRecipe_HumanMale30 SSS
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 2211db943228f0c4f8fcc72318ecf53c
+    m_Address: UMA/SlotDataAsset-M_Athletic_Eyebrow
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - HumanMale2 Athletic Base Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 22aa90be901af2740b348981f69c27bc
+    m_Address: UMA/OverlayDataAsset-ChallengerBoots
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - F_ChallengerBoots_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 22e157206a2a0ee4cb02f3d86cd89219
+    m_Address: UMA/OverlayDataAsset-M_Athletic_Head_Overlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - HumanMale2 Athletic Base Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 23ae6fcfd8e7be8449867a715d5c7733
+    m_Address: UMA/OverlayDataAsset-green_tights_bb_green_tights_mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - green_tights_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 24893b93b90d1d54a950bf4803ecbcdf
+    m_Address: UMA/SlotDataAsset-shoes_tall_turquoise.001_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - shoes_tall_turquoise.001_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 257718a5fd3006b4da603db66fd88e22
+    m_Address: UMA/SlotDataAsset-M_Athletic_Hands
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - HumanMale2 Athletic Base Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 25c63a2415552414fbc33e7a48efc961
+    m_Address: UMA/SlotDataAsset-FemaleHead_Mouth
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Elf Female Base Race Recipe
+    - FemaleSwappedFace
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 25df90b5e017453499c48fdb9051267c
+    m_Address: UMA/OverlayDataAsset-FemaleLongHair01
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - FemaleHair1
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 25e2cf53c259b0c43a5049a3f09f1768
+    m_Address: UMA/OverlayDataAsset-F_Base2_Mouth
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Athletic Human Female 2 BaseRecipe SSS
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 2aa1e0519093a2f4580419d24e45e6cc
+    m_Address: UMA/SlotDataAsset-green_tights_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - green_tights_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 2b233221a6ae297a09658e3e49f7f91f
+    m_Address: UMA/SharedDependency/2b233221a6ae297a09658e3e49f7f91f
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 2b33b84b17a6c354e8123a6a0756f90b
+    m_Address: UMA/OverlayDataAsset-male_sweatpants_black_bb_male_sweatpants_black_mat.002
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - male_sweatpants_black_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 2b5f6544abc61144688cb86f4379a681
+    m_Address: UMA/OverlayDataAsset-Vanilmirth_Arquimedes_Brain_overlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - Vanilmirth_Arquimedes_Base
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 2bdd7530c4c3080479f05405559b6f67
+    m_Address: UMA/SlotDataAsset-_Gloves of Hammer
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - MaleGloves
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 2beb48f29b64d0e4bb51a75030ae34c6
+    m_Address: UMA/SharedDependency/2beb48f29b64d0e4bb51a75030ae34c6
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 2bf18b2ca0892094e8ad350302835480
+    m_Address: UMA/SharedDependency/2bf18b2ca0892094e8ad350302835480
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 2c4ecf1627276e74292e6455114acb04
+    m_Address: UMA/OverlayDataAsset-GirlShirt01Color
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - GirlShirt1
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 2c830213a9d6eef409a4b7ce0e388acf
+    m_Address: UMA/OverlayDataAsset-Cat_eye_adjust
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - MaleEye3
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 2d3f4d98fcf310e4f88ab585c062b216
+    m_Address: UMA/OverlayDataAsset-CardHairMultiPass
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - HairAnimeMessy_Recipe
+    - HairMessyUp_Recipe
+    - HairPigtails_Recipe
+    - HairPonytail_Recipe
+    - HairTornado_Recipe
+    - Hair_Bob_Recipe
+    - Hair_Bun_Recipe
+    - Hair_CurveUnder_Recipe
+    - Hair_LeftPart_Recipe
+    - Hair_LongSwept_Recipe
+    - Hair_MessyPomp_Recipe
+    - Hair_MessyRightPart_Recipe
+    - Hair_Pointy_Recipe
+    - Hair_Poofy
+    - Hair_PulledBack_Recipe
+    - Hair_Straight_Recipe
+    - Hair_StraigntPulledBack_Recipe
+    - Hair_UpwardBun_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 2e3a65a362388e54baa4800463a97eb9
+    m_Address: UMA/OverlayDataAsset-Bowler_Overlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Bowler_NoHat_Recipe
+    - Bowler_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 2ead69edbcd1b7642aae643cd21fd604
+    m_Address: UMA/SharedDependency/2ead69edbcd1b7642aae643cd21fd604
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 2ecc59eed93a4e842a15a59cac6c76b8
+    m_Address: UMA/OverlayDataAsset-F_Base2_BodOverlay SSS
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Athletic Human Female 2 BaseRecipe SSS
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 2ef21f95dae467b4788ba5a084b94b9d
+    m_Address: UMA/OverlayDataAsset-FemaleShirt01
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - FemaleShirt2
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 2f7a5176561724e41878731361d46f12
+    m_Address: UMA/SlotDataAsset-Beard_Goatee
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Beard_Goatee
+    - Beard_Goatee_Bushy
+    - Beard_Goatee_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 2f909c1018a6bbb4492c90b8d927ea32
+    m_Address: UMA/SlotDataAsset-Vanilmirth_Arquimedes_Cards
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - Vanilmirth_Arquimedes_Base
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 2fa1ab2c7541f464e999f2ee51ec998f
+    m_Address: UMA/SlotDataAsset-sports_underwear_bottoms_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - sports_underwear_bottoms_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 2fb90046504df7043bd90524f2823733
+    m_Address: UMA/OverlayDataAsset-MaleHairSlick01_Overlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - MaleHairSlick01FatHead_Recipe
+    - MaleHairSlick01_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 2fdf178fa4858ca48b4775cbd99268b2
+    m_Address: UMA/OverlayDataAsset-ScrunchieOverlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - HairPigtails_Recipe
+    - HairPonytail_Recipe
+    - HairTornado_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 304fc44cf9ff5ad428e4802e082702c5
+    m_Address: UMA/OverlayDataAsset-FemaleLongHair_Overlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - FemaleLongHair_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 30819781a55e5b540abd5f8a35901ca2
+    m_Address: UMA/OverlayDataAsset-FemaleShortHair01
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - FemaleHair2
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 31b625579c8744547b02bdd5c42c557e
+    m_Address: UMA/OverlayDataAsset-Default Eye Adjust
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Elf Female Base Race Recipe
+    - ElfMale Base Recipe
+    - HumanBoy Base Recipe
+    - HumanFemale Base Recipe
+    - HumanFemaleHighPoly
+    - HumanGirl Base Recipe
+    - HumanMale Base Recipe
+    - HumanMale Base Recipe_Save
+    - HumanMaleHighPoly
+    - UMA2 Female Example
+    - UMA2 Male Example
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 32a6017c435f11d4faeb832990fa9e29
+    m_Address: UMA/SlotDataAsset-male_sportpants_alt_black_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - male_sportpants_alt_black_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 335dc3fe2bdb9a24ea853d1023a2ab3e
+    m_Address: UMA/OverlayDataAsset-FemaleLongHair01_Module
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - FemaleHair1
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 336d19cb8cb4cd3428af4910c49e5425
+    m_Address: UMA/OverlayDataAsset-Vanilmirth_Arquimedes_Cards_overlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - Vanilmirth_Arquimedes_Base
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 33cad728009b0ab439083a8ddf6a92ba
+    m_Address: UMA/OverlayDataAsset-M_Freebie Robeset Hood
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - MaleRobe Hood
+    - RobeCollection
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 34c7358448808c14da8fb123926b9fbe
+    m_Address: UMA/OverlayDataAsset-MaleSweatPants_Overlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - MaleSweatPants_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 356387f787888614db7ef03aca619e79
+    m_Address: UMA/SlotDataAsset-M_Athletic_Feet
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - HumanMale2 Athletic Base Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 36182c192e3fef54796c0edacc674bd5
+    m_Address: UMA/SlotDataAsset-ChainJiggleBreasts
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - BaseRaceRecipe_HalfOrcFemale30
+    - BaseRaceRecipe_HumanFemale30 SSS
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 36d66511e76fa3b4ba4c0d256e625364
+    m_Address: UMA/OverlayDataAsset-Fem Base 2.0 Athletic underwear
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Athletic Bra and Underwear
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 36e335017ad71d54fbb10842863188ae
+    m_Address: UMA/SharedDependency/36e335017ad71d54fbb10842863188ae
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 37b3e7011ea87d7479417712563fbec8
+    m_Address: UMA/SlotDataAsset-MaleLegs
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - BasicHuman Base Recipe
+    - ElfMale Base Recipe
+    - HumanBoy Base Recipe
+    - HumanMale Base Recipe
+    - HumanMale Base Recipe_Save
+    - MaleDefaultUnderwear
+    - MaleJeans 1
+    - MaleShorts1
+    - MaleShorts2
+    - UMA2 Male Example
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 37ee23d44e8075547b21bc7ddda351b1
+    m_Address: UMA/OverlayDataAsset-tights_purple_bb_female_tights_purple_mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - tights_purple_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 39051c1975ee4e043b653e394948ee3c
+    m_Address: UMA/SlotDataAsset-swimwear_black_top_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - swimwear_black_top_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 39774178cca945a4fbc19fab5e4379dd
+    m_Address: UMA/OverlayDataAsset-M_Freebie Robeset Robe_slot_overlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - F_Freebie Robeset Robe_Recipe
+    - M_Freebie Robeset Robe_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 3aac1e327a70e7441abdf829eac141ce
+    m_Address: UMA/SlotDataAsset-F_Base 2.0_Athletic_Legs
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Athletic Human Female 2 BaseRecipe SSS
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 3af1052fd26dc55fe0ea5291c36ee92f
+    m_Address: UMA/SharedDependency/3af1052fd26dc55fe0ea5291c36ee92f
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 3b1d787a6b6dfca43adf68734f09b5d1
+    m_Address: UMA/SlotDataAsset-M_Freebie Robeset Robe_Slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - MaleRobe
+    - RobeCollection
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 3b36cafb898a54842bd0747087fc00bf
+    m_Address: UMA/OverlayDataAsset-swimwear_black_bottom_bb_swimwear_black_mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - swimwear_black_bottom_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 3bb434bf150e5ab4591a69cb3be6d4aa
+    m_Address: UMA/OverlayDataAsset-male_hoodie_grey_bb_hoodie_grey_mat.002
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - male_hoodie_grey_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 3c191e1f833bf8d438a245aa7c88749b
+    m_Address: UMA/SlotDataAsset-FR_High_MaleInnerMouth
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - HumanMaleHighPoly
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 3c6e29c713259934fa7323f7a2aaa7c3
+    m_Address: UMA/SlotDataAsset-tanktop_zebra_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - tanktop_zebra_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 3c93886a50829f445b6615b5b98430af
+    m_Address: UMA/OverlayDataAsset-skirt_turquoise_bb_female_skirt_turquoise_mat.001
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - skirt_turquoise_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 3cd0d926a1f1b1a468944a282c1f4bda
+    m_Address: UMA/SlotDataAsset-male_shoes_tall_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - male_shoes_tall_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 3d45cbd40a4a06a469b281fea35387bb
+    m_Address: UMA/SlotDataAsset-TallShoes
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - TallShoes_Black_Recipe
+    - TallShoes_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 3da325823ac614f40bc1ecfa57ff2264
+    m_Address: UMA/SlotDataAsset-UMA30_Body_UDIM1002
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - BaseRaceRecipe_Anime Elf Female 3.0_Recipe
+    - BaseRaceRecipe_HalfOrcFemale30
+    - BaseRaceRecipe_HalfOrcMale30
+    - BaseRaceRecipe_HumanFemale30 SSS
+    - BaseRaceRecipe_HumanMale30 SSS
+    - BaseRaceRecipe_SpriteFemale30_Recipe
+    - BaseRaceRecipe_SpriteMale30_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 3f1da25c28f35834cbfac8458ac3e110
+    m_Address: UMA/SlotDataAsset-male_underwear_fishes_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - male_underwear_fishes_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 3f29b633b16c7154a8cd85fe882381a7
+    m_Address: UMA/OverlayDataAsset-New eyebrows 1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - NewFemaleEyebrows 1
+    - NewMaleEyebrows
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 3f677af7d387a0f498ce1c2ada0be27f
+    m_Address: UMA/OverlayDataAsset-MatureFace_2_Overlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - MatureFace_2_Wardrobe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 3f94eed2e6236d0408116efad29ddbe7
+    m_Address: UMA/SlotDataAsset-bb_male_haircut_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - bb_Male_Military_Hair_Recipe
+    - bb_male_haircut_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 400e71b7b9269714380146f2671bd65b
+    m_Address: UMA/SlotDataAsset-F_Base 2.0_Athletic_Torso
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Athletic Human Female 2 BaseRecipe SSS
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 407823accaae39a4a902c6e4b2bfa383
+    m_Address: UMA/SlotDataAsset-F_High poly Eyebrows
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Elf Female Base Race Recipe
+    - FemaleSwappedFace
+    - HumanGirl Base Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 40b53c0fadbef334ca1842707ed2929a
+    m_Address: UMA/OverlayDataAsset-Alligator_eye_adjust
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - MaleEye1
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 4111b69bdbdd0894bb8e5b4d9492d961
+    m_Address: UMA/OverlayDataAsset-TallShoes_White
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - FemaleTallShoes_White
+    - TallShoes_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 418031746f64d0744b265693f304d1b0
+    m_Address: UMA/SlotDataAsset-M_Athletic_Tongue
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - HumanMale2 Athletic Base Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 4219fd2b8f1290e4dab65630460abc13
+    m_Address: UMA/SlotDataAsset-woman-haircard 7
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - woman-haircard 7_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 42352aba049ed6d4494cafe7e3bbadc0
+    m_Address: UMA/OverlayDataAsset-M_Freebie Robeset Robe AC
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - MaleRobe
+    - RobeCollection
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 426bd674b07660049907c2e6fa61b5b1
+    m_Address: UMA/SharedDependency/426bd674b07660049907c2e6fa61b5b1
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 42d27d21c0dc242498a2975f422e2935
+    m_Address: UMA/OverlayDataAsset-male_sportpants_blueWhite_bb_male_sportpants_blueWhite_mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - male_sportpants_blueWhite_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 42d7d4e347f81db4ea50e4c473f01ec6
+    m_Address: UMA/SlotDataAsset-UMA30_Eyebrows
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - HDEyeBrows2_Wardrobe
+    - HDEyeBrowsArched_Wardrobe
+    - HDEyeBrowsFull
+    - HDEyeBrows_Thin_Wardrobe
+    - HDEyeBrows_Wardrobe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 42f076965a3ee0740a6d5977c69601e6
+    m_Address: UMA/SharedDependency/42f076965a3ee0740a6d5977c69601e6
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 43987299df1ef7f4d8e0a3132372943c
+    m_Address: UMA/OverlayDataAsset-male_underwear_fishes_bb_male_underwear_fishes_mat.001
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - male_underwear_fishes_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 43b1b1d7ba147c648a052d284467dcf7
+    m_Address: UMA/OverlayDataAsset-MaleShirt01
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - MaleShirt1
+    - MaleShirt2
+    - MaleShirt3
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 43c2ba19b8480a340bcdd15be2fbe9fb
+    m_Address: UMA/OverlayDataAsset-UMA30_Body_UDIM1004
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - BaseRaceRecipe_Anime Elf Female 3.0_Recipe
+    - BaseRaceRecipe_HalfOrcFemale30
+    - BaseRaceRecipe_HalfOrcMale30
+    - BaseRaceRecipe_HumanFemale30 SSS
+    - BaseRaceRecipe_HumanMale30 SSS
+    - BaseRaceRecipe_SpriteFemale30_Recipe
+    - BaseRaceRecipe_SpriteMale30_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 440e71d2d02bf424c954484892cc0ff1
+    m_Address: UMA/SlotDataAsset-Beard_Beatnik
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Beard_Beatnik
+    - Beard_Beatnik_Bushy
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 4582d4dad782b1b46acd129f239007c7
+    m_Address: UMA/SlotDataAsset-UMA30_Body_UDIM1003
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - BaseRaceRecipe_Anime Elf Female 3.0_Recipe
+    - BaseRaceRecipe_HalfOrcFemale30
+    - BaseRaceRecipe_HalfOrcMale30
+    - BaseRaceRecipe_HumanFemale30 SSS
+    - BaseRaceRecipe_HumanMale30 SSS
+    - BaseRaceRecipe_SpriteFemale30_Recipe
+    - BaseRaceRecipe_SpriteMale30_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 46baa597588c5bf4f8751b8a00ddee70
+    m_Address: UMA/SharedDependency/46baa597588c5bf4f8751b8a00ddee70
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 4708a9c854404ac48b9f7e39847a91db
+    m_Address: UMA/OverlayDataAsset-M_Freebie Robeset Boots
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - MaleRobe Shoes
+    - RobeCollection
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 475458bd3c70c4148997ace0f6619dbb
+    m_Address: UMA/OverlayDataAsset-MeshHairStd
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - FemaleHair3
+    - MaleHair2
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 4755d55edbb90be4f9de4b4081105c55
+    m_Address: UMA/SlotDataAsset-FemaleHands
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Elf Female Base Race Recipe
+    - HumanFemale Base Recipe
+    - HumanGirl Base Recipe
+    - UMA2 Female Example
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 47737e92a689d49489b317bdd98ff50c
+    m_Address: UMA/SlotDataAsset-FemaleHead_Head
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Elf Female Base Race Recipe
+    - FemaleSwappedFace
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 478a0eaed494d7344a14bcc4bf5f8e28
+    m_Address: UMA/OverlayDataAsset-UMA30_Body_UDIM1005
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - BaseRaceRecipe_Anime Elf Female 3.0_Recipe
+    - BaseRaceRecipe_HalfOrcFemale30
+    - BaseRaceRecipe_HalfOrcMale30
+    - BaseRaceRecipe_HumanFemale30 SSS
+    - BaseRaceRecipe_HumanMale30 SSS
+    - BaseRaceRecipe_SpriteFemale30_Recipe
+    - BaseRaceRecipe_SpriteMale30_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 47bee12dae97aaa40a55761dd006d34e
+    m_Address: UMA/SlotDataAsset-Beard_Gunslinger
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Beard_Gunslinger
+    - Beard_Gunslinger_Bushy
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 47eb15d090cd2a54aad8cb562e379c4b
+    m_Address: UMA/SlotDataAsset-M_Athletic_Eyes
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - HumanMale2 Athletic Base Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 48118a192fcbe18468432a4d6c492f73
+    m_Address: UMA/OverlayDataAsset-Vanilmirth_Arquimedes_Body_overlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - Vanilmirth_Arquimedes_Base
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 48d4f8e0253d2c843a6365a1c560a556
+    m_Address: UMA/OverlayDataAsset-Milcap_Overlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - MilCut
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 48f2433eaef670144b5d5270a1f9062e
+    m_Address: UMA/SharedDependency/48f2433eaef670144b5d5270a1f9062e
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 49015cf09de89c74aa95ee9a8536118b
+    m_Address: UMA/SlotDataAsset-M_Freebie Robeset Hood_Slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - MaleRobe Hood
+    - RobeCollection
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 49b9c8e66873e9644a48ff374f7149d2
+    m_Address: UMA/SlotDataAsset-MaleHoodie
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - MaleHoodie_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 49edada2276f2714db4529c7bfc84459
+    m_Address: UMA/OverlayDataAsset-UMA30_FemaleMuscle_UDIM1002
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - BaseRaceRecipe_Anime Elf Female 3.0_Recipe
+    - BaseRaceRecipe_HalfOrcFemale30
+    - BaseRaceRecipe_HumanFemale30 SSS
+    - BaseRaceRecipe_SpriteFemale30_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 49ffcdc6b8e357e4ea5fc1bf3085fd39
+    m_Address: UMA/SlotDataAsset-male_hoodie_blueWhite_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - male_hoodie_blueWhite_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 4a7c6e953a2966842b1989797aaa0586
+    m_Address: UMA/OverlayDataAsset-UMA30_MaleBody_UDIM1005
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - BaseRaceRecipe_HalfOrcMale30
+    - BaseRaceRecipe_HumanMale30 SSS
+    - BaseRaceRecipe_SpriteMale30_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 4bcf48102604b4243b892cf43afbe164
+    m_Address: UMA/OverlayDataAsset-HDEyeBrowsArched_Overlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - HDEyeBrowsArched_Wardrobe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 4be2b9195e5de304381596b5434c4001
+    m_Address: UMA/OverlayDataAsset-Vanilmirth_Arquimedes_Eyes_overlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - Vanilmirth_Arquimedes_Base
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 4c07ba0ce8f4cb346acd038c747025dd
+    m_Address: UMA/OverlayDataAsset-tanktop_zebra_bb_tanktop_zebra_mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - tanktop_zebra_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 4c5c96e8edf9cdc4abf5fed26d977b87
+    m_Address: UMA/SlotDataAsset-FemaleTallShoes
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - FemaleTallShoes_Black
+    - FemaleTallShoes_Turquoise
+    - FemaleTallShoes_White
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 4c8093fd4489d1d46a72b9e5165f8106
+    m_Address: UMA/SlotDataAsset-JiggleBreasts
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - JiggleBreastsRecipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 4cebf07c6ac12ca4684c43126927819d
+    m_Address: UMA/SlotDataAsset-Hair_CurveUnder_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Hair_CurveUnder_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 4d2873ac285bc5d48a9e693780f769a1
+    m_Address: UMA/SlotDataAsset-Hair_Bun_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Hair_Bun_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 4d49627dc4a815f47bb32092bac15c18
+    m_Address: UMA/SlotDataAsset-HairMessyUp_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - HairMessyUp_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 4df35d543de3bae448e58a68099d4f9c
+    m_Address: UMA/SharedDependency/4df35d543de3bae448e58a68099d4f9c
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 4e2be9ca32a52cb4187c9cbb83a3c9b9
+    m_Address: UMA/OverlayDataAsset-swimwear_black_top_bb_swimwear_black_mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - swimwear_black_top_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 4e3423fc7dbaee44397ec91baa5ce828
+    m_Address: UMA/OverlayDataAsset-M_Underwear
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - MaleDefaultUnderwear
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 4e443d543c17d314984f1bf934677b05
+    m_Address: UMA/OverlayDataAsset-MaleUnderwear01
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - MaleShorts1
+    - MaleShorts2
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 4e9cc6816f5c700409fef511dd2dd2d1
+    m_Address: UMA/SlotDataAsset-FemaleTorso
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Elf Female Base Race Recipe
+    - FemaleDefaultUnderwear
+    - FemaleShirt2
+    - FemaleShirt3
+    - FemaleUndies
+    - HumanFemale Base Recipe
+    - HumanGirl Base Recipe
+    - UMA2 Female Example
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 4e9ef259eaa2bbf4d9cbe832ef873dd9
+    m_Address: UMA/OverlayDataAsset-WolfTattoo
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - HumanMale Base Recipe_Save
+    - UMA_Base
+    - UMA_Default
+    - WoldTattooRecipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 4f7f72f22344e7c4d82730920e38b044
+    m_Address: UMA/OverlayDataAsset-male_sportpants_alt_black_bb_male_sportpants_alt_black_mat.002
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - male_sportpants_alt_black_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 4f8b15f6d0318a24cb5264f835574c0c
+    m_Address: UMA/SlotDataAsset-FemaleFeet
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Elf Female Base Race Recipe
+    - HumanFemale Base Recipe
+    - HumanGirl Base Recipe
+    - UMA2 Female Example
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 4faa96182dbb77c4e8e1b9809b0163f1
+    m_Address: UMA/SharedDependency/4faa96182dbb77c4e8e1b9809b0163f1
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 500dcb69cc949e0458399ca655076691
+    m_Address: UMA/SharedDependency/500dcb69cc949e0458399ca655076691
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 501d4e17ac3311646ba8131048366e7b
+    m_Address: UMA/SharedDependency/501d4e17ac3311646ba8131048366e7b
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 50cf2c55f2087ad479343474813c260d
+    m_Address: UMA/OverlayDataAsset-M_Athletic _Eye Inner Adjust
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - HumanMale2 Athletic Base Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 5150b16fb316fae4984c3fa27312c1e5
+    m_Address: UMA/SlotDataAsset-M_Athletic_Teeth
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - HumanMale2 Athletic Base Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 515a46b056a0d8d4d8fc2de3b7f58d29
+    m_Address: UMA/SlotDataAsset-PhysicsStandard
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PhysicsStandardRecipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 518cfa848cab27d41b016b05805ee255
+    m_Address: UMA/SlotDataAsset-F_ChallengerShouderPads_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - F_ChallengerShouderPads_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 521ff1160255add4e978248324f95d4a
+    m_Address: UMA/SlotDataAsset-Hair_LeftPart_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Hair_LeftPart_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 523e4b43ded12e545ad0816efa7f2ccf
+    m_Address: UMA/SlotDataAsset-tanktop_whiteBlackStraps_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - tanktop_whiteBlackStraps_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 524fd11ccd8da654db0b308af2f4ded3
+    m_Address: UMA/SharedDependency/524fd11ccd8da654db0b308af2f4ded3
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 529cb536fcff2d04abdbeb5b1c2262bc
+    m_Address: UMA/SlotDataAsset-male_hoodie_blue_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - male_hoodie_blue_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 52ecbbea436af6c4596d67e66a65d7ef
+    m_Address: UMA/OverlayDataAsset-FemaleSportPants_Overlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - FemaleSportPants_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 53ca423014c2f9d6e789bb0b0a14f372
+    m_Address: UMA/SlotDataAsset-SkyCarMudGuards
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - SkyCarBaseRecipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 54ac528061b674447a70765a73857d14
+    m_Address: UMA/OverlayDataAsset-UMA30_Eyebrows_Eyebrow1_Overlay_v001
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - HDEyeBrows_Wardrobe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 556cfd1c30b5fd745ad0ea14c32630ab
+    m_Address: UMA/SlotDataAsset-UMA30_Body_UDIM1004
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - BaseRaceRecipe_Anime Elf Female 3.0_Recipe
+    - BaseRaceRecipe_HalfOrcFemale30
+    - BaseRaceRecipe_HalfOrcMale30
+    - BaseRaceRecipe_HumanFemale30 SSS
+    - BaseRaceRecipe_HumanMale30 SSS
+    - BaseRaceRecipe_SpriteFemale30_Recipe
+    - BaseRaceRecipe_SpriteMale30_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 56679f5f82f18f442973a5a68b7d6955
+    m_Address: UMA/OverlayDataAsset-shorts_turquoise_bb_shorts_turquoise.001
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - shorts_turquoise_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 5746c09014733de4bbf208291c61aaea
+    m_Address: UMA/OverlayDataAsset-InnerMouth
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Elf Female Base Race Recipe
+    - ElfMale Base Recipe
+    - FemaleSwappedFace
+    - HumanBoy Base Recipe
+    - HumanFemale Base Recipe
+    - HumanFemaleHighPoly
+    - HumanGirl Base Recipe
+    - HumanMale Base Recipe
+    - HumanMale Base Recipe_Save
+    - HumanMaleHighPoly
+    - UMA2 Female Example
+    - UMA2 Male Example
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 57732df65d9428b418928bfd5d99ed10
+    m_Address: UMA/SlotDataAsset-F_Base2_Eyelashes
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Athletic Human Female 2 BaseRecipe SSS
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 58358e57e1d89aa45a8959b4a0064003
+    m_Address: UMA/OverlayDataAsset-UMA30_Body_UDIM1003
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - BaseRaceRecipe_Anime Elf Female 3.0_Recipe
+    - BaseRaceRecipe_HalfOrcFemale30
+    - BaseRaceRecipe_HalfOrcMale30
+    - BaseRaceRecipe_HumanFemale30 SSS
+    - BaseRaceRecipe_HumanMale30 SSS
+    - BaseRaceRecipe_SpriteFemale30_Recipe
+    - BaseRaceRecipe_SpriteMale30_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 58e5a93186f923c4ca7910365d807714
+    m_Address: UMA/SlotDataAsset-F_High poly head
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - HumanFemale Base Recipe
+    - HumanGirl Base Recipe
+    - UMA2 Female Example
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 5972c6374d70bb34ba11b4d88923ed2b
+    m_Address: UMA/OverlayDataAsset-shoes_tall_white_bb_female_shoes_tall_white
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - shoes_tall_white_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 5a1690d8701dfe5499845a3c2bb2147d
+    m_Address: UMA/SlotDataAsset-sportwear_pants_granit_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - sportwear_pants_granit_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 5b173b429587ef6b1184ca0aea39102b
+    m_Address: UMA/SlotDataAsset-SkyCarHubCaps
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - SkyCarBaseRecipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 5b4069bd614863f4083eab0fc39dd2c6
+    m_Address: UMA/SharedDependency/5b4069bd614863f4083eab0fc39dd2c6
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 5baae6388af63c0448e6d614fa7586b3
+    m_Address: UMA/SlotDataAsset-FemaleShortHair01
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - FemaleHair2
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 5badbb364ee89094a91846a5b8754ff4
+    m_Address: UMA/SlotDataAsset-underwear_bra_purple_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - underwear_bra_purple_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 5bff150d3d375f84582b9887ee62d045
+    m_Address: UMA/OverlayDataAsset-male_hoodie_blue_bb_male_hoodie_blue_mat.001
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - male_hoodie_blue_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 5d95a711691eb7c499b2676fdfeb6be2
+    m_Address: UMA/SlotDataAsset-M_High poly Eyelash
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - HumanBoy Base Recipe
+    - HumanMale Base Recipe
+    - HumanMale Base Recipe_Save
+    - UMA2 Male Example
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 5de10b386083d0242892d939b0c0e3c2
+    m_Address: UMA/OverlayDataAsset-New eyebrows 3
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - NewFemaleEyebrows 3
+    - NewMaleEyebrows 3
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 5e19890ca50167447a78268d9fc444f1
+    m_Address: UMA/OverlayDataAsset-underwear_purple_bb_female_underwear_purple_mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - underwear_purple_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 5fb0ad12f4136194291d872ef051528d
+    m_Address: UMA/SlotDataAsset-underwear_Bra_white_granit_top
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - underwear_Bra_white_granit_top_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 60364bd59afcfd347a90774107019a5c
+    m_Address: UMA/SlotDataAsset-F_Base 2.0_Athletic_Hands
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Athletic Human Female 2 BaseRecipe SSS
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 614d6a0580b42ed4b96339e535ac0957
+    m_Address: UMA/SharedDependency/614d6a0580b42ed4b96339e535ac0957
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 61b5d2f49fd054f4c89e27bf588160f4
+    m_Address: UMA/SlotDataAsset-underwear_whiteLace_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - underwear_whiteLace_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 61d8180912dbfd34cb4ecc3950b5c817
+    m_Address: UMA/SlotDataAsset-F_Base2_Tongue
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Athletic Human Female 2 BaseRecipe SSS
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 61ff84e89ca1f5c41856a75449025092
+    m_Address: UMA/OverlayDataAsset-FemaleShirt02
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - FemaleShirt3
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 63212701cc50fca4eac77618947eb849
+    m_Address: UMA/OverlayDataAsset-FemaleTshirt01
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - FemaleShirt1
+    - GirlShirt1
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 63683b7a13c0f1143ad46f4827ddde45
+    m_Address: UMA/OverlayDataAsset-underwear_greenPalettes_bb_female_underwear_greenPalettes_mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - underwear_greenPalettes_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 638b3cc25a2aa2f469eac9db433e9108
+    m_Address: UMA/SlotDataAsset-Hair_Poofy_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Hair_Poofy
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 63a98cf6d6bf28044ba6e4a8783361b0
+    m_Address: UMA/SharedDependency/63a98cf6d6bf28044ba6e4a8783361b0
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 6430e98412fe4b844b260d9e153c1334
+    m_Address: UMA/SlotDataAsset-M_Athletic_Eye Outer
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - HumanMale2 Athletic Base Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 655eef7d3fbf06c4189bbeb572a31c87
+    m_Address: UMA/SharedDependency/655eef7d3fbf06c4189bbeb572a31c87
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 65887f0e5072b8b499a7760e4392741d
+    m_Address: UMA/OverlayDataAsset-MaleJeans01
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - MaleJeans
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 6644a80b853ef6d468a86e4b873c3199
+    m_Address: UMA/OverlayDataAsset-TallShoes_Black
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - FemaleTallShoes_Black
+    - TallShoes_Black_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 664ce06cddaec764a95d67b79505d8dc
+    m_Address: UMA/SlotDataAsset-FemaleTshirt01
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - FemaleShirt1
+    - FemaleShirt4
+    - GirlShirt1
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 66b309e501ffaf648976cd864885adfc
+    m_Address: UMA/SlotDataAsset-FR_High_MaleFace
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - HumanMaleHighPoly
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 679a8ba763e34f9489354a7c0622e59e
+    m_Address: UMA/SharedDependency/679a8ba763e34f9489354a7c0622e59e
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 67e7dd2b9ab11c848b73a3cc6ba4f815
+    m_Address: UMA/OverlayDataAsset-male_underwear_whiteBlue_bb_male_underwear_whiteBlue_mat.001
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - male_underwear_whiteBlue_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 67fb86b7ccb39a84381274d8768e8ac7
+    m_Address: UMA/SlotDataAsset-Eyebrows_Bushy_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Eyebrows_Bushy_Average
+    - Eyebrows_Bushy_Bushy
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 687094bd323754d0d831e78ebb58962e
+    m_Address: UMA/SharedDependency/687094bd323754d0d831e78ebb58962e
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 6a82f5f7511df8940a287c5d1d34e6ef
+    m_Address: UMA/SlotDataAsset-FemaleHead_ElvenEars
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Elf Female Base Race Recipe
+    - FemaleSwappedFace
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 6be431ad4c3b6fe4d925387189892f21
+    m_Address: UMA/SlotDataAsset-underwear_purple_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - underwear_purple_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 6bf7295fbc3e8054794b4ae25736c2ca
+    m_Address: UMA/OverlayDataAsset-TeenFace_1_Overlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - TeenFace_1_Wardrobe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 6c125c4a0f0a5f74e9f5e1f629e541ed
+    m_Address: UMA/OverlayDataAsset-F_Base2_EyebrowsOverlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Athletic Human Female 2 BaseRecipe SSS
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 6c13f88dbfd8b8d4bbe3976ac4ebe0a2
+    m_Address: UMA/OverlayDataAsset-UMA30_Eyelashes_UMA_EYELASHES
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - BaseRaceRecipe_Anime Elf Female 3.0_Recipe
+    - BaseRaceRecipe_HalfOrcFemale30
+    - BaseRaceRecipe_HalfOrcMale30
+    - BaseRaceRecipe_HumanFemale30 SSS
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 6c205402b9dc47943b10ac61ce5639e6
+    m_Address: UMA/SlotDataAsset-MaleShortHair
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - MaleShortHair_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 6c7b43d162d61614b9d5498d650b43dd
+    m_Address: UMA/SlotDataAsset-M_Athletic_Hair
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - M_Athletic_Hair
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 6cb877725b8ffc447cf33e70d0867bd8
+    m_Address: UMA/SharedDependency/6cb877725b8ffc447cf33e70d0867bd8
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 6e36e90783475394baa485bf0bf07514
+    m_Address: UMA/SharedDependency/6e36e90783475394baa485bf0bf07514
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 6e4289aec310f52489a4658b0acc38d9
+    m_Address: UMA/SharedDependency/6e4289aec310f52489a4658b0acc38d9
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 6f9be2e3de3166145a5a03b0835b3c14
+    m_Address: UMA/SharedDependency/6f9be2e3de3166145a5a03b0835b3c14
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 6fd7db40a10acc741a52bacc5392893a
+    m_Address: UMA/SharedDependency/6fd7db40a10acc741a52bacc5392893a
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 700829e4cda8d5b428224ef2932af8f6
+    m_Address: UMA/OverlayDataAsset-underwear_bra_green_bb_underwear_bra_green_mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - underwear_bra_green_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7040b9c411cf23d45882c5d5483f641b
+    m_Address: UMA/OverlayDataAsset-UMA30_FemaleMuscle_UDIM1004
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - BaseRaceRecipe_Anime Elf Female 3.0_Recipe
+    - BaseRaceRecipe_HalfOrcFemale30
+    - BaseRaceRecipe_HumanFemale30 SSS
+    - BaseRaceRecipe_SpriteFemale30_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7076ff44f7c4a2c458f2865915460db0
+    m_Address: UMA/SlotDataAsset-tights_gray_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - tights_gray_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7117db84a463e4a4dbb155afb231ee69
+    m_Address: UMA/SlotDataAsset-M_ChallengerShouderPads_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - M_ChallengerShouderPads_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7118c0c55933b7a4e8fed6372d8c9d61
+    m_Address: UMA/SlotDataAsset-male_sweatpants_black_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - male_sweatpants_black_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7135cfcb471352d48b5f8ddf121ab540
+    m_Address: UMA/SlotDataAsset-Hair_MessyPomp_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Hair_MessyPomp_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7175f4c977569f748a2c19a6c9f2ab10
+    m_Address: UMA/OverlayDataAsset-FemaleLipstick01
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Elf Female Base Race Recipe
+    - HumanFemale Base Recipe
+    - UMA2 Female Example
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 71c23810f26ee7447bb0aafc5a193f83
+    m_Address: UMA/OverlayDataAsset-tights_gray_bb_female_tights_gray_mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - tights_gray_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 71d6171d54e02424bb2593a8e05a0eb4
+    m_Address: UMA/SlotDataAsset-colors_top_bottom_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - colors_top_bottom_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 71fdd1c4b96d7104687b60c328047e24
+    m_Address: UMA/SlotDataAsset-F_Base2_Teeth
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Athletic Human Female 2 BaseRecipe SSS
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 738803e704cd8894f82c2c51f3d09b54
+    m_Address: UMA/SlotDataAsset-F_Freebie Robeset Robe_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - F_Freebie Robeset Robe_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 73cf00c391282944c8251cee30c6cb68
+    m_Address: UMA/OverlayDataAsset-FemaleUnderwear02
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - FemaleUndies
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 74e731304f284f1ffe710dbcf9bbd67d
+    m_Address: UMA/OverlayDataAsset-SkyCarBodyOverlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - AntennaRecipe
+    - SkyCarBaseRecipe
+    - SpoilerRecipe
+    - StripesRecipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7566373181b33c342ab1459b856d02de
+    m_Address: UMA/SlotDataAsset-Hair_LongSwept_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Hair_LongSwept_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 76a29d18ad7b4b446a337fbd8351142d
+    m_Address: UMA/OverlayDataAsset-male_underpants_granit_bb_male_underpants_granit_mat.001
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - male_underpants_granit_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 76a2d7b941eeeda4ba2df5ea0e2fb266
+    m_Address: UMA/OverlayDataAsset-Cat_eye_Alternate_adjust
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - MaleEye4
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 77a1606bb44cacf46b25dcf362209aa5
+    m_Address: UMA/OverlayDataAsset-MaleEyebrow01
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - MaleBrow01
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 77cfa51c20bce7d48adf13e24567f084
+    m_Address: UMA/SlotDataAsset-M_Athletic_Hair_Band
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - M_Athletic_Hair
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 77e29bb8c0f1edd4b85f941b7c7dfd76
+    m_Address: UMA/SlotDataAsset-M_Eyebrow
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - HumanBoy Base Recipe
+    - HumanMale Base Recipe_Save
+    - MaleBrowHR
+    - MaleBrowHR2
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 781f24b04499cc340bceae9a4567e069
+    m_Address: UMA/OverlayDataAsset-M_Athletic_Hair Band
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - M_Athletic_Hair
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7873e0ae380015047bcf4647474ca328
+    m_Address: UMA/OverlayDataAsset-M_Athletic _Eyelash_Overlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - HumanMale2 Athletic Base Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 799902a710938524d94e1f9ef6ef5c4a
+    m_Address: UMA/SlotDataAsset-shoe_low_white_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - shoe_low_white_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 79a651e12128b644b87154ac802583be
+    m_Address: UMA/SlotDataAsset-MaleHead_Eyes
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ElfMale Base Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7a03e04a4f448b74ebf93711f9f15a86
+    m_Address: UMA/SlotDataAsset-FemalePonyTail_1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - FemalePonyTail_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7adad9039f9d76f41b03052e269c313f
+    m_Address: UMA/OverlayDataAsset-sportswear_sweater_granit_bb_sportswear_sweater_granit_mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - sportswear_sweater_granit_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7ade72c73b264994b9ecae5a125d2e7f
+    m_Address: UMA/SlotDataAsset-FR_High_FemaleTorso
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - HumanFemaleHighPoly
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7ae5d5af0db33c34282a2a410b853672
+    m_Address: UMA/OverlayDataAsset-TallShoes_Turquoise
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - FemaleTallShoes_Turquoise
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7b71c78a67d067d4f86f478298937cdc
+    m_Address: UMA/SharedDependency/7b71c78a67d067d4f86f478298937cdc
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7bd6751275984ce429723fd934bf9e14
+    m_Address: UMA/SharedDependency/7bd6751275984ce429723fd934bf9e14
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7bfd154acaccfa148a9150869012ff10
+    m_Address: UMA/OverlayDataAsset-sportswear_top_granit_bb_sportswear_top_granit_mat.001
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - sportswear_top_granit_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7c591cfd41f625246b3a29366884fd00
+    m_Address: UMA/SlotDataAsset-PigtailsScrunchie_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - HairPigtails_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7c7d4dd46aadf264ca87a97b357a238e
+    m_Address: UMA/OverlayDataAsset-FemaleTshirt02
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - FemaleShirt4
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7c94cdeabfed7814d9717b1f8b5a49ba
+    m_Address: UMA/OverlayDataAsset-MaleUnderwear_hearts
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - MaleShorts2
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7cd8bfbd4957554429203c26132ceaa8
+    m_Address: UMA/SlotDataAsset-UMA_Human_Female_Eyebrows_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - NewFemaleEyebrows 1
+    - NewFemaleEyebrows 2
+    - NewFemaleEyebrows 3
+    - UMA_Base
+    - UMA_Default
+    - UMA_Human_Female_Eyebrows_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7d58f4abab9ad4d4b9716ffaae684452
+    m_Address: UMA/OverlayDataAsset-sports_underwear_bottoms_bb_female_sports_underwear_bottoms_mat.001
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - sports_underwear_bottoms_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7da5b5d1c7acd544aa8fdfc92b6777a4
+    m_Address: UMA/SharedDependency/7da5b5d1c7acd544aa8fdfc92b6777a4
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7e0c7da6f160f8746b6dc9ef2b9b3105
+    m_Address: UMA/SharedDependency/7e0c7da6f160f8746b6dc9ef2b9b3105
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7f8d2f7c193224042a63ba1466d726db
+    m_Address: UMA/OverlayDataAsset-M_Eyelash
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - HumanBoy Base Recipe
+    - HumanMale Base Recipe
+    - HumanMale Base Recipe_Save
+    - UMA2 Male Example
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 8078e14537645ec4680ada7507652a42
+    m_Address: UMA/SlotDataAsset-FR_High_FemaleFace
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - HumanFemaleHighPoly
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 80a4cf66312a6b940947afccaffb07af
+    m_Address: UMA/SlotDataAsset-Mustache_Horseshoe
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Mustache_Horseshoe
+    - Mustache_Horseshoe_Bushy
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 810b579078122004a94ac82abc7c2fe5
+    m_Address: UMA/SlotDataAsset-FR_High_FemaleEyes
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - HumanFemaleHighPoly
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 815c7ed9756d5494fa8b506a319f9f9b
+    m_Address: UMA/SlotDataAsset-MaleFace
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - MaleLowPolyHead
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 8330dd99316da2b45a5b8f209f6ac121
+    m_Address: UMA/SlotDataAsset-JiggleButt
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - JiggleButtRecipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 835df8835006b8046a0a32078eb4ebd5
+    m_Address: UMA/SlotDataAsset-Eyebrows_Unibrow_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Eyebrows_Unibrow_Average
+    - Eyebrows_Unibrow_Bushy
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 83b9ad4d57d35ce4997ae9b479c2be18
+    m_Address: UMA/SlotDataAsset-F_Base 2.0_Athletic_Head
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Athletic Human Female 2 BaseRecipe SSS
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 844a98162b8d3969f82bd87763bc7954
+    m_Address: UMA/SharedDependency/844a98162b8d3969f82bd87763bc7954
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 845b58bd90c31434c92062fb576861c8
+    m_Address: UMA/OverlayDataAsset-bb_male_haircut_hair_male_blinn1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - bb_Male_Military_Hair_Recipe
+    - bb_male_haircut_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 84c1253e57c9b5044a643be6bacc2eaf
+    m_Address: UMA/SharedDependency/84c1253e57c9b5044a643be6bacc2eaf
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 84f81c94a0031014d8f8e8a3612a4bf9
+    m_Address: UMA/SlotDataAsset-Mustache_SideStache
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Mustache_SideStache
+    - Mustache_SideStache_Bushy
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 8567b063cd4e0534aa360ef6e4058e91
+    m_Address: UMA/SlotDataAsset-M_Athletic_Torso
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - HumanMale2 Athletic Base Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 8583b6d72b2766c40a789f2f24e2de26
+    m_Address: UMA/OverlayDataAsset-Gloves of Hammer Overlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - MaleGloves
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 868cfcd95e424db46899770cca744341
+    m_Address: UMA/SharedDependency/868cfcd95e424db46899770cca744341
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 869cee25167e44f42907bc39ae048a4a
+    m_Address: UMA/SlotDataAsset-UMA_Human_Female_Hands_HQ
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - FemaleHandsMid
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 871bd3cf1cb97204b818faff165573a2
+    m_Address: UMA/OverlayDataAsset-ChallengerGloves
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - M_F_ChallengerGloves_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 872b668c71ce85c4fac8de01bfa04459
+    m_Address: UMA/SlotDataAsset-male_shoes_tall_turquoise_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - male_shoes_tall_turquoise_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 876f78d86f167774099ea24abcc43d84
+    m_Address: UMA/OverlayDataAsset-F_Base2_Eye_Inner_Overlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Athletic Human Female 2 BaseRecipe SSS
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 877277b3785443249bfde6d983f3d1e6
+    m_Address: UMA/SlotDataAsset-male_shorts_hive_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - male_shorts_hive_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 88189b4b69536ab4ea34e6b2974baed7
+    m_Address: UMA/SlotDataAsset-MaleFeet
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - BasicHuman Base Recipe
+    - ElfMale Base Recipe
+    - HumanBoy Base Recipe
+    - HumanMale Base Recipe
+    - HumanMale Base Recipe_Save
+    - UMA2 Male Example
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 882096849390a394383dad3bcfe811f3
+    m_Address: UMA/OverlayDataAsset-male_shoe_low_white.001_bb_male_shoe_low_white_mat.002
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - male_shoe_low_white.001_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 88bfa9b608a52f84f80427b783a7826b
+    m_Address: UMA/OverlayDataAsset-Hoodie_turquoise_bb_Hoodie_turquoise_mat.001
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Hoodie_turquoise_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 895598e6f8e6e0741acdf053202e9e63
+    m_Address: UMA/SlotDataAsset-HairPonytail_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - HairPonytail_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 8a43aa28029a29d42954e05d04d1bec3
+    m_Address: UMA/OverlayDataAsset-FemaleUnderwear-2
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - FemaleDefaultUnderwear
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 8abef8c26f378984ebb55a1b82305352
+    m_Address: UMA/SharedDependency/8abef8c26f378984ebb55a1b82305352
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 8af4a60576514c7478104a0a50713222
+    m_Address: UMA/SlotDataAsset-M_Wrapped Pants_Slot_U2
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - MalePants
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 8b2c4bd22320f6d46abf5390d7dd45e9
+    m_Address: UMA/SlotDataAsset-MaleHair1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - MaleHair2
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 8b3646b6465d2c14db3b1a7df46cfde8
+    m_Address: UMA/SlotDataAsset-Hair_StraigntPulledBack_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Hair_StraigntPulledBack_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 8e22ca827c23c6c4b9782d41fa1664a5
+    m_Address: UMA/SlotDataAsset-UMA_Human_Male_Eyebrows_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - NewMaleEyebrows
+    - NewMaleEyebrows 2
+    - NewMaleEyebrows 3
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 8e29dbac5d2e82f44a759a7e2cc568ab
+    m_Address: UMA/SharedDependency/8e29dbac5d2e82f44a759a7e2cc568ab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 8e8c2968b5f0ea84a8c7ce40a9961601
+    m_Address: UMA/SlotDataAsset-Vanilmirth_Arquimedes_Body
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - Vanilmirth_Arquimedes_Base
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 8f4fa762be2c12049baf6abfea653205
+    m_Address: UMA/SlotDataAsset-FemalePonyTail
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - FemalePonyTail_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 8f6339dbb4c5d5148b78392c0e0a61a3
+    m_Address: UMA/SlotDataAsset-FR_High_MaleHands
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - HumanMaleHighPoly
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 8f726381703e6bc4c8e3fdf9ab0c3e6b
+    m_Address: UMA/SharedDependency/8f726381703e6bc4c8e3fdf9ab0c3e6b
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 8fcf6efa239d55f48b00a062ef8924f3
+    m_Address: UMA/SlotDataAsset-sportswear_top_granit_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - sportswear_top_granit_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 8fff2e38737b1bc42842ab99f23ace26
+    m_Address: UMA/SlotDataAsset-FR_High_FemaleHands
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - HumanFemaleHighPoly
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 90845ca6d10040e46bd63372e63be934
+    m_Address: UMA/SlotDataAsset-male_shorts_white_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - male_shorts_white_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 90fdc283478c6544583ff1f461a6d26c
+    m_Address: UMA/SlotDataAsset-CapsuleCollider
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - CapsuleColliderRecipe
+    - UMA2CapsuleColliderRecipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 911a7511737178d4dbfe1ab52a2d8887
+    m_Address: UMA/SlotDataAsset-UMA_fem_hair_1_005
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - FemaleHair3
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 916fde34830347844aa8dc50dfb30a19
+    m_Address: UMA/SlotDataAsset-tights_stripe_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - tights_stripe_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 91b5034ff52796b42997d462617f25a8
+    m_Address: UMA/SharedDependency/91b5034ff52796b42997d462617f25a8
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 92147059a2b586d45a4e3c23c467e5a9
+    m_Address: UMA/OverlayDataAsset-UMA30_Eyebrows_Eyebrow2_Overlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - HDEyeBrows_Thin_Wardrobe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 92f1edf060618e14dbbf1fd4b2cd69cb
+    m_Address: UMA/SlotDataAsset-M_Athletic_Head
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - HumanMale2 Athletic Base Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 9309942767b10874b90f1ccfb3f17103
+    m_Address: UMA/SlotDataAsset-underwear_bra_green_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - underwear_bra_green_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 933532a4fcc9baf4fa0491de14d08ed7
+    m_Address: UMA/SharedDependency/933532a4fcc9baf4fa0491de14d08ed7
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 943751ae7d1bc5b4181f03c157574840
+    m_Address: UMA/SlotDataAsset-Vanilmirth_Arquimedes_Brain
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - Vanilmirth_Arquimedes_Base
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 949dbccfacd3f4742b311fec067db66f
+    m_Address: UMA/OverlayDataAsset-male_shorts_hive_bb_male_shorts_hive_mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - male_shorts_hive_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 95098cecbea27b549b2bc7cde60e5ddd
+    m_Address: UMA/SlotDataAsset-dress_tennis_granit_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - dress_tennis_granit_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 953f2b775c844684ab145c99daee1212
+    m_Address: UMA/SharedDependency/953f2b775c844684ab145c99daee1212
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 959afba629a4847498616df7ba10a543
+    m_Address: UMA/OverlayDataAsset-FemaleJeans02
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - FemalePants2
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 96276f874e7e5e94a8c081c9d2f90696
+    m_Address: UMA/SlotDataAsset-shoes_tall_white_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - shoes_tall_white_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 96ea042b2d5b14940a1dacb56e5b4e8f
+    m_Address: UMA/OverlayDataAsset-male_shorts_black_cotton_bb_male_shorts_black_cotton_mat.001
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - male_shorts_black_cotton_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 982377ed10e4ad34ea122aa27345c6b8
+    m_Address: UMA/SharedDependency/982377ed10e4ad34ea122aa27345c6b8
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 98b05b17b4e8ff142b1f16df2ef2315b
+    m_Address: UMA/OverlayDataAsset-Eye Overlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Elf Female Base Race Recipe
+    - ElfMale Base Recipe
+    - HumanBoy Base Recipe
+    - HumanFemale Base Recipe
+    - HumanFemaleHighPoly
+    - HumanGirl Base Recipe
+    - HumanMale Base Recipe
+    - HumanMale Base Recipe_Save
+    - HumanMaleHighPoly
+    - UMA2 Female Example
+    - UMA2 Male Example
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 98c6dc40a5e2e4f3f92aabfafaf67c78
+    m_Address: UMA/SlotDataAsset-ForearmTwist
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ForearmTwistRecipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 99a88556618f81d4bb862caf40091a0e
+    m_Address: UMA/SlotDataAsset-TornadoScrunchie_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - HairTornado_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 9a2719217adacd643870194c9aecb6fd
+    m_Address: UMA/OverlayDataAsset-male_shoes_tall_turquoise_bb_male_shoes_tall_turquoise_mat.001
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - male_shoes_tall_turquoise_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 9b59438d8fcb30c4db7368f52eb56a7b
+    m_Address: UMA/SlotDataAsset-jacket_hive.001_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - jacket_hive.001_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 9b9f6a62e718af14485c03fcd301f911
+    m_Address: UMA/SlotDataAsset-HairPigtails_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - HairPigtails_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 9be650cf1b17e2e4a8b57026de2bd77a
+    m_Address: UMA/SharedDependency/9be650cf1b17e2e4a8b57026de2bd77a
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 9c628de090ca7d248883a8ae223669b4
+    m_Address: UMA/SharedDependency/9c628de090ca7d248883a8ae223669b4
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 9d92d05e8b35694438ad80df5c4eb7b4
+    m_Address: UMA/SharedDependency/9d92d05e8b35694438ad80df5c4eb7b4
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 9dcff673ee1bc084d9a3642fe30c5a92
+    m_Address: UMA/SharedDependency/9dcff673ee1bc084d9a3642fe30c5a92
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 9ddf3b23c4342294988947a71af2d7ab
+    m_Address: UMA/SlotDataAsset-FemaleHead_Nose
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Elf Female Base Race Recipe
+    - FemaleSwappedFace
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 9ec534f9862cac24a820ae074270c76c
+    m_Address: UMA/SlotDataAsset-male_tights_black_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - male_tights_black_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 9f810d81806de14479798eb7adc2c4f7
+    m_Address: UMA/SlotDataAsset-F_Base 2.0_Athletic_Underwear
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Athletic Bra and Underwear
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 9fdbf0cd9f3383947b3f36dd0279ecba
+    m_Address: UMA/SlotDataAsset-tanktop_yellow_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - tanktop_yellow_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: a0554501454a6ba40a5eff3443477dc4
+    m_Address: UMA/SlotDataAsset-M_Freebie Robeset Boots_Slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - MaleRobe Shoes
+    - RobeCollection
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: a11d30731c9bce243a87e096f864407b
+    m_Address: UMA/OverlayDataAsset-UMA30_Eyes_Iris
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - BaseRaceRecipe_Anime Elf Female 3.0_Recipe
+    - BaseRaceRecipe_HalfOrcFemale30
+    - BaseRaceRecipe_HalfOrcMale30
+    - BaseRaceRecipe_HumanFemale30 SSS
+    - BaseRaceRecipe_HumanMale30 SSS
+    - BaseRaceRecipe_SpriteFemale30_Recipe
+    - BaseRaceRecipe_SpriteMale30_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: a16ea894dfcbe0c46ade550d3a57c4ba
+    m_Address: UMA/SlotDataAsset-Eyebrows_EndArch_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Eyebrows_EndArch_Average
+    - Eyebrows_EndArch_Bushy
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: a216ff6a64050324da27090a650122e1
+    m_Address: UMA/SlotDataAsset-M_Wrapped Pants_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - M_Wrapped Pants_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: a3ed21b11d1097e4c9cd06fd7766b2f3
+    m_Address: UMA/SharedDependency/a3ed21b11d1097e4c9cd06fd7766b2f3
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: a4a141c998275654f90ad099f266ccd1
+    m_Address: UMA/OverlayDataAsset-M_Athletic _Eye Outer
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - HumanMale2 Athletic Base Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: a52a1597363f133418ff1eaba38dbc24
+    m_Address: UMA/OverlayDataAsset-male_swimwear_granit_bb_male_swimwear_granit_mat.002
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - male_swimwear_granit_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: a58d9c8fc53880a6f70318a327d94cf8
+    m_Address: UMA/OverlayDataAsset-SkyCarTiresOverlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - SkyCarBaseRecipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: a593580dde0edb44baa3edf53fe12c59
+    m_Address: UMA/OverlayDataAsset-M_Athletic_Underwear_Overlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - M_Athletic_Underwear
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: a5fd57cd86497cc449ce7109408c895b
+    m_Address: UMA/SharedDependency/a5fd57cd86497cc449ce7109408c895b
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: a61b80b3ef057274e93e5d8c6a2aacec
+    m_Address: UMA/OverlayDataAsset-FemaleEyelash
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Elf Female Base Race Recipe
+    - HumanFemale Base Recipe
+    - HumanFemaleHighPoly
+    - HumanGirl Base Recipe
+    - UMA2 Female Example
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: a71b7fd644cff634bb96ec72856a698d
+    m_Address: UMA/SlotDataAsset-M_ChallengerBoots_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - M_ChallengerBoots_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: a764e7df3644d8246ac1ff6d67073d08
+    m_Address: UMA/SharedDependency/a764e7df3644d8246ac1ff6d67073d08
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: a81ab8a5109428a43a75a1b895bed38e
+    m_Address: UMA/OverlayDataAsset-male_shoes_tall_bb_male_shoes_tall_mat.001
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - male_shoes_tall_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: a95e1c99f10e90e41bbe23ac6303418b
+    m_Address: UMA/SharedDependency/a95e1c99f10e90e41bbe23ac6303418b
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: aa0ee2e0ae4ca604babadefd9f2285a0
+    m_Address: UMA/SharedDependency/aa0ee2e0ae4ca604babadefd9f2285a0
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: aa468c63d654eed4c9286a75299c5f7a
+    m_Address: UMA/OverlayDataAsset-male_tights_prints_bb_male_tights_prints_mat.001
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - male_tights_prints_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: aa58bf261feeb2b479c43df897f908e8
+    m_Address: UMA/SharedDependency/aa58bf261feeb2b479c43df897f908e8
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: aa8d990ec3c557445ada4c167873bec5
+    m_Address: UMA/OverlayDataAsset-Maincap_Overlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - MaleHair2
+    - MaleHairSlick01_Recipe
+    - MaleShortHair_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ab554585d77a88848be775c26e6147bf
+    m_Address: UMA/SlotDataAsset-MaleSweatPants
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - MaleSweatPants_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ab5582eac4d933148ac3fa47fb1b6ac0
+    m_Address: UMA/SlotDataAsset-skirt_turquoise_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - skirt_turquoise_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: abc6b15a3d6f9f44b8fba6f32717f563
+    m_Address: UMA/SlotDataAsset-underwear_bra_white_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - underwear_bra_white_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ac441a4ea53e2f545a1253020a28918b
+    m_Address: UMA/SharedDependency/ac441a4ea53e2f545a1253020a28918b
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ac7a05da0e368c04ba1f13223851ea10
+    m_Address: UMA/SharedDependency/ac7a05da0e368c04ba1f13223851ea10
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ac8ad506ee5f8984d9591dd715ea545f
+    m_Address: UMA/SharedDependency/ac8ad506ee5f8984d9591dd715ea545f
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ada39bf46a414864282d4901c3645bb8
+    m_Address: UMA/SlotDataAsset-F_Base 2.0_Athletic_Feet
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Athletic Human Female 2 BaseRecipe SSS
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ada60cdbf60f26c4b87053d4f648a1de
+    m_Address: UMA/SlotDataAsset-sportswear_top_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - sportswear_top_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ae8d052b217aade4facd6057c66fc6ad
+    m_Address: UMA/SlotDataAsset-UMA30_Body_UDIM1005
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - BaseRaceRecipe_Anime Elf Female 3.0_Recipe
+    - BaseRaceRecipe_HalfOrcFemale30
+    - BaseRaceRecipe_HalfOrcMale30
+    - BaseRaceRecipe_HumanFemale30 SSS
+    - BaseRaceRecipe_HumanMale30 SSS
+    - BaseRaceRecipe_SpriteFemale30_Recipe
+    - BaseRaceRecipe_SpriteMale30_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: aefc9ac9e959c0247a2e9e3d498c550e
+    m_Address: UMA/OverlayDataAsset-underwear_Bra_white_granit_top_bb_underwear_white_granit_mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - underwear_Bra_white_granit_top_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: afd8732e5d8e20747b75b24d3d1c50a0
+    m_Address: UMA/OverlayDataAsset-colors_top_bb_colors_top_bottom_mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - colors_top_Recipe
+    - colors_top_bottom_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: afecbdb8f051eff408e0749bb6a44bf1
+    m_Address: UMA/OverlayDataAsset-ElvenEars
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Elf Female Base Race Recipe
+    - ElfMale Base Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b0206b326ce702140a09a593e5e342c4
+    m_Address: UMA/SlotDataAsset-male_underpants_blue_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - male_underpants_blue_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b0c01725567394d2497b938e359e4e4b
+    m_Address: UMA/OverlayDataAsset-SkyCarHubCapsOverlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - SkyCarBaseRecipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b15cf0dd6e7ec054fa862a73861ecab5
+    m_Address: UMA/SharedDependency/b15cf0dd6e7ec054fa862a73861ecab5
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b1de3fc0724e8044487be3bc40f8804a
+    m_Address: UMA/SlotDataAsset-FR_High_FemaleFaceReweight
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - HumanFemaleHighPoly
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b2982149c28602641a39a1531193db26
+    m_Address: UMA/OverlayDataAsset-male_underpants_blue_bb_male_underpants_blue_mat.001
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - male_underpants_blue_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b2ab7f8b6eb2be84793926310bc60b77
+    m_Address: UMA/SlotDataAsset-HairAnimeMessy_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - HairAnimeMessy_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b303347cfd390c2498c1ced0e283fb7a
+    m_Address: UMA/SlotDataAsset-FR_High_MaleTorso
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - HumanMaleHighPoly
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b3ac6412c8e7e7a459e7260e5a11142e
+    m_Address: UMA/SharedDependency/b3ac6412c8e7e7a459e7260e5a11142e
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b3c4cbacfd776274f8367ab3f02dd56a
+    m_Address: UMA/SlotDataAsset-M_F_Freebie Robeset Boots_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - M_F_Freebie Robeset Boots_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b4290c9166c30184d875b9f7704d5303
+    m_Address: UMA/SharedDependency/b4290c9166c30184d875b9f7704d5303
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b42a58d310d605440aaccf5979d33ef9
+    m_Address: UMA/OverlayDataAsset-UMA30_Eyes_Fem_Eyes
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - BaseRaceRecipe_Anime Elf Female 3.0_Recipe
+    - BaseRaceRecipe_HalfOrcFemale30
+    - BaseRaceRecipe_HalfOrcMale30
+    - BaseRaceRecipe_HumanFemale30 SSS
+    - BaseRaceRecipe_HumanMale30 SSS
+    - BaseRaceRecipe_SpriteFemale30_Recipe
+    - BaseRaceRecipe_SpriteMale30_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b48da39449b52e448907736b71a6b75b
+    m_Address: UMA/SharedDependency/b48da39449b52e448907736b71a6b75b
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b4a4d903ca056a442b63cb4fc33947c9
+    m_Address: UMA/SharedDependency/b4a4d903ca056a442b63cb4fc33947c9
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b50583b1ad6156647a9340322eca92b2
+    m_Address: UMA/SlotDataAsset-MaleHairSlick01
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - MaleHairSlick01FatHead_Recipe
+    - MaleHairSlick01_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b50f6d2798a571440add3c6a65a833a7
+    m_Address: UMA/SlotDataAsset-MaleHead_Nose
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ElfMale Base Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b53229351f1835947840963cdd44227e
+    m_Address: UMA/OverlayDataAsset-PonyTail_Scrunchie_Overlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - FemalePonyTail_Recipe
+    - UMA_Base
+    - UMA_Default
+    - woman-haircard 4_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b553b450c6209384ea06f9e4d0c626cd
+    m_Address: UMA/SlotDataAsset-Beard_SoulPatch
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Beard_Drifter
+    - Beard_SoulPatch
+    - Beard_SoulPatch_Bushy
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b56587dfb362e9e4f99451bff1fd3e95
+    m_Address: UMA/OverlayDataAsset-M_F_Freebie Robeset Boots_slot_overlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - M_F_Freebie Robeset Boots_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b6b6f8e091fafc644b63f4064102382a
+    m_Address: UMA/OverlayDataAsset-FemaleJeans01
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - FemalePants1
+    - FemalePants2
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b73f8b4c6a8ffe54abac14dc15b524a3
+    m_Address: UMA/OverlayDataAsset-ChallengerBootsLeather
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - M_ChallengerBoots_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b751d4ab7cb4be8488e0cf825edfec4b
+    m_Address: UMA/OverlayDataAsset-UMA30_MaleBody_UDIM1001
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - BaseRaceRecipe_HalfOrcMale30
+    - BaseRaceRecipe_HumanMale30 SSS
+    - BaseRaceRecipe_SpriteMale30_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b7c585e767f25c74cb6ef578ea8b5b03
+    m_Address: UMA/SlotDataAsset-Hair_Bob_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Hair_Bob_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b7d1ea16a5fb3c041acebf521f0535bb
+    m_Address: UMA/SlotDataAsset-Vanilmirth_Arquimedes_Eyes
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - Vanilmirth_Arquimedes_Base
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b7fdf63d7ffd6ca449079d62a1dd071a
+    m_Address: UMA/SlotDataAsset-male_underwear_whiteBlue_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - male_underwear_whiteBlue_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b8160fef5a4778640b87efbc6474f34d
+    m_Address: UMA/SlotDataAsset-UMA30_InnerMouth
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - BaseRaceRecipe_Anime Elf Female 3.0_Recipe
+    - BaseRaceRecipe_HumanFemale30 SSS
+    - BaseRaceRecipe_HumanMale30 SSS
+    - BaseRaceRecipe_SpriteFemale30_Recipe
+    - BaseRaceRecipe_SpriteMale30_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b85053ec451e36842b87945477bfbc9c
+    m_Address: UMA/SharedDependency/b85053ec451e36842b87945477bfbc9c
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b8e56af9c8f384fef8e5a1adc1d1df8c
+    m_Address: UMA/SharedDependency/b8e56af9c8f384fef8e5a1adc1d1df8c
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ba59c67109b5c4c41a64805938bc261a
+    m_Address: UMA/SlotDataAsset-M_Athletic_Legs
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - HumanMale2 Athletic Base Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: bac8987f4f6fe6f4cad34b41c3affd9f
+    m_Address: UMA/SlotDataAsset-F_Wrapped Pants_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - F_Wrapped Pants_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: bb040a2ea3008406ebd2f1c0f49b31fd
+    m_Address: UMA/SharedDependency/bb040a2ea3008406ebd2f1c0f49b31fd
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: bb14745e403ee6e4fb2c8b4f5f416732
+    m_Address: UMA/OverlayDataAsset-UMA30_Eyelashes_Thin
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - BaseRaceRecipe_HumanMale30 SSS
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: bb4cab2fb252e9e4ca62588ba5dcd80f
+    m_Address: UMA/OverlayDataAsset-MatureFace_1_Overlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - MatureFace_1_Wardrobe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: bb935e6191e3e1041bc2fc91b632237d
+    m_Address: UMA/SlotDataAsset-sportswear_sweater_granit_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - sportswear_sweater_granit_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: bbadc5c2affa53a4db1840bd2dce880d
+    m_Address: UMA/SharedDependency/bbadc5c2affa53a4db1840bd2dce880d
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: bc26713cde56a6c4eb0912701fb0a16e
+    m_Address: UMA/SharedDependency/bc26713cde56a6c4eb0912701fb0a16e
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: bc5c8b0d1465e7e4aa513524f4c04b3e
+    m_Address: UMA/SharedDependency/bc5c8b0d1465e7e4aa513524f4c04b3e
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: bc5ef2dcc0274644bb1733e78ad1514d
+    m_Address: UMA/SlotDataAsset-PhysicsHD
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PhysicsHDRecipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: bc78262a19833744f9ee5b3389aec814
+    m_Address: UMA/OverlayDataAsset-MaleShirt01Color
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - MaleShirt1
+    - MaleShirt3
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: bc845162d92a43f4ea04d9bece6f503f
+    m_Address: UMA/OverlayDataAsset-F_HighPoly_EyeBrow
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Elf Female Base Race Recipe
+    - FemaleSwappedFace
+    - HumanGirl Base Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: bd94d94259999e749b4910eab2d5a81c
+    m_Address: UMA/SharedDependency/bd94d94259999e749b4910eab2d5a81c
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: bdb13e3982c3e4644b863ae1c9bdafe1
+    m_Address: UMA/SlotDataAsset-FemaleHead_Eyes
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Elf Female Base Race Recipe
+    - FemaleSwappedFace
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: bdd55e27c6850d64fb01592e11424e79
+    m_Address: UMA/SlotDataAsset-M_High poly Head
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - BasicHuman Base Recipe
+    - HumanBoy Base Recipe
+    - HumanMale Base Recipe
+    - HumanMale Base Recipe_Save
+    - MaleBeard1
+    - MaleBeard2
+    - MaleBeard3
+    - MaleBrow01
+    - MaleBrow02
+    - MaleHair2
+    - MaleHair3
+    - MaleHairSlick01_Recipe
+    - MaleRobe Hood
+    - MaleShortHair_Recipe
+    - MilCut
+    - RobeCollection
+    - ShavedHead
+    - UMA2 Male Example
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: bf3974b7bc1580845a2fda182f780c0d
+    m_Address: UMA/SlotDataAsset-male_swimwear_granit_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - male_swimwear_granit_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: c03ea0e43208c994ca40b04d4a706446
+    m_Address: UMA/SlotDataAsset-male_shorts_black_cotton_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - male_shorts_black_cotton_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: c0cc15da43caeea4c9a2b1004d923736
+    m_Address: UMA/OverlayDataAsset-male_shorts_white_bb_male_shorts_white_mat.001
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - male_shorts_white_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: c204c5a70ebced749a8daa4669f08877
+    m_Address: UMA/OverlayDataAsset-UMA30_MaleBody_UDIM1002
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - BaseRaceRecipe_HalfOrcMale30
+    - BaseRaceRecipe_HumanMale30 SSS
+    - BaseRaceRecipe_SpriteMale30_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: c25e4fe1e96d3dc4e9f01d6175cda72b
+    m_Address: UMA/OverlayDataAsset-male_sportpants_grey_bb_male_sportpants_grey_mat.002
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - male_sportpants_grey_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: c4542d0190eae184d8f1e1e277208fd7
+    m_Address: UMA/OverlayDataAsset-MaleBeard02
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - MaleBeard2
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: c4705a22d60529e48b6c90cba9d3e56f
+    m_Address: UMA/OverlayDataAsset-UMA30_Eyebrows_Eyebrow3_Overlay_v001
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - HDEyeBrows2_Wardrobe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: c4b8c6c5a21e407852523ab59df38ccc
+    m_Address: UMA/SlotDataAsset-SkyCarSpoiler
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - SpoilerRecipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: c53cf120bb29c8c499fca5002ba1fdee
+    m_Address: UMA/OverlayDataAsset-F_Base 2 Hair
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - F_Base2_Hair
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: c53f4b81d5b26314fbb34224aa1ce11f
+    m_Address: UMA/SlotDataAsset-NormalRecalculator
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - NormalRecalculatorRecipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: c5c1d525787351f44b5b0291bc2cfb2c
+    m_Address: UMA/SharedDependency/c5c1d525787351f44b5b0291bc2cfb2c
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: c68bf85e1f10d6741adf43210e22ee6c
+    m_Address: UMA/SharedDependency/c68bf85e1f10d6741adf43210e22ee6c
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: c75da697fc880b2439b88e8c6dbf2e4a
+    m_Address: UMA/OverlayDataAsset-UMA30_FemaleMuscle_UDIM1005
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - BaseRaceRecipe_Anime Elf Female 3.0_Recipe
+    - BaseRaceRecipe_HalfOrcFemale30
+    - BaseRaceRecipe_HumanFemale30 SSS
+    - BaseRaceRecipe_SpriteFemale30_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: c7aa9036cfe42254195d9dfa232d33f2
+    m_Address: UMA/SlotDataAsset-UMA30_Body_UDIM1001
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - BaseRaceRecipe_Anime Elf Female 3.0_Recipe
+    - BaseRaceRecipe_HalfOrcFemale30
+    - BaseRaceRecipe_HalfOrcMale30
+    - BaseRaceRecipe_HumanFemale30 SSS
+    - BaseRaceRecipe_HumanMale30 SSS
+    - BaseRaceRecipe_SpriteFemale30_Recipe
+    - BaseRaceRecipe_SpriteMale30_Recipe
+    - MatureFace_1_Wardrobe
+    - MatureFace_2_Wardrobe
+    - MatureFace_3_Wardrobe
+    - TeenFace_1_Wardrobe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: c857aa47837303d4aa8696115dc0f618
+    m_Address: UMA/OverlayDataAsset-M_Face 1 eyebrows2
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - HumanBoy Base Recipe
+    - HumanMale Base Recipe_Save
+    - MaleBrowHR2
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: c901b9f1e6dc2dd4190fe7ae4272a633
+    m_Address: UMA/OverlayDataAsset-M_Freebie Robeset Robe
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - MaleRobe
+    - RobeCollection
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ca0cf02793087b2478cf7fd76b0299a0
+    m_Address: UMA/SharedDependency/ca0cf02793087b2478cf7fd76b0299a0
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ca117fe77e0a6924bbc22d3514bee947
+    m_Address: UMA/OverlayDataAsset-tights_stripe_bb_female_tights_stripe_mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - tights_stripe_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ca7465fced8b9e848b4d14c1a1bc5285
+    m_Address: UMA/SlotDataAsset-HairCutoff
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Bowler_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ca814d57603a0d2439f2f24d0e75edf6
+    m_Address: UMA/SlotDataAsset-woman-haircard 4
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - woman-haircard 4_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: caa8e18369f17f5488e9bff59a0d46b0
+    m_Address: UMA/SlotDataAsset-Bowler
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Bowler_NoHat_Recipe
+    - Bowler_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: cac290666ba4d8647b731a2bb28f4bc4
+    m_Address: UMA/SlotDataAsset-M_Freebie Robeset Robe_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - M_Freebie Robeset Robe_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: cc221cf5268d4944cad1c57497c15cab
+    m_Address: UMA/OverlayDataAsset-UMA30_Body_UDIM1002
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - BaseRaceRecipe_Anime Elf Female 3.0_Recipe
+    - BaseRaceRecipe_HalfOrcFemale30
+    - BaseRaceRecipe_HalfOrcMale30
+    - BaseRaceRecipe_HumanFemale30 SSS
+    - BaseRaceRecipe_HumanMale30 SSS
+    - BaseRaceRecipe_SpriteFemale30_Recipe
+    - BaseRaceRecipe_SpriteMale30_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: cc46c18a18a1f7740a68cca0247eec53
+    m_Address: UMA/OverlayDataAsset-F_Base2_EyeAdjustOverlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Athletic Human Female 2 BaseRecipe SSS
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ccac81449f2c0464eb7b104dbe5b8080
+    m_Address: UMA/OverlayDataAsset-M_Athletic _Eye Inner
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - HumanMale2 Athletic Base Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ccc8f1668f1d19549bf1a2fbb88a4157
+    m_Address: UMA/SlotDataAsset-Milcut
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - MilCut
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ccfac37eb916f9447b52491104b9c8f2
+    m_Address: UMA/SlotDataAsset-M_Athletic_Underwear
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - M_Athletic_Underwear
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: cd3e9381ee9d87d4a8e18517f090469e
+    m_Address: UMA/OverlayDataAsset-FemaleTankTop_Overlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - FemaleTankTop_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: cda7e080be988c44ab8341720f86d6cd
+    m_Address: UMA/OverlayDataAsset-Alligator_eye_Alternate_adjust
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - MaleEye2
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: cdc3925d1cfe71b47a2e42a7ec578447
+    m_Address: UMA/SharedDependency/cdc3925d1cfe71b47a2e42a7ec578447
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ce2cca2d60a3a964e96c77683b6263db
+    m_Address: UMA/SlotDataAsset-FemaleLongHair01_Module
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - FemaleHair1
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ce30b1350e107d447b58027f4df2af16
+    m_Address: UMA/SlotDataAsset-FR_High_MaleEyes
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - HumanMaleHighPoly
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ce80b83edc3c35e478de9f85febe1394
+    m_Address: UMA/OverlayDataAsset-M_Athletic_Eyebrow
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - HumanMale2 Athletic Base Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ce84ac6354b628f4389fb7327538e10b
+    m_Address: UMA/SharedDependency/ce84ac6354b628f4389fb7327538e10b
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ce9dcc9efd94d84459357a7783a18007
+    m_Address: UMA/OverlayDataAsset-F_Base2_FaceOverlay SSS
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Athletic Human Female 2 BaseRecipe SSS
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: cf06733cf6e9cb040a82672d4a1b4537
+    m_Address: UMA/SlotDataAsset-U3PhysicsHDSlot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - U3PhysicsHDRecipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: cf8631a0e0aefb34aa822421f8d5f826
+    m_Address: UMA/OverlayDataAsset-FemalePonyTail_Overlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - FemalePonyTail_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: cfd3d4f915399244888eb689bc89be8e
+    m_Address: UMA/SlotDataAsset-Hair_Pointy_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Hair_Pointy_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d03b3b0a9f509bc45aa0629f22ce32fc
+    m_Address: UMA/SharedDependency/d03b3b0a9f509bc45aa0629f22ce32fc
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d0a645b3673268b4e9bc730c39750929
+    m_Address: UMA/SharedDependency/d0a645b3673268b4e9bc730c39750929
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d0f7dbe2fc5d2564e903f99bd19fa89b
+    m_Address: UMA/OverlayDataAsset-MaleJeans02
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - MaleJeans 1
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d0fe4123d6f004147ada0de866d448be
+    m_Address: UMA/SlotDataAsset-F_Base 2.0_Athletic_Bra
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Athletic Bra and Underwear
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d10c6db5c35334a4c87b351ed1e142bf
+    m_Address: UMA/OverlayDataAsset-Cap_Hair_Overlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - HumanMale Base Recipe
+    - MilCut
+    - ShavedHead
+    - UMA2 Male Example
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d1e148fb3bf132f4ebe45abd46f29c4d
+    m_Address: UMA/OverlayDataAsset-F_Base2_Eye_Outer_Overlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Athletic Human Female 2 BaseRecipe SSS
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d2f7039ef04669c418da40bf45ff4714
+    m_Address: UMA/SlotDataAsset-Hair_PulledBack_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Hair_PulledBack_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d3b00621e6899974ca3a7ef0db10dfe1
+    m_Address: UMA/OverlayDataAsset-New eyebrows 2
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - NewFemaleEyebrows 2
+    - NewMaleEyebrows 2
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d3c63a46b3cfda54fb0d3fe20ca7b495
+    m_Address: UMA/SlotDataAsset-PonytailScrunchie_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - HairPonytail_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d3ef7cf9ca8926b42bb23227851166ed
+    m_Address: UMA/OverlayDataAsset-UMA30_Eyebrows_Eyebrow3_Overlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - HDEyeBrowsFull
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d42089b01f76fcee58adaba85ac9810d
+    m_Address: UMA/SlotDataAsset-SkyCarBody
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - SkyCarBaseRecipe
+    - StripesRecipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d475f65e5f4ffda4ba5b0ffd556602be
+    m_Address: UMA/SlotDataAsset-Beard_Curtain
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Beard_Curtain
+    - Beard_Curtain_Bushy
+    - Beard_Drifter
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d5240925babb35f4e992c82846e8e58b
+    m_Address: UMA/SlotDataAsset-male_shoe_low_white.001_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - male_shoe_low_white.001_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d59edb94b2cf5184eb8d539a6176804c
+    m_Address: UMA/OverlayDataAsset-tanktop_yellow_bb_tanktop_yellow_mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - tanktop_yellow_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d67701252b9202046a2280bb75016cd9
+    m_Address: UMA/SlotDataAsset-Eyebrows_Arched_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Eyebrows_Arched_Average
+    - Eyebrows_Arched_Bushy
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d6c2fc4b5d26a0c4aa3c5cafaedec32c
+    m_Address: UMA/OverlayDataAsset-MaleHoodie_Overlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - MaleHoodie_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d76f8a3f64055b24096b879d20b31ad8
+    m_Address: UMA/SharedDependency/d76f8a3f64055b24096b879d20b31ad8
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d813f8755f9fdee489b781e0d5e404c5
+    m_Address: UMA/OverlayDataAsset-F_H_Head
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Elf Female Base Race Recipe
+    - FemaleSwappedFace
+    - HumanFemale Base Recipe
+    - HumanFemaleHighPoly
+    - HumanGirl Base Recipe
+    - UMA2 Female Example
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d875ad325d19b924f961f76ec21a1737
+    m_Address: UMA/SlotDataAsset-MaleEyes
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ElfMale Base Recipe
+    - HumanBoy Base Recipe
+    - HumanMale Base Recipe
+    - HumanMale Base Recipe_Save
+    - MaleEye1
+    - MaleEye2
+    - MaleEye3
+    - MaleEye4
+    - MaleEye5
+    - UMA2 Male Example
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d8e1056264467e7438f81b35c2c89ad5
+    m_Address: UMA/SlotDataAsset-Mustache_Shaped
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Mustache_Shaped
+    - Mustache_Shaped_Bushy
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d8fd136dcf7f53341a4c9b5399ef5dc8
+    m_Address: UMA/SlotDataAsset-UMA_Human_Male_Hands_HQ
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - MaleHandsMid
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d90a4934491a500489eb233dc90380d2
+    m_Address: UMA/OverlayDataAsset-underwear_whiteStriped_bb_female_underwear_whiteStriped_mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - underwear_whiteStriped_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d9980eee4acd52c4395077261e143eb3
+    m_Address: UMA/OverlayDataAsset-tshirt_turquoise_bb_female_tshirt_turquoise_mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - tshirt_turquoise_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d9a40a223f7c21948be51e08b74361f6
+    m_Address: UMA/SharedDependency/d9a40a223f7c21948be51e08b74361f6
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: da5a26fbcc6ecde4883ae76d874b9622
+    m_Address: UMA/SlotDataAsset-shorts_turquoise_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - shorts_turquoise_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: da8d1062731b1a049b3f5db69f03cf3f
+    m_Address: UMA/SharedDependency/da8d1062731b1a049b3f5db69f03cf3f
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: db51a12700c2720458332df1f0de073c
+    m_Address: UMA/OverlayDataAsset-M_Wrapped Pants_slot_overlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - F_Wrapped Pants_Recipe
+    - M_Wrapped Pants_Recipe
+    - MalePants
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: db59a2fec12e144498fed4c62c157859
+    m_Address: UMA/SlotDataAsset-MaleJeans02
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - MaleJeans
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: dbcaa4f7d92fcdc4ea4f02830f5d5dab
+    m_Address: UMA/SlotDataAsset-F_Base 2.0_Athletic Eye Outer
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Athletic Human Female 2 BaseRecipe SSS
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: dd2e21fb358baa649a7ad7d1d6e722f5
+    m_Address: UMA/SharedDependency/dd2e21fb358baa649a7ad7d1d6e722f5
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: dd50b9aff9cd4354d9277d32cd1d2ee5
+    m_Address: UMA/SlotDataAsset-FR_High_MaleLegs
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - HumanMaleHighPoly
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: de7729fc2269bbd4d871cb57ce055a40
+    m_Address: UMA/OverlayDataAsset-UMA30_MaleBody_UDIM1003
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - BaseRaceRecipe_HalfOrcMale30
+    - BaseRaceRecipe_HumanMale30 SSS
+    - BaseRaceRecipe_SpriteMale30_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: deb3453bc9bb8564aa6e03f0fe057a91
+    m_Address: UMA/SlotDataAsset-MaleInnerMouth
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ElfMale Base Recipe
+    - HumanBoy Base Recipe
+    - HumanMale Base Recipe
+    - HumanMale Base Recipe_Save
+    - UMA2 Male Example
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: dee0f4140aea78547ba9aceaa3beb372
+    m_Address: UMA/SlotDataAsset-FR_High_MaleFeet
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - HumanMaleHighPoly
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: def4edaea36ccf74eaf05e49b26361d5
+    m_Address: UMA/SlotDataAsset-HairTornado_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - HairTornado_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: df3096988815c084c9afddf8b2ea5c8e
+    m_Address: UMA/OverlayDataAsset-underwear_bra_purple_bb_underwear_bra_purple_mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - underwear_bra_purple_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: df6624e781047d94abbf42f9ece6cfc2
+    m_Address: UMA/SlotDataAsset-Hoodie_turquoise_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Hoodie_turquoise_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: dfa2f0985a5e46042b0c8b972a76fc36
+    m_Address: UMA/OverlayDataAsset-F_Base2_EyelashOverlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Athletic Human Female 2 BaseRecipe SSS
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: dfa31c13beb099943ba3429e6998c906
+    m_Address: UMA/OverlayDataAsset-male_jacket_hive_bb_male_jacket_hive_mat.002
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - male_jacket_hive_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e0ae3161d54a99c49bb2705da895ddf9
+    m_Address: UMA/SlotDataAsset-Hair_MessyRightPart_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Hair_MessyRightPart_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e12cd21d935cc214ba9d9ce8ffa439f1
+    m_Address: UMA/OverlayDataAsset-M_Athletic_Hair
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - M_Athletic_Hair
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e2502abf0a09ef528a77dbe0691e043c
+    m_Address: UMA/SlotDataAsset-SkyCarAntenna
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - AntennaRecipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e2e11d8a75e5b7642847b0f0609aeb11
+    m_Address: UMA/SlotDataAsset-FR_High_FemaleFeet
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - HumanFemaleHighPoly
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e37a792c969bb454c804c435f8c1c285
+    m_Address: UMA/OverlayDataAsset-M_Freebie Robeset Hood AC
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - MaleRobe Hood
+    - RobeCollection
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e40f405bbd058a0419b3d09cf94ee7de
+    m_Address: UMA/SlotDataAsset-FemaleLegs
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Elf Female Base Race Recipe
+    - FemalePants1
+    - FemalePants2
+    - HumanFemale Base Recipe
+    - HumanGirl Base Recipe
+    - UMA2 Female Example
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e43939ce94b4ad740afadce77ac81c29
+    m_Address: UMA/SlotDataAsset-Beard_Circle
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Beard_Circle
+    - Beard_Circle_Bushy
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e45e99fb0562d9740d1b25020d350cab
+    m_Address: UMA/SlotDataAsset-SkyCarSuspension
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - SkyCarBaseRecipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e47f86e60a7fbbc409bd01d84fd35b9e
+    m_Address: UMA/OverlayDataAsset-male_tights_black_bb_male_tights_black_mat.001
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - male_tights_black_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e4faab72b5ce04e42a4267aff2548437
+    m_Address: UMA/SlotDataAsset-UMA30_Eyes
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - BaseRaceRecipe_Anime Elf Female 3.0_Recipe
+    - BaseRaceRecipe_HalfOrcFemale30
+    - BaseRaceRecipe_HalfOrcMale30
+    - BaseRaceRecipe_HumanFemale30 SSS
+    - BaseRaceRecipe_HumanMale30 SSS
+    - BaseRaceRecipe_SpriteFemale30_Recipe
+    - BaseRaceRecipe_SpriteMale30_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e52fc959a97a06b44a40c2f1bf7e7501
+    m_Address: UMA/SharedDependency/e52fc959a97a06b44a40c2f1bf7e7501
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e5af6f0e864cd3d46b3c4f61535aa584
+    m_Address: UMA/SlotDataAsset-FemaleTankTop
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - FemaleTankTop_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e63e198d888a7fd42bc88f324c460f74
+    m_Address: UMA/SharedDependency/e63e198d888a7fd42bc88f324c460f74
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e6e7016f874e7154888112b9f7d072b3
+    m_Address: UMA/SharedDependency/e6e7016f874e7154888112b9f7d072b3
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e6e9a19c3678ded42a3bc431ebef7dbd
+    m_Address: UMA/SharedDependency/e6e9a19c3678ded42a3bc431ebef7dbd
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e71aca0e9f12f0a4a8b1e496db18805e
+    m_Address: UMA/SlotDataAsset-colors_top_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - colors_top_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e7b800a599481ba49906a5a9f20bca32
+    m_Address: UMA/OverlayDataAsset-ChallengerTorsoArmor
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - F_ChallengerTorsoArmor_Recipe
+    - M_ChallengerTorsoArmor_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e913820d10d545d4caa7b3221853e8d2
+    m_Address: UMA/SlotDataAsset-FR_High_FemaleLegs
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - HumanFemaleHighPoly
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ea0b539860046a84dacc4dbbbeb3438c
+    m_Address: UMA/SlotDataAsset-underwear_white_granit_bottom_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - underwear_white_granit_bottom_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ebb50637110821748be1cae71e78891e
+    m_Address: UMA/SlotDataAsset-Mustache_Painter
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Mustache_Painter
+    - Mustache_Painter_Bushy
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ec1f334d9912218429fabf78cde16b89
+    m_Address: UMA/OverlayDataAsset-M_Athletic_Body_Overlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - HumanMale2 Athletic Base Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ec65688ddc5ea174393cf54b001486ab
+    m_Address: UMA/SlotDataAsset-MaleHead_Mouth
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ElfMale Base Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ec891e4372b0f9448a53529a73843d26
+    m_Address: UMA/SlotDataAsset-swimwear_black_bottom_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - swimwear_black_bottom_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ec945c02a3696094e8225efa8a86c942
+    m_Address: UMA/SlotDataAsset-Hair_Straight_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Hair_Straight_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ecd2e55c76d15d542960c77f80e4809c
+    m_Address: UMA/OverlayDataAsset-UMA30_InnerMouth
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - BaseRaceRecipe_Anime Elf Female 3.0_Recipe
+    - BaseRaceRecipe_HalfOrcFemale30
+    - BaseRaceRecipe_HalfOrcMale30
+    - BaseRaceRecipe_HumanFemale30 SSS
+    - BaseRaceRecipe_HumanMale30 SSS
+    - BaseRaceRecipe_SpriteFemale30_Recipe
+    - BaseRaceRecipe_SpriteMale30_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ecf0fec5d38188f4bac942bd95d36cca
+    m_Address: UMA/SlotDataAsset-Eyebrows_Thin_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Eyebrows_Thin_Average
+    - Eyebrows_Thin_Bushy
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: edcf92bdef3d2e04c980749f7d702647
+    m_Address: UMA/SlotDataAsset-Expressions
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ExpressionsRecipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: eddf31bd9c45c4e479b2c089c7e412aa
+    m_Address: UMA/SlotDataAsset-M_ChallengerTorsoArmor_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - M_ChallengerTorsoArmor_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ee07828d617820941b3f38ae829afef8
+    m_Address: UMA/OverlayDataAsset-underwear_bra_yellow_bb_underwear_bra_yellow_mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - underwear_bra_yellow_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ee7b9733c62265d4582768c74dd1517b
+    m_Address: UMA/SlotDataAsset-Eyebrows_Average_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Eyebrows_Average_Average
+    - Eyebrows_Average_Bushy
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: eea2e3c934a89a549bcc3dc6427c16ad
+    m_Address: UMA/OverlayDataAsset-MaleEyebrow02
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - MaleBrow02
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: eee78f99a5e1ed441bb21971fbdd63c0
+    m_Address: UMA/SlotDataAsset-Mustache_Full
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Mustache_Full
+    - Mustache_Full_Bushy
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f07bd0d1c98ce3c488dd3b9c38663f26
+    m_Address: UMA/SharedDependency/f07bd0d1c98ce3c488dd3b9c38663f26
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f0c05db1eb0c342439e3990cfb926211
+    m_Address: UMA/OverlayDataAsset-underwear_white_granit_bottom_bb_underwear_white_granit_mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - underwear_white_granit_bottom_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f2e21f71503a212489867ea4cc946fc5
+    m_Address: UMA/SharedDependency/f2e21f71503a212489867ea4cc946fc5
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f37b7c5bd4158be44880557cefabb033
+    m_Address: UMA/OverlayDataAsset-Cap_Shadow_overlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - HumanBoy Base Recipe
+    - MilCut
+    - ShavedHead
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f419c5fe3bd1a4e4f86f29bbff99d466
+    m_Address: UMA/OverlayDataAsset-underwear_whiteLace_bb_female_underwear_whiteLace_mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - underwear_whiteLace_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f44f393c2761113499160bf3976bea56
+    m_Address: UMA/SlotDataAsset-MaleTorso
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - BasicHuman Base Recipe
+    - ElfMale Base Recipe
+    - HumanBoy Base Recipe
+    - HumanMale Base Recipe
+    - HumanMale Base Recipe_Save
+    - MaleShirt1
+    - MaleShirt2
+    - MaleShirt3
+    - MaleSmoothSkin
+    - UMA2 Male Example
+    - UMA_Base
+    - UMA_Default
+    - WoldTattooRecipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f4521fa040fcb744185ab7c9624c31c9
+    m_Address: UMA/SlotDataAsset-UMA30_OrcInnerMouth_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - BaseRaceRecipe_HalfOrcFemale30
+    - BaseRaceRecipe_HalfOrcMale30
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f54931e1e771ca24382d9c4cad4eee92
+    m_Address: UMA/SharedDependency/f54931e1e771ca24382d9c4cad4eee92
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f560209bf8abdb641bb073a1b414b945
+    m_Address: UMA/SharedDependency/f560209bf8abdb641bb073a1b414b945
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f56d5c98f16d148478e547946a3cd0fb
+    m_Address: UMA/SlotDataAsset-F_Base2_Hair
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - F_Base2_Hair
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f57c699e06562b84fb91461077d470a9
+    m_Address: UMA/OverlayDataAsset-M_Bod smooth
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - HumanBoy Base Recipe
+    - MaleSmoothSkin
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f6365ecac1a08c740ad86379d6002f14
+    m_Address: UMA/OverlayDataAsset-MatureFace_3_Overlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - MatureFace_3_Wardrobe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f638ed685a278c546a4e1c1cc8d4e653
+    m_Address: UMA/SlotDataAsset-male_jacket_hive_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - male_jacket_hive_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f65e3a36f25304a479f6d5e74bae2299
+    m_Address: UMA/SlotDataAsset-underwear_whiteStriped_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - underwear_whiteStriped_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f71d0c244d38ac349910df39c04d999a
+    m_Address: UMA/OverlayDataAsset-UMA30_Body_UDIM1001
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - BaseRaceRecipe_Anime Elf Female 3.0_Recipe
+    - BaseRaceRecipe_HalfOrcFemale30
+    - BaseRaceRecipe_HalfOrcMale30
+    - BaseRaceRecipe_HumanFemale30 SSS
+    - BaseRaceRecipe_HumanMale30 SSS
+    - BaseRaceRecipe_SpriteFemale30_Recipe
+    - BaseRaceRecipe_SpriteMale30_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f87f1b74350c9edfb51915f101c0d935
+    m_Address: UMA/SlotDataAsset-SkyCarTires
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - SkyCarBaseRecipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f885d66b57e87e34cbeb77f45f7fd375
+    m_Address: UMA/OverlayDataAsset-male_hoodie_blueWhite_bb_hoodie_blueWhite_mat.001
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - male_hoodie_blueWhite_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f88f8001d4113754b8ccf1e3bab34cfa
+    m_Address: UMA/OverlayDataAsset-underwear_bra_white_bb_underwear_bra_white_mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - underwear_bra_white_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f8bbfc2626ec3814fa9781024679fe97
+    m_Address: UMA/OverlayDataAsset-UMA30_MaleBody_UDIM1004
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - BaseRaceRecipe_HalfOrcMale30
+    - BaseRaceRecipe_HumanMale30 SSS
+    - BaseRaceRecipe_SpriteMale30_Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f8cf9468b3cf148148dd1f220bda6c17
+    m_Address: UMA/SharedDependency/f8cf9468b3cf148148dd1f220bda6c17
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f981068ea494bae40b9cc2da5845c001
+    m_Address: UMA/SlotDataAsset-Mustache_Small
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Beard_Drifter
+    - Mustache_Small
+    - Mustache_Small_Bushy
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: fa24076dd31d7334bb7741205a3b439c
+    m_Address: UMA/SlotDataAsset-MaleHands
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - BasicHuman Base Recipe
+    - ElfMale Base Recipe
+    - HumanBoy Base Recipe
+    - HumanMale Base Recipe
+    - HumanMale Base Recipe_Save
+    - UMA2 Male Example
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: fb6c1afa847ee9749921f449f8199754
+    m_Address: UMA/SlotDataAsset-bb_female_hair_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - bb_female_hair_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: fb7fc8fab148bda40878c280a3e553fc
+    m_Address: UMA/SlotDataAsset-male_tights_prints_slot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - male_tights_prints_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: fca09a4d274256340a7998234a837ee1
+    m_Address: UMA/SharedDependency/fca09a4d274256340a7998234a837ee1
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: fcf1f1068d30eef4c80e1baabefb6309
+    m_Address: UMA/OverlayDataAsset-male_underwear_tighty_bb_male_underwear_tighty_mat.001
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - male_underwear_tighty_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: fd0fdddc53d7abc4ebca1cf9a4a0c280
+    m_Address: UMA/SlotDataAsset-M_Athletic_Mouth
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - HumanMale2 Athletic Base Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: fd4ea8d3ad6487149b0b922586b1c676
+    m_Address: UMA/SharedDependency/fd4ea8d3ad6487149b0b922586b1c676
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: fdb913234b48229498809da265267a03
+    m_Address: UMA/SlotDataAsset-M_Athletic_Eyelashes
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - HumanMale2 Athletic Base Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: fde6b2d363494c24c8de7b5ff1fb57d5
+    m_Address: UMA/OverlayDataAsset-HumanMale2_Mouth
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - HumanMale2 Athletic Base Recipe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ff02b91324862a848a1766b8b73d5871
+    m_Address: UMA/OverlayDataAsset-NewHairOverlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - woman-haircard 4_Recipe
+    - woman-haircard 7_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: 0882772a909c8be44a90fe6b73fd879c, type: 2}
   m_SchemaSet:
     m_Schemas:
     - {fileID: 11400000, guid: 4089349cee45b414bb8af69ca6a53c2e, type: 2}
     - {fileID: 11400000, guid: d17254f1214f14a48b6888e0a0191904, type: 2}
+    m_SchemaDisplayOrder:
+    - UMA_SharedItems_BundledAssetGroupSchema
+    - UMA_SharedItems_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

@@ -10,8 +10,16 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
 namespace AKCondinoO.SimObjects{
-    internal class SimObjectFactory<T>where T:SimObject{
-     internal readonly SimObjectPool<T>pool;
+    internal abstract class SimObjectFactoryBase{
+     internal abstract SimObjectPoolBase pool{get;}
+     internal abstract Bounds colliderBounds{get;}
+        internal abstract void Destroy(bool destroy=false);
+        internal abstract SimObject Spawn(SimObjectSpawn item,SimObjectPersistentData persistentData);
+        internal abstract void Despawn(SimObject simObject);
+    }
+    internal class SimObjectFactory<T>:SimObjectFactoryBase where T:SimObject{
+     protected readonly SimObjectPool<T>factoryPool;
+     internal override SimObjectPoolBase pool=>factoryPool;
      private GameObject   prefabMeshObject  ;
      private MeshRenderer prefabMeshRenderer;
      private MeshFilter   prefabMeshFilter  ;
@@ -23,7 +31,8 @@ namespace AKCondinoO.SimObjects{
      private SimObjectCollisionController prefabCollisionController;
      private Mesh colliderMesh;
      private Mesh skinnedMeshCollider;
-     internal Bounds colliderBounds;
+     internal Bounds factoryColliderBounds;
+     internal override Bounds colliderBounds=>factoryColliderBounds;
      private StateDefinition[]stateDefinitions;
      private SimObjectPartData[]partsData;
      struct SimObjectPartData{
@@ -35,11 +44,11 @@ namespace AKCondinoO.SimObjects{
       public StateDefinition[]partStateDefinitions;
      }
      private InteractionSlot[]slotPrefabs;
-     internal T prefab=>pool.prefab;
+     internal T prefab=>(T)factoryPool.prefab;
      internal(Type type,string variant)spawnKey=>(prefab.simObjectType,prefab.variant);
         internal SimObjectFactory(T prefab,Transform parent=null){
          var manager=SimObjectManager.singleton;
-         pool=new(prefab,parent);
+         factoryPool=new(prefab,parent);
          var type=prefab.simObjectType;
          var variant=prefab.variant;
          if(prefab.meshPrefab!=null){
@@ -61,7 +70,7 @@ namespace AKCondinoO.SimObjects{
            colliderMesh=BuildColliderIfNeeded(
             mesh,
             prefab.useMeshObjectSubMeshesForCollider,
-            out colliderBounds
+            out factoryColliderBounds
            );
           }
           prefabSkinnedMeshRenderer=prefabMeshObject.GetComponentInChildren<SkinnedMeshRenderer>();
@@ -98,7 +107,7 @@ namespace AKCondinoO.SimObjects{
             partData.colliderMesh=BuildColliderIfNeeded(
              partMesh,
              partPrefab.usePartMeshSubMeshesForCollider,
-             out colliderBounds
+             out factoryColliderBounds
             );
            }
            partData.partStateDefinitions=stateDefinitionComponents.Where(s=>s.transform.parent==partPrefab.transform).ToArray();
@@ -157,8 +166,11 @@ namespace AKCondinoO.SimObjects{
          GameObject.Destroy(instance);
          return true;
         }
-        internal void Destroy(bool destroy=false){
-         pool.Destroy(destroy);
+        internal override void Destroy(bool destroy=false){
+         DestroyFactory(destroy);
+        }
+        protected virtual void DestroyFactory(bool destroy=false){
+         factoryPool.Destroy(destroy);
          prefabMeshObject  =null;
          prefabMeshRenderer=null;
          prefabMeshFilter  =null;
@@ -177,7 +189,10 @@ namespace AKCondinoO.SimObjects{
           }
          }
         }
-        internal virtual SimObject Spawn(SimObjectSpawn item,SimObjectPersistentData persistentData){
+        internal override SimObject Spawn(SimObjectSpawn item,SimObjectPersistentData persistentData){
+         return SpawnSimObject(item,persistentData);
+        }
+        protected virtual SimObject SpawnSimObject(SimObjectSpawn item,SimObjectPersistentData persistentData){
          var manager=SimObjectManager.singleton;
          if(prefab.IsSimObjectStatic()){
           if(manager.simStaticObjects[spawnKey].TryGetValue(item.id,out _)){
@@ -198,7 +213,7 @@ namespace AKCondinoO.SimObjects{
            return null;
           }
          }
-         T simObject=pool.Rent();
+         T simObject=factoryPool.Rent();
          simObject.doInitialization=true;
          simObject.groundingPlane=groundingPlane;
          if(simObject.groundingPlane!=null){
@@ -428,7 +443,6 @@ namespace AKCondinoO.SimObjects{
          target.reflectionProbeUsage=source.reflectionProbeUsage;
          target.probeAnchor         =source.probeAnchor         ;
          target.motionVectorGenerationMode=source.motionVectorGenerationMode;
-         target.allowOcclusionWhenDynamic =source.allowOcclusionWhenDynamic ;
         }
         private void SetupCollider(T simObject){
          if(prefabMeshObject==null)return;
@@ -616,14 +630,17 @@ namespace AKCondinoO.SimObjects{
          target.localRotation=source.localRotation;
          target.localScale   =source.localScale;
         }
-        internal virtual void Despawn(T simObject){
+        internal override void Despawn(SimObject simObject){
+         DespawnSimObject((T)simObject);
+        }
+        protected virtual void DespawnSimObject(T simObject){
          var manager=SimObjectManager.singleton;
          manager.OnDespawning(simObject);
          simObject.OnDespawning();
          ReturnId(simObject);
          manager.instancedRendering.RemoveInstance((simObject.simObjectType,simObject.variant),simObject.instancedRenderingIndex);
          simObject.instancedRenderingIndex=-1;
-         pool.Return(simObject);
+         factoryPool.Return(simObject);
         }
     }
 }

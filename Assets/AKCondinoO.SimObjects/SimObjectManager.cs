@@ -42,7 +42,7 @@ namespace AKCondinoO.SimObjects{
      internal SimObjectSaveSystem simObjectSaveSystem;
      internal BiomesSimObjectSpawningSystem biomesSpawningSystem;
      internal SimIds simIds;
-     internal readonly Dictionary<(Type type,string variant),SimObjectFactory<SimObject>>simObjectFactories=new();
+     internal readonly Dictionary<(Type type,string variant),SimObjectFactoryBase>simObjectFactories=new();
      private Coroutine spawnCoroutine;
      private Coroutine simStaticObjectManualUpdateInLotsCoroutine;
      private int initialized;
@@ -60,7 +60,10 @@ namespace AKCondinoO.SimObjects{
             var type=prefab.simObject.simObjectType;
             var variant=prefab.simObject.variant;
             var key=(type,variant);
-            simObjectFactories[key]=new(prefab.simObject,transform);
+            simObjectFactories[key]=
+             prefab.simObject.IsSimActor()
+              ?new SimActorFactory<SimActor>((SimActor)prefab.simObject,transform)
+              :new SimObjectFactory<SimObject>(prefab.simObject,transform);
             if(prefab.simObject.IsSimObjectStatic()){
              simStaticObjects.Add(key,new());
              lazyUpdaterSnapshot.Add(key,new());
@@ -423,7 +426,7 @@ namespace AKCondinoO.SimObjects{
          currentIndex=0;
          dequeued=true;
         }
-        internal bool SpawnNext(Dictionary<(Type type,string variant),SimObjectFactory<SimObject>>simObjectPrefabs){
+        internal bool SpawnNext(Dictionary<(Type type,string variant),SimObjectFactoryBase>simObjectPrefabs){
          if(currentIndex>=data.Count){
           dequeued=true;
           return false;

@@ -2,12 +2,16 @@ using AKCondinoO.Bootstrap;
 using System.Collections.Generic;
 using UnityEngine;
 namespace AKCondinoO.SimObjects{
-    internal class SimObjectPool<T>where T:SimObject{
+    internal abstract class SimObjectPoolBase{
+     internal abstract SimObject prefab{get;}
+    }
+    internal class SimObjectPool<T>:SimObjectPoolBase where T:SimObject{
      private readonly MonoPool<T>pool;
-     internal readonly T prefab;
+     internal readonly T poolPrefab;
+     internal override SimObject prefab=>poolPrefab;
      private readonly Transform parent;
         internal SimObjectPool(T prefab,Transform parent=null){
-         this.prefab=prefab;
+         poolPrefab=prefab;
          this.parent=parent;
          pool=new(prefab,parent);
         }

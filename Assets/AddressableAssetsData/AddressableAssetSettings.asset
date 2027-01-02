@@ -72,12 +72,8 @@ MonoBehaviour:
   m_overridePlayerVersion: 
   m_GroupAssets:
   - {fileID: 11400000, guid: ba1f980a7802fc9468a0bc2ca04a423a, type: 2}
-  - {fileID: 11400000, guid: 0cb44644e44655c4d9f36713166c2cad, type: 2}
-  - {fileID: 11400000, guid: 2c305ade738fc5040963401f1df93e28, type: 2}
   - {fileID: 11400000, guid: 4cd3f72a77c389a468939bccd4994808, type: 2}
-  - {fileID: 11400000, guid: e597adc2403c3bc419f805dc48db233f, type: 2}
   - {fileID: 11400000, guid: 92c801d53de26154d9cc986041a8b5ae, type: 2}
-  - {fileID: 11400000, guid: 7b43981affbadb74487a16308dc6c970, type: 2}
   m_BuildSettings:
     m_LogResourceManagerExceptions: 1
     m_BundleBuildPath: Temp/com.unity.addressables/AssetBundles
@@ -123,6 +119,274 @@ MonoBehaviour:
     - VanilmirthUMATextRecipe
     - DisfiguringHomunculusUMATextRecipe
     - MorphableHumanMaleUMATextRecipe
+    - AntennaRecipe
+    - SpoilerRecipe
+    - StripesRecipe
+    - SkyCarBaseRecipe
+    - Athletic Bra and Underwear
+    - F_Base2_Hair
+    - M_Athletic_Hair
+    - M_Athletic_Underwear
+    - FemaleHandsMid
+    - Elf Female Base Race Recipe
+    - HumanFemale Base Recipe
+    - HumanFemaleHighPoly
+    - HumanGirl Base Recipe
+    - UMA2 Female Example
+    - FemaleSwappedFace
+    - ElfMale Base Recipe
+    - HumanBoy Base Recipe
+    - HumanMale Base Recipe
+    - HumanMale Base Recipe_Save
+    - HumanMaleHighPoly
+    - UMA2 Male Example
+    - NewFemaleEyebrows 1
+    - NewFemaleEyebrows 2
+    - NewFemaleEyebrows 3
+    - UMA_Human_Female_Eyebrows_Recipe
+    - NewMaleEyebrows
+    - NewMaleEyebrows 2
+    - NewMaleEyebrows 3
+    - MaleHandsMid
+    - BasicHuman Base Recipe
+    - MaleLowPolyHead
+    - MaleSmoothSkin
+    - MaleShirt1
+    - MaleShirt2
+    - MaleShirt3
+    - WoldTattooRecipe
+    - FemaleDefaultUnderwear
+    - FemaleShirt2
+    - FemaleShirt3
+    - FemaleUndies
+    - FemaleHair1
+    - FemaleHair2
+    - FemaleHair3
+    - MaleHair2
+    - FemalePants1
+    - FemalePants2
+    - FemaleShirt1
+    - FemaleShirt4
+    - GirlShirt1
+    - MaleBeard1
+    - MaleBeard2
+    - MaleBeard3
+    - MaleBrow01
+    - MaleBrow02
+    - MaleHair3
+    - MaleRobe Hood
+    - RobeCollection
+    - ShavedHead
+    - MaleHairSlick01_Recipe
+    - MaleShortHair_Recipe
+    - MilCut
+    - MaleBrowHR
+    - MaleBrowHR2
+    - MaleDefaultUnderwear
+    - MaleJeans 1
+    - MaleShorts1
+    - MaleShorts2
+    - MaleEye1
+    - MaleEye2
+    - MaleEye3
+    - MaleEye4
+    - MaleEye5
+    - MaleGloves
+    - MaleJeans
+    - MalePants
+    - F_Wrapped Pants_Recipe
+    - M_Wrapped Pants_Recipe
+    - MaleRobe Shoes
+    - MaleRobe
+    - FemaleTallShoes_Black
+    - FemaleTallShoes_Turquoise
+    - FemaleTallShoes_White
+    - TallShoes_Black_Recipe
+    - TallShoes_Recipe
+    - FemaleSportPants_Recipe
+    - FemaleTankTop_Recipe
+    - FemaleLongHair_Recipe
+    - FemalePonyTail_Recipe
+    - woman-haircard 4_Recipe
+    - woman-haircard 7_Recipe
+    - Bowler_NoHat_Recipe
+    - Bowler_Recipe
+    - MaleHairSlick01FatHead_Recipe
+    - MaleHoodie_Recipe
+    - MaleSweatPants_Recipe
+    - MatureFace_1_Wardrobe
+    - MatureFace_2_Wardrobe
+    - MatureFace_3_Wardrobe
+    - TeenFace_1_Wardrobe
+    - BaseRaceRecipe_Anime Elf Female 3.0_Recipe
+    - BaseRaceRecipe_HalfOrcFemale30
+    - BaseRaceRecipe_HalfOrcMale30
+    - BaseRaceRecipe_HumanFemale30 SSS
+    - BaseRaceRecipe_HumanMale30 SSS
+    - BaseRaceRecipe_SpriteFemale30_Recipe
+    - BaseRaceRecipe_SpriteMale30_Recipe
+    - HDEyeBrows2_Wardrobe
+    - HDEyeBrows_Thin_Wardrobe
+    - HDEyeBrows_Wardrobe
+    - HDEyeBrowsArched_Wardrobe
+    - HDEyeBrowsFull
+    - Eyebrows_Arched_Average
+    - Eyebrows_Arched_Bushy
+    - Eyebrows_Average_Average
+    - Eyebrows_Bushy_Average
+    - Eyebrows_EndArch_Average
+    - Eyebrows_Thin_Average
+    - Eyebrows_Unibrow_Average
+    - Beard_Drifter
+    - Beard_Goatee_Recipe
+    - Beard_Neckbeard_Recipe
+    - Beard_Trimmed_Recipe
+    - Hair_VeryShort_Recipe
+    - Beard_Beatnik
+    - Beard_Circle
+    - Beard_Curtain
+    - Beard_Goatee
+    - Beard_Gunslinger
+    - Beard_Neckbeard
+    - Beard_SoulPatch
+    - Beard_Trimmed
+    - Mustache_Chevron
+    - Mustache_Full
+    - Mustache_Horseshoe
+    - Mustache_Painter
+    - Mustache_Shaped
+    - Mustache_ShortHorseshoe
+    - Mustache_SideStache
+    - Mustache_Small
+    - Eyebrows_Average_Bushy
+    - Eyebrows_Bushy_Bushy
+    - Eyebrows_EndArch_Bushy
+    - Eyebrows_Thin_Bushy
+    - Eyebrows_Unibrow_Bushy
+    - Beard_Beatnik_Bushy
+    - Beard_Circle_Bushy
+    - Beard_Curtain_Bushy
+    - Beard_Goatee_Bushy
+    - Beard_Gunslinger_Bushy
+    - Beard_Neckbeard_Bushy
+    - Beard_SoulPatch_Bushy
+    - Beard_Trimmed_Bushy
+    - Mustache_Chevron_Bushy
+    - Mustache_Full_Bushy
+    - Mustache_Horseshoe_Bushy
+    - Mustache_Painter_Bushy
+    - Mustache_Shaped_Bushy
+    - Mustache_ShortHorseshoe_Bushy
+    - Mustache_SideStache_Bushy
+    - Mustache_Small_Bushy
+    - Hair_Bob_Recipe
+    - Hair_Bun_Recipe
+    - Hair_CurveUnder_Recipe
+    - Hair_LeftPart_Recipe
+    - Hair_LongSwept_Recipe
+    - Hair_MessyPomp_Recipe
+    - Hair_MessyRightPart_Recipe
+    - Hair_Pointy_Recipe
+    - Hair_Poofy
+    - Hair_PulledBack_Recipe
+    - Hair_Straight_Recipe
+    - Hair_StraigntPulledBack_Recipe
+    - Hair_UpwardBun_Recipe
+    - HairAnimeMessy_Recipe
+    - HairMessyUp_Recipe
+    - HairPigtails_Recipe
+    - HairPonytail_Recipe
+    - HairTornado_Recipe
+    - F_ChallengerBoots_Recipe
+    - F_ChallengerShouderPads_Recipe
+    - M_ChallengerShouderPads_Recipe
+    - F_ChallengerTorsoArmor_Recipe
+    - M_ChallengerTorsoArmor_Recipe
+    - F_Freebie Robeset Robe_Recipe
+    - M_Freebie Robeset Robe_Recipe
+    - M_ChallengerBoots_Recipe
+    - M_F_ChallengerGloves_Recipe
+    - M_F_Freebie Robeset Boots_Recipe
+    - bb_female_hair_Recipe
+    - bb_male_haircut_Recipe
+    - bb_Male_Military_Hair_Recipe
+    - colors_top_bottom_Recipe
+    - colors_top_Recipe
+    - dress_tennis_granit_Recipe
+    - green_tights_Recipe
+    - Hoodie_turquoise_Recipe
+    - jacket_hive.001_Recipe
+    - male_hoodie_blue_Recipe
+    - male_hoodie_blueWhite_Recipe
+    - male_hoodie_grey_Recipe
+    - male_jacket_hive_Recipe
+    - male_shoe_low_white.001_Recipe
+    - male_shoes_tall_Recipe
+    - male_shoes_tall_turquoise_Recipe
+    - male_shorts_black_cotton_Recipe
+    - male_shorts_hive_Recipe
+    - male_shorts_white_Recipe
+    - male_sportpants_alt_black_Recipe
+    - male_sportpants_blueWhite_Recipe
+    - male_sportpants_grey_Recipe
+    - male_sweatpants_black_Recipe
+    - male_swimwear_granit_Recipe
+    - male_tanktop_yellow_Recipe
+    - male_tights_black_Recipe
+    - male_tights_prints_Recipe
+    - male_tshirt_white_Recipe
+    - male_underpants_blue_Recipe
+    - male_underpants_granit_Recipe
+    - male_underwear_fishes_Recipe
+    - male_underwear_hive_Recipe
+    - male_underwear_tighty_Recipe
+    - male_underwear_whiteBlue_Recipe
+    - shoe_low_white_Recipe
+    - shoes_tall_turquoise.001_Recipe
+    - shoes_tall_white_Recipe
+    - shorts_turquoise_Recipe
+    - skirt_turquoise_Recipe
+    - sports_underwear_bottoms_Recipe
+    - sportswear_sweater_granit_Recipe
+    - sportswear_top_granit_Recipe
+    - sportswear_top_Recipe
+    - sportwear_pants_granit_Recipe
+    - swimwear_black_bottom_Recipe
+    - swimwear_black_top_Recipe
+    - tanktop_whiteBlackStraps_Recipe
+    - tanktop_yellow_Recipe
+    - tanktop_zebra_Recipe
+    - tights_gray_Recipe
+    - tights_purple_Recipe
+    - tights_stripe_Recipe
+    - tshirt_turquoise_Recipe
+    - underwear_bra_green_Recipe
+    - underwear_bra_purple_Recipe
+    - underwear_Bra_white_granit_top_Recipe
+    - underwear_bra_white_Recipe
+    - underwear_bra_yellow_Recipe
+    - underwear_greenPalettes_Recipe
+    - underwear_purple_Recipe
+    - underwear_white_granit_bottom_Recipe
+    - underwear_white_granit_top_Recipe
+    - underwear_whiteLace_Recipe
+    - underwear_whiteStriped_Recipe
+    - CapsuleColliderRecipe
+    - UMA2CapsuleColliderRecipe
+    - U3PhysicsHDRecipe
+    - U3PhysicsStandardRecipe
+    - JiggleBellyRecipe
+    - JiggleBreastsRecipe
+    - JiggleButtRecipe
+    - Athletic Human Female 2 BaseRecipe SSS
+    - HumanMale2 Athletic Base Recipe
+    - ExpressionsRecipe
+    - ForearmTwistRecipe
+    - LocomotionRecipe
+    - NormalRecalculatorRecipe
+    - PhysicsHDRecipe
+    - PhysicsStandardRecipe
+    - Vanilmirth_Arquimedes_Base
   m_SchemaTemplates: []
   m_GroupTemplateObjects:
   - {fileID: 11400000, guid: 09a8ff04d6e1aa74b818603a09e665f0, type: 2}

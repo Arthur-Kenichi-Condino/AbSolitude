@@ -3,6 +3,7 @@ using AKCondinoO.SimActors.SimInteractions;
 using AKCondinoO.SimObjects;
 using AKCondinoO.Utilities;
 using System.Runtime.CompilerServices;
+using UMA.CharacterSystem;
 using UnityEngine;
 using UnityEngine.AI;
 using static AKCondinoO.Bootstrap.InputInterpreter;
@@ -11,6 +12,7 @@ namespace AKCondinoO.SimActors{
     //  Com ajuda de ChatGPT
     internal class SimActor:SimObject{
      [SerializeField]internal SimDescription simDescriptionTemplate;
+     [SerializeField]internal DynamicCharacterAvatar avatarPrefab;
      [SerializeField]internal bool isPlayable=true;
      internal SimDescription simDescription;
      internal CharacterController simCharacterController;

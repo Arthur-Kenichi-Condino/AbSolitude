@@ -13,4 +13,5 @@ MonoBehaviour:
   m_Name: UMA_SharedItems_ContentUpdateGroupSchema
   m_EditorClassIdentifier: 
   m_Group: {fileID: 11400000, guid: 92c801d53de26154d9cc986041a8b5ae, type: 2}
+  m_SchemaIsEnabled: 1
   m_StaticContent: 0

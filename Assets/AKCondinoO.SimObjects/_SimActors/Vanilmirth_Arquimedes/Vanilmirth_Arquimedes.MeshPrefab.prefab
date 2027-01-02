@@ -64,6 +64,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vanilmirth_Arquimedes.MeshPrefab
       objectReference: {fileID: 0}
+    - target: {fileID: 5332809968238436118, guid: db2af5f2e4e8fef478cf0e795e150e4a, type: 3}
+      propertyPath: m_Name
+      value: Root
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
